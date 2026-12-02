@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2e7d32">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>ระบบกิจกรรม อบต.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
@@ -58,6 +63,7 @@ tr.tot td{font-weight:700;background:var(--g2)}
 .modal.on{display:flex}
 .mbox{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:400px;text-align:center;max-height:90vh;overflow:auto}
 .mbox .ic{font-size:56px}
+#m-res .ic{font-size:34px}#m-res .mbox{padding:16px 20px}#m-res .big{font-size:22px}
 .pulse{animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.15);opacity:.6}}
 .big{font-size:26px;font-weight:700;margin:6px 0}
 .ok{color:var(--g)}.warn{color:var(--am)}.err{color:var(--rd)}
@@ -101,15 +107,49 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
   #printview .pbar{display:none}
   .qgrid{padding:0;grid-template-columns:repeat(3,62mm)}
 }
+
+header h1{display:flex;align-items:center;gap:10px}
+header .logo{width:38px;height:38px;border-radius:50%;background:#fff;flex:none}
+.brow{display:grid;grid-template-columns:72px 1fr 96px 38px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
+.brow input{padding:10px 6px;text-align:center;font-size:18px;font-weight:700}
+.brow .ba{text-align:right;font-weight:700;font-size:17px;color:var(--g)}
+.brow .bx{border:0;background:#f1f1f1;border-radius:8px;height:38px;font-size:15px}
+.brow .bn{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.35}
+.brow .bn:empty{display:none}.brow .bn b{color:var(--tx)}.brow .bn.e{color:var(--rd)}
+.brow.done{background:#f3faf3}
+.trow{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:15px}
+.trow.big2{font-size:19px;font-weight:700}.trow b{white-space:nowrap}
+#btot{background:var(--g2);border-radius:12px;padding:8px 12px;margin-top:10px}#btot:empty{display:none}
+#pview{position:fixed;inset:0;background:#fff;z-index:25;overflow:auto;display:none}
+#pview.on{display:block}
+#pview .pbar{position:sticky;top:0;background:var(--g);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:2}
+#pview .pbar b{flex:1;font-size:15px}
+#pview .pbar button{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;background:#fff;color:var(--g)}
+#pview .pbody{padding:12px 14px 40px;max-width:680px;margin:0 auto}
+.pcat{background:var(--g2);color:var(--g);font-weight:700;padding:6px 10px;border-radius:8px;margin:12px 0 4px;position:sticky;top:52px}
+.pr{display:grid;grid-template-columns:44px 1fr 64px 40px;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid var(--bd)}
+.pr .pn{color:var(--g);font-size:17px;text-align:center}.pr .pp{text-align:right;font-weight:700}
+.pr.off{color:#999}.pr.off .pp{color:var(--rd)}
+.pr .pe{border:0;background:none;font-size:18px;padding:4px}
+details.cat{border-bottom:1px solid var(--bd);margin:0}
+details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:12px;padding:10px 2px;list-style:none}
+details.cat summary::-webkit-details-marker{display:none}
+details.cat table,#pr-out table{margin:0 0 8px;min-width:0;width:100%;font-size:13px}
+details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
+.lines{text-align:left;margin-top:8px;border-top:1px solid var(--bd)}
+.lrow{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid var(--bd);font-size:15px}
+.lrow span{min-width:0}.lrow small{display:block;color:var(--mu);font-size:13px}.lrow b{white-space:nowrap}
+.chk2{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:10px}
 </style>
 </head>
 <body>
-<header><h1>♻️ ระบบกิจกรรม อบต.</h1><button onclick="openSet()">⚙️ ตั้งค่า</button></header>
+<header><h1><img class="logo" alt="" src="data:image/png;base64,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">ระบบกิจกรรม อบต.</h1><button onclick="openSet()">⚙️ ตั้งค่า</button></header>
 <main>
 
 <!-- ธนาคารขยะ -->
 <section class="tab on" id="t-bank">
   <div class="seg projseg" data-kind="bank"></div>
+  <div id="price-bar" class="note"></div>
   <div class="card">
     <h2>♻️ <span class="pname"></span></h2>
     <div class="btns2">
@@ -126,9 +166,16 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
     <h2>บันทึกรายการ <span class="mu" id="bank-date"></span></h2>
     <div id="bank-closed" class="warnbox" hidden>บัญชีนี้ปิดแล้ว (ถอนยอดทั้งหมดไปแล้ว) บันทึกรายการเพิ่มไม่ได้</div>
     <div id="bank-fields">
-      <label>ยอดฝาก (ขายขยะได้ บาท)</label><input id="bank-dep" type="number" inputmode="decimal" min="0" placeholder="0">
-      <label>น้ำหนักขยะ (กก.) <span class="err">*จำเป็นเมื่อมียอดฝาก</span></label><input id="bank-kg" type="number" inputmode="decimal" min="0" placeholder="0">
-      <div class="only-withdraw"><label>ยอดถอน (บาท)</label><input id="bank-wd" type="number" inputmode="decimal" min="0" placeholder="0"></div>
+      <div id="basket-wrap">
+        <label style="margin-top:0">รายการขยะ: ใส่เลขลำดับ แล้วใส่น้ำหนัก (กก.) ระบบคำนวณเงินให้</label>
+        <div id="basket"></div>
+      </div>
+      <div id="btot"></div>
+      <details id="legacy-wrap" style="margin-top:8px"><summary id="legacy-sum">กรอกยอดเงินเอง (ไม่ระบุประเภทขยะ)</summary>
+        <label>ยอดฝาก (ขายขยะได้ บาท)</label><input id="bank-dep" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()">
+        <label>น้ำหนักขยะ (กก.) <span class="err">*จำเป็นเมื่อมียอดฝาก</span></label><input id="bank-kg" type="number" inputmode="decimal" min="0" placeholder="0">
+      </details>
+      <div class="only-withdraw"><label>ยอดถอน (บาท)</label><input id="bank-wd" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()"></div>
       <div class="note only-nowithdraw">โครงการนี้เก็บสะสมอย่างเดียว ถอนได้ตอนจบโครงการเท่านั้น</div>
       <button class="btn" id="bank-save" onclick="saveBank()">💾 บันทึก</button>
       <button class="btn red only-nowithdraw" id="bank-close" onclick="closeAccount()">ถอนยอดทั้งหมด (จบโครงการ)</button>
@@ -262,7 +309,7 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
     <div id="sum">กดรีเฟรชเพื่อโหลด</div>
     <div class="card">
       <h2>🔎 ดูข้อมูลดิบย้อนหลัง</h2>
-      <select id="h-type"><option value="bank">ธนาคารขยะ</option><option value="oil">น้ำมันเก่าแลกใหม่</option><option value="events">เข้าร่วมกิจกรรม</option><option value="members">สมาชิก</option></select>
+      <select id="h-type"><option value="bank">ธนาคารขยะ</option><option value="lines">ธนาคารขยะ (แยกรายการขยะ)</option><option value="oil">น้ำมันเก่าแลกใหม่</option><option value="events">เข้าร่วมกิจกรรม</option><option value="members">สมาชิก</option></select>
       <label>กรองเลขบัญชี (เว้นว่าง = ทั้งหมด)</label><input id="h-key" autocapitalize="characters">
       <button class="btn" onclick="loadHist()">แสดงข้อมูล</button>
       <div id="hist" class="tw" style="margin-top:12px"></div>
@@ -274,9 +321,11 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
     <div class="card">
       <h2>📑 รายงานรายเดือน / รายปี</h2>
       <label>เลือกโครงการหรือกิจกรรม</label>
-      <select id="r-what"></select>
+      <select id="r-what" onchange="$('r-monthwrap').hidden = this.value.split(':')[0] !== 'items'"></select>
       <label>ปี (พ.ศ.)</label>
       <select id="r-year"></select>
+      <div id="r-monthwrap" hidden><label>เดือน (สรุปตามประเภทขยะ)</label>
+      <select id="r-month"><option value="">ทั้งปี</option><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select></div>
       <button class="btn" onclick="loadReport()">ดูรายงาน</button>
     </div>
     <div id="r-out"></div>
@@ -352,12 +401,39 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
   <button class="btn" onclick="saveSet()">บันทึกการตั้งค่า</button>
   <button class="btn alt" onclick="testConn()">🔍 ทดสอบการเชื่อมต่อ</button>
+  <h3 style="margin-top:18px">🖨️ ใบเสร็จ</h3>
+  <label class="chk2"><input type="checkbox" id="s-pon" onchange="savePrn()"> แสดงปุ่มพิมพ์ใบเสร็จหลังบันทึก (เครื่องนี้)</label>
+  <label>ขนาดกระดาษ</label>
+  <select id="s-paper" onchange="savePrn()">
+    <option value="48x0">ม้วนต่อเนื่อง กว้าง 48 มม.</option><option value="58x0">ม้วนต่อเนื่อง กว้าง 58 มม.</option><option value="76x0">ม้วนต่อเนื่อง กว้าง 76 มม.</option>
+    <option value="80x0">ม้วนต่อเนื่อง กว้าง 80 มม.</option><option value="100x0">ม้วนต่อเนื่อง กว้าง 100 มม.</option>
+    <option value="100x150">ฉลาก 100 × 150 มม.</option><option value="100x75">ฉลาก 100 × 75 มม.</option><option value="80x60">ฉลาก 80 × 60 มม.</option>
+  </select>
+  <label>เว้นท้ายใบเสร็จ (ไว้ฉีก/ตัด)</label>
+  <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
+  <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
+  <div class="mu" style="font-size:13px;margin:10px 0 2px">ทดสอบก่อนใช้จริง: ส่งภาพไปแอปเครื่องพิมพ์ (เช่น Labelife) แล้วกดพิมพ์ในแอป</div>
+  <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('short')">ใบสั้น (1 รายการ)</button><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('medium')">ใบกลาง (5)</button>
+  <button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('long')">ใบยาว (15)</button><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('ruler')">วัดขนาด/ไม้บรรทัด</button></div>
+  <button class="btn alt" style="margin-top:8px" onclick="testPrint('all')">🖨️ ส่งทั้ง 3 ใบ (สั้น/กลาง/ยาว) พร้อมกัน</button>
   <div id="s-test" class="mu" style="margin-top:10px;font-size:14px;line-height:1.7"></div>
 </div></div>
 <div id="printview"><div class="pbar"><span id="pv-info"></span><button onclick="window.print()">🖨️ พิมพ์</button><button onclick="closePrint()">ปิด</button></div><div class="qgrid" id="pv-grid"></div></div>
+<div id="pview"><div class="pbar"><b id="pv-title">ราคารับซื้อ</b><button onclick="closePrices()">ปิด</button></div><div class="pbody">
+  <input id="pv-q" placeholder="ค้นหาเลขลำดับหรือชื่อรายการ" oninput="renderPriceList()" style="margin-bottom:6px">
+  <div id="pv-list"></div>
+  <details id="pv-up" style="margin-top:18px"><summary>⬆️ อัปโหลดราคาใหม่ (Excel / CSV)</summary>
+    <p class="mu" style="margin:6px 0">วิธีที่สะดวก: กด "ดาวน์โหลดตารางราคาปัจจุบัน" แก้ราคาในไฟล์ แล้วอัปโหลดกลับ ระบบแสดงสิ่งที่เปลี่ยนก่อนบันทึก ราคาที่เคยขายไปแล้วไม่ถูกแก้ย้อนหลัง</p>
+    <button class="btn alt" onclick="exportPrices()">⬇️ ดาวน์โหลดตารางราคาปัจจุบัน</button>
+    <label>วันที่ของราคา</label><input type="date" id="pr-date">
+    <label>เลือกไฟล์ (คอลัมน์: ลำดับ, หมวด, ชื่อสินค้า, หน่วย, ราคา/กก. (บาท), สถานะ)</label>
+    <input id="pr-file" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="prPick(this)">
+    <div id="pr-out"></div>
+  </details></div></div>
 <div id="toast"></div>
 
 <script>
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const S = { url: localStorage.getItem('url') || '', pin: localStorage.getItem('pin') || '', staff: localStorage.getItem('staff') || '' };
 let PJ = {
   community: { name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน', short: 'ชุมชน', prefix: 'C', withdraw: true, scan: 'nfc' },
@@ -445,7 +521,175 @@ function setProj(p, quiet) {
 }
 
 // ---------- ตั้งค่า ----------
-function openSet() { $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; $('m-set').classList.add('on'); }
+
+const LOGO_BW = "data:image/png;base64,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";
+// ---------- ตั้งค่าเครื่องพิมพ์ใบเสร็จ ----------
+const PRN = { paper: '80x0', tail: 5, on: true, sharp: true };
+try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
+function savePrn() {
+  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked;
+  try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
+}
+function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; }
+
+let LOGO_IMG = null;
+function loadLogo() {
+  if (LOGO_IMG) return Promise.resolve(LOGO_IMG);
+  return new Promise(res => { const i = new Image(); i.onload = () => { LOGO_IMG = i; res(i); }; i.onerror = () => res(null); i.src = LOGO_BW; });
+}
+const SEG = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+function tokens(text) {
+  if (SEG) return Array.from(SEG.segment(text), s => s.segment);
+  return text.match(/[\s\S][ัิ-ฺ็-๎]*/g) || [];
+}
+function wrapText(g, text, maxW) {
+  const out = []; let line = '';
+  const clusters = t => t.match(/[\s\S][ัิ-ฺ็-๎]*/g) || [];
+  for (const tk of tokens(String(text))) {
+    if (g.measureText(line + tk).width <= maxW) { line += tk; continue; }
+    if (line) { out.push(line.replace(/\s+$/, '')); line = ''; }
+    if (g.measureText(tk).width <= maxW) { line = tk.replace(/^\s+/, ''); continue; }
+    for (const c of clusters(tk)) { if (g.measureText(line + c).width > maxW && line) { out.push(line); line = ''; } line += c; }
+  }
+  if (line) out.push(line);
+  return out.length ? out : [''];
+}
+const FONT = '"Noto Sans Thai","Sarabun","Tahoma",sans-serif';
+// วาด (หรือแค่วัดความสูง) ใบเสร็จ lines: {t,r,b,c,s,line,logo,gap}  203 DPI = 8 จุดต่อ มม.
+function paintReceipt(g, W, lines, doDraw) {
+  const f = Math.min(1.35, Math.max(1, W / 480)), pad = Math.round(14 * f);
+  let y = Math.round(10 * f);
+  g.textBaseline = 'top'; g.fillStyle = '#000';
+  for (const l of lines) {
+    if (l.gap) { y += Math.round(l.gap * f); continue; }
+    if (l.logo) {
+      const lw = Math.round(Math.min(W * 0.45, 280));
+      if (LOGO_IMG) { if (doDraw) { g.imageSmoothingEnabled = true; g.drawImage(LOGO_IMG, Math.round((W - lw) / 2), y, lw, lw); } y += lw + Math.round(6 * f); }
+      continue;
+    }
+    const sz = Math.round((l.s || 20) * f), lh = Math.round(sz * 1.4);
+    if (l.line) { if (doDraw) g.fillRect(pad, y + Math.round(lh / 2) - 1, W - pad * 2, l.thick ? 3 : 2); y += lh; continue; }
+    g.font = (l.b ? 'bold ' : '') + sz + 'px ' + FONT;
+    const rw = l.r ? g.measureText(String(l.r)).width + Math.round(10 * f) : 0;
+    const parts = wrapText(g, l.t || '', W - pad * 2 - rw);
+    parts.forEach((p, i) => {
+      if (doDraw) {
+        if (l.c) { g.textAlign = 'center'; g.fillText(p, W / 2, y); }
+        else { g.textAlign = 'left'; g.fillText(p, pad, y); if (l.r && i === 0) { g.textAlign = 'right'; g.fillText(String(l.r), W - pad, y); } }
+      }
+      y += lh;
+    });
+  }
+  return y + Math.round(8 * f);
+}
+async function receiptPngs(lines, o) {
+  o = Object.assign({ paper: PRN.paper, tail: PRN.tail, sharp: PRN.sharp }, o || {});
+  const [wmm, hmm] = o.paper.split('x').map(Number), W = Math.round(wmm * 8);
+  try { await document.fonts.load('20px "Noto Sans Thai"'); await document.fonts.load('bold 20px "Noto Sans Thai"'); } catch (e) {}
+  await loadLogo();
+  const probe = document.createElement('canvas'); probe.width = W; probe.height = 10;
+  const used = paintReceipt(probe.getContext('2d'), W, lines, false);
+  const total = used + Math.round((o.tail || 0) * 8);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = total;
+  const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, total);
+  paintReceipt(g, W, lines, true);
+  if (o.sharp) {
+    const im = g.getImageData(0, 0, W, total), d = im.data;
+    for (let i = 0; i < d.length; i += 4) { const v = d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+  }
+  const H = hmm * 8;
+  if (!H) return [await new Promise(r => cv.toBlob(r, 'image/png'))];
+  // ฉลากขนาดคงที่: ตัดหน้าตามบรรทัด ไม่ตัดกลางตัวอักษร
+  const hs = lines.map(l => { const c = document.createElement('canvas'); c.width = W; c.height = 10; return paintReceipt(c.getContext('2d'), W, [l], false) - Math.round(18 * Math.min(1.35, Math.max(1, W / 480))); });
+  const groups = []; let cur = [], h = 0;
+  hs.forEach((x, i) => { if (cur.length && h + x > H - 24) { groups.push(cur); cur = []; h = 0; } cur.push(lines[i]); h += x; });
+  if (cur.length) groups.push(cur);
+  const outs = [];
+  for (const gp of groups) {
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const cg = c.getContext('2d');
+    cg.fillStyle = '#fff'; cg.fillRect(0, 0, W, H); paintReceipt(cg, W, gp, true);
+    if (o.sharp) { const im = cg.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const v = d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } cg.putImageData(im, 0, 0); }
+    outs.push(await new Promise(r => c.toBlob(r, 'image/png')));
+  }
+  return outs;
+}
+async function sharePngs(blobs, base, names) {
+  const files = blobs.map((b, i) => new File([b], (names && names[i]) || (base + (blobs.length > 1 ? '-' + (i + 1) : '')) + '.png', { type: 'image/png' }));
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files, title: 'ใบเสร็จ' }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 400));
+  toast('บันทึกภาพแล้ว เปิดในแอปเครื่องพิมพ์ > พิมพ์รูปภาพ');
+}
+function receiptLines(j) {
+  const m = j.member || {}, L = [];
+  L.push({ logo: 1 });
+  L.push({ t: 'องค์การบริหารส่วนตำบลเปลี่ยน', b: 1, c: 1, s: 22 });
+  L.push({ t: j.project_name || '', c: 1, s: 18 });
+  L.push({ line: 1 });
+  L.push({ t: 'ใบเสร็จรับซื้อขยะ', b: 1, c: 1, s: 24 });
+  L.push({ t: 'เลขที่', r: j.txn, s: 16 });
+  L.push({ t: 'วันที่', r: thDate(j.date) + ' ' + String(j.time || '').slice(0, 5), s: 18 });
+  L.push({ t: 'เลขบัญชี', r: m.member_id, s: 18 });
+  L.push({ t: 'ชื่อ  ' + (m.name || ''), s: 18 });
+  L.push({ line: 1 });
+  (j.lines || []).forEach(l => {
+    L.push({ t: l.seq + '. ' + l.item, s: 19 });
+    L.push({ t: '    ' + fmt(l.weight_kg) + ' กก. × ' + fm(l.price), r: fm(l.amount), s: 18 });
+  });
+  if ((j.lines || []).length) L.push({ line: 1 });
+  if (j.kg) L.push({ t: 'น้ำหนักรวม', r: fmt(j.kg) + ' กก.', s: 18 });
+  if (j.deposit) L.push({ t: 'ยอดรับซื้อวันนี้', b: 1, r: fm(j.deposit) + ' บาท', s: 21 });
+  if (j.withdrawn) L.push({ t: 'ถอนเงิน', b: 1, r: fm(j.withdrawn) + ' บาท', s: 21 });
+  L.push({ t: 'ยอดสะสมคงเหลือ', b: 1, r: fm(j.balance) + ' บาท', s: 21 });
+  L.push({ line: 1 });
+  L.push({ t: 'เจ้าหน้าที่: ' + (S.staff || '-'), s: 16 });
+  L.push({ t: 'ขอบคุณที่ร่วมโครงการ', c: 1, s: 18 });
+  return L;
+}
+function printReceipt(j) {
+  run(async () => { await sharePngs(await receiptPngs(receiptLines(j)), 'receipt-' + (j.txn || 'x')); });
+}
+function printLast() { if (window._lastTxn) printReceipt(window._lastTxn); }
+
+// ---------- ทดสอบพิมพ์ ----------
+const T_ITEMS = [
+  ['กระดาษลัง', 3.7, 12.5], ['ขวด PET', 7, 4], ['แก้วสีขาว', 1.2, 20], ['อลูมิเนียมกระป๋อง', 61, 1.35], ['เหล็กรวม', 8.4, 15],
+  ['HDPE เป่าใส เนื้ออมเขียว/ส้ม', 3, 2.5], ['เหล็กหนาพิเศษ (ข้ออ้อย, เหล็กบีม ไม่เกิน 80 ซม.)', 8.8, 30], ['กล่องนม', 2.5, 6],
+  ['อลูมิเนียมไส้แดง A1-2 ชั้น ไส้ครบ', 192, 0.8], ['ทองแดง#3 เส้นใหญ่', 360, 0.5], ['พลาสติกสีรวม', 3, 7], ['แบตขาว', 20.3, 3],
+  ['สแตนเลสชิ้นเล็ก', 36, 1.2], ['กระสอบ', 0.7, 9], ['กระดาษขาวดำ', 5.4, 8]
+];
+function sampleTxn(n) {
+  const lines = T_ITEMS.slice(0, n).map((x, i) => ({ seq: i + 1, item: x[0], weight_kg: x[2], price: x[1], amount: Math.round(x[1] * x[2] * 100) / 100 }));
+  const dep = Math.round(lines.reduce((a, l) => a + l.amount, 0) * 100) / 100;
+  const now = new Date();
+  return { member: { member_id: 'C0001', name: 'สมชาย ใจดี' }, project_name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน', txn: 'R' + todayStr().replace(/-/g, '') + '-TEST' + n, date: todayStr(), time: p2(now.getHours()) + ':' + p2(now.getMinutes()),
+    lines, kg: Math.round(lines.reduce((a, l) => a + l.weight_kg, 0) * 100) / 100, deposit: dep, balance: 1250 + dep, withdrawn: 0 };
+}
+function rulerLines(paper) {
+  const [wmm] = paper.split('x').map(Number), L = [{ t: 'ทดสอบขนาด ' + wmm + ' มม.', b: 1, c: 1, s: 24 }, { t: 'วัดไม้บรรทัด: เส้นด้านล่างต้องยาว ' + (wmm - 4) + ' มม.', c: 1, s: 16 }, { line: 1, thick: 1 }];
+  L.push({ t: '|' + '—'.repeat(Math.max(4, Math.floor(wmm / 4))) + '|', c: 1, s: 20 });
+  L.push({ t: 'ตัวอักษรเล็ก 16 / กลาง 20 / ใหญ่ 28', s: 16 }); L.push({ t: 'ตัวอักษรกลาง 0123456789 กขคงจ', s: 20 }); L.push({ t: 'ตัวใหญ่ 1,250.00', b: 1, s: 28 });
+  L.push({ line: 1, thick: 1 });
+  return L;
+}
+function testPrint(kind) {
+  run(async () => {
+    savePrn();
+    const o = { paper: PRN.paper };
+    const mk = n => receiptLines(sampleTxn(n));
+    if (kind === 'ruler') return sharePngs(await receiptPngs(rulerLines(PRN.paper), o), 'test-ruler');
+    if (kind === 'all') {
+      const bl = [].concat(await receiptPngs(mk(1), o), await receiptPngs(mk(5), o), await receiptPngs(mk(15), o));
+      return sharePngs(bl, 'test', ['test-1-short', 'test-2-medium', 'test-3-long']);
+    }
+    const n = { short: 1, medium: 5, long: 15 }[kind] || 5;
+    await sharePngs(await receiptPngs(mk(n), o), 'test-' + kind);
+  });
+}
+
+function openSet() { $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
 function saveSet() {
   S.url = $('s-url').value.trim(); S.pin = $('s-pin').value; S.staff = $('s-staff').value.trim();
   localStorage.setItem('url', S.url); localStorage.setItem('pin', S.pin); localStorage.setItem('staff', S.staff);
@@ -622,6 +866,190 @@ function closeRes() {
   if (cb) cb();
 }
 
+// ---------- ราคา / ตะกร้ารับซื้อ ----------
+let PRICES = [], PBY = {}, PINFO = { count: 0, date: '' }, lastSeq = null, pickMode = false;
+const thDate = d => { if (!d) return ''; const a = String(d).split('-'); return a.length === 3 ? a[2] + '/' + a[1] + '/' + (+a[0] + 543) : d; };
+const OFF = 'งดรับซื้อ';
+const fm = n => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function setPrices(list) {
+  PRICES = list || []; PBY = {}; PRICES.forEach(p => { PBY[p.seq] = p; });
+  PINFO = { count: PRICES.length, date: PRICES.reduce((a, p) => p.price_date > a ? p.price_date : a, '') };
+  renderPriceBar(); renderBasketMode();
+  if ($('pview').classList.contains('on')) renderPriceList();
+  rowsRefresh();
+}
+async function loadPrices() { const j = await api('prices'); setPrices(j.prices); return j; }
+function renderPriceBar() {
+  const el = $('price-bar'); if (!el) return;
+  if (!PRICES.length) {
+    el.className = 'warnbox';
+    el.innerHTML = 'ยังไม่มีตารางราคารับซื้อ อัปโหลดราคาก่อน หรือกรอกยอดเงินเองด้านล่าง<button class="btn alt sm" style="margin-top:8px" onclick="openPrices(false)">⬆️ อัปโหลดราคา</button>';
+  } else {
+    const old = PINFO.date && PINFO.date !== todayStr();
+    el.className = old ? 'warnbox' : 'note';
+    el.innerHTML = `ราคารับซื้อวันที่ <b>${esc(thDate(PINFO.date))}</b> · ${PINFO.count} รายการ${old ? '<br><span class="warn">ไม่ใช่ราคาของวันนี้ ถ้ามีราคาใหม่ให้อัปโหลดก่อนรับซื้อ</span>' : ''}
+      <div class="btns2" style="margin-top:8px"><button class="btn alt sm" onclick="openPrices(true)">📋 ดูรายการ / ค้นหา</button><button class="btn alt sm" onclick="openPrices(false)">⚙️ จัดการราคา</button></div>`;
+  }
+}
+function renderBasketMode() {
+  const has = PRICES.some(p => p.status !== OFF);
+  $('basket-wrap').hidden = !has;
+  const lg = $('legacy-wrap'); lg.open = !has;
+  $('legacy-sum').textContent = has ? 'กรอกยอดเงินเอง (ไม่ระบุประเภทขยะ)' : 'กรอกยอดเงินและน้ำหนัก';
+}
+const bRows = () => Array.from(document.querySelectorAll('#basket .brow'));
+function newRow() {
+  const d = document.createElement('div'); d.className = 'brow';
+  d.innerHTML = '<input class="bs" inputmode="numeric" placeholder="เลขที่" aria-label="เลขลำดับ"><input class="bk" inputmode="decimal" placeholder="กก." aria-label="น้ำหนัก กก."><div class="ba">-</div><button class="bx" type="button" aria-label="ลบแถว">✕</button><div class="bn"></div>';
+  const s = d.querySelector('.bs'), k = d.querySelector('.bk');
+  s.oninput = () => { s.value = s.value.replace(/\D/g, ''); rowSeq(d); };
+  k.oninput = () => rowCalc(d);
+  s.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); k.focus(); } };
+  k.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); nextRow(d); } };
+  s.onfocus = () => { lastSeq = s; s.select(); };
+  d.querySelector('.bx').onclick = () => { d.remove(); ensureEmpty(); totals(); };
+  $('basket').appendChild(d);
+  return d;
+}
+function rowSeq(d) {
+  const v = d.querySelector('.bs').value, n = d.querySelector('.bn');
+  const it = v ? PBY[+v] : null;
+  if (!v) { n.textContent = ''; n.className = 'bn'; }
+  else if (!it) { n.textContent = 'ไม่พบลำดับที่ ' + v; n.className = 'bn e'; }
+  else if (it.status === OFF) { n.innerHTML = `<b>${esc(it.item)}</b> · งดรับซื้อ`; n.className = 'bn e'; }
+  else { n.innerHTML = `<b>${esc(it.item)}</b> · ${fmt(it.price)} บาท/กก. <span class="mu">(${esc(it.category)})</span>`; n.className = 'bn'; }
+  rowCalc(d);
+}
+function rowCalc(d) {
+  const it = PBY[+d.querySelector('.bs').value] || null, kg = parseFloat(d.querySelector('.bk').value) || 0;
+  const ok = it && it.status !== OFF && it.price !== '';
+  d._amt = ok && kg > 0 ? Math.round(kg * it.price * 100) / 100 : 0;
+  d.querySelector('.ba').textContent = d._amt ? fm(d._amt) : '-';
+  d.classList.toggle('done', !!d._amt);
+  ensureEmpty(); totals();
+}
+function rowsRefresh() { bRows().forEach(d => { if (d.querySelector('.bs').value) rowSeq(d); }); }
+function ensureEmpty() {
+  const r = bRows();
+  if (!r.length || r[r.length - 1].classList.contains('done')) newRow();
+}
+function nextRow(d) {
+  let nx = d.nextElementSibling;
+  while (nx && !nx.classList.contains('brow')) nx = nx.nextElementSibling;
+  if (!nx) nx = newRow();
+  nx.querySelector('.bs').focus();
+}
+function basketReset() { $('basket').innerHTML = ''; newRow(); totals(); }
+function totals() {
+  const r = bRows().filter(d => d._amt > 0);
+  const kg = r.reduce((a, d) => a + (parseFloat(d.querySelector('.bk').value) || 0), 0), amt = r.reduce((a, d) => a + d._amt, 0);
+  const wd = parseFloat(($('bank-wd') || {}).value) || 0, el = $('btot');
+  const legacy = parseFloat($('bank-dep').value) || 0;
+  const dep = amt + (r.length ? 0 : legacy);
+  if (!cur.bank) { el.innerHTML = ''; return; }
+  const after = (cur.bankBal || 0) + dep - wd;
+  el.innerHTML = `<div class="trow"><span>${r.length} รายการ · รวมน้ำหนัก</span><b>${fmt(kg)} กก.</b></div><div class="trow big2"><span>ยอดรับซื้อครั้งนี้</span><b>${fm(amt)} บาท</b></div>` +
+    (wd ? `<div class="trow"><span>ถอนเงิน</span><b>${fmt(wd)} บาท</b></div>` : '') + `<div class="trow"><span>ยอดสะสมหลังบันทึก</span><b class="${after < 0 ? 'err' : 'ok'}">${fm(after)} บาท</b></div>`;
+}
+function basketItems() {
+  const out = [];
+  bRows().forEach((d, i) => {
+    const sv = d.querySelector('.bs').value, kv = d.querySelector('.bk').value;
+    if (!sv && !kv) return;
+    const it = PBY[+sv];
+    if (!sv) throw new Error('แถวที่ ' + (i + 1) + ': ยังไม่ได้ใส่เลขลำดับ');
+    if (!it) throw new Error('แถวที่ ' + (i + 1) + ': ไม่พบลำดับที่ ' + sv);
+    if (it.status === OFF) throw new Error('แถวที่ ' + (i + 1) + ': ' + it.item + ' งดรับซื้อ');
+    if (!(parseFloat(kv) > 0)) throw new Error('แถวที่ ' + (i + 1) + ': ใส่น้ำหนัก (กก.) ของ ' + it.item);
+    out.push({ seq: it.seq, weight: parseFloat(kv) });
+  });
+  return out;
+}
+
+// ---------- หน้าดู/จัดการราคา ----------
+function openPrices(pick) {
+  pickMode = !!pick && !!cur.bank && !$('bank-form').hidden;
+  $('pv-title').textContent = pick ? 'เลือกรายการ (แตะเพื่อใส่เลขลำดับ)' : 'ราคารับซื้อ';
+  $('pv-up').open = !pick && !PRICES.length;
+  $('pview').classList.add('on'); $('pv-q').value = ''; renderPriceList();
+  $('pr-date').value = todayStr();
+}
+function closePrices() { $('pview').classList.remove('on'); }
+function renderPriceList() {
+  const q = $('pv-q').value.trim().toLowerCase(), box = $('pv-list');
+  if (!PRICES.length) { box.innerHTML = '<div class="mu" style="padding:12px 0">ยังไม่มีรายการ อัปโหลดตารางราคาด้านล่าง</div>'; return; }
+  let cat = '', h = '', n = 0;
+  PRICES.forEach(p => {
+    if (q && !(String(p.seq) === q || (p.item + ' ' + p.category).toLowerCase().includes(q))) return;
+    n++;
+    if (p.category !== cat) { cat = p.category; h += `<div class="pcat">${esc(cat)}</div>`; }
+    const off = p.status === OFF;
+    h += `<div class="pr${off ? ' off' : ''}" onclick="pickPrice(${p.seq})"><b class="pn">${p.seq}</b><span class="pi">${esc(p.item)}</span><span class="pp">${off ? 'งด' : fmt(p.price)}</span><button class="pe" onclick="event.stopPropagation();editPrice(${p.seq})" aria-label="แก้ราคา">✏️</button></div>`;
+  });
+  box.innerHTML = h || '<div class="mu" style="padding:12px 0">ไม่พบรายการที่ค้นหา</div>';
+}
+function pickPrice(seq) {
+  if (!pickMode) return;
+  const p = PBY[seq]; if (p && p.status === OFF) { toast(p.item + ' งดรับซื้อ', true); return; }
+  closePrices();
+  let t = (lastSeq && lastSeq.isConnected && !lastSeq.closest('.brow').classList.contains('done')) ? lastSeq : null;
+  if (!t) { const free = bRows().filter(d => !d.classList.contains('done')); t = (free.length ? free[free.length - 1] : newRow()).querySelector('.bs'); }
+  t.value = seq; t.dispatchEvent(new Event('input')); t.closest('.brow').querySelector('.bk').focus();
+}
+function editPrice(seq) {
+  const p = PBY[seq]; if (!p) return;
+  const v = prompt(`ราคาใหม่ของ "${p.item}" (บาท/กก.)\nพิมพ์ "งด" ถ้าไม่รับซื้อ`, p.status === OFF ? 'งด' : p.price);
+  if (v === null) return;
+  run(async () => {
+    const off = /งด/.test(v);
+    const j = await api('updatePrice', off ? { seq, status: OFF } : { seq, price: v.replace(/,/g, '') });
+    setPrices(j.prices); toast('แก้ราคาแล้ว');
+  });
+}
+function exportPrices() {
+  run(async () => {
+    if (!PRICES.length) throw new Error('ยังไม่มีตารางราคา');
+    const aoa = [['ลำดับ', 'หมวด', 'ชื่อสินค้า', 'หน่วย', 'ราคา/กก. (บาท)', 'สถานะ']].concat(PRICES.map(p => [p.seq, p.category, p.item, p.unit, p.price === '' ? '' : p.price, p.status]));
+    const name = 'ตารางราคา-' + todayStr();
+    if (window.XLSX) downloadXlsx(name, { 'ราคา': aoa }); else downloadCsv(name, aoa);
+  });
+}
+let PRUP = null;
+function prPick(input) {
+  const f = input.files[0]; if (!f) return;
+  const out = $('pr-out'); out.innerHTML = '<div class="mu" style="margin-top:8px">กำลังตรวจสอบไฟล์...</div>';
+  run(async () => {
+    try {
+      const rows = mapRows(await readAoa(f), 'prices');
+      PRUP = { rows, filename: f.name };
+      const r = await api('importPrices', { rows, dry: true, price_date: $('pr-date').value });
+      renderPrPreview(r);
+    } catch (e) { out.innerHTML = `<div class="errbox">${esc(e.message)}</div>`; PRUP = null; if (e.message === 'ยกเลิก') throw e; }
+  });
+}
+function renderPrPreview(r) {
+  const bad = r.errors.length > 0, out = $('pr-out');
+  const ch = r.changed.slice(0, 40).map(c => `<tr><td>${esc(c.item)}</td><td class="n">${c.old_status === OFF ? 'งด' : fz(c.old_price)}</td><td class="n"><b>${c.status === OFF ? 'งด' : fz(c.price)}</b></td></tr>`).join('');
+  let h = `<div class="note" style="margin-top:10px"><b>ผลตรวจสอบ (ยังไม่ได้บันทึก)</b><br>ราคาวันที่ ${esc(thDate(r.price_date))} · ในไฟล์ ${r.total} แถว · ถูกต้อง <b>${r.ok}</b> · ผิดพลาด <b class="${bad ? 'err' : ''}">${r.errors.length}</b><br>รายการใหม่ ${r.added.length} · ราคา/สถานะเปลี่ยน ${r.changed.length} · เหมือนเดิม ${r.same} · หายไปจากตาราง ${r.removed.length}</div>`;
+  h += errList(r.errors, []);
+  if (r.removed.length) h += `<div class="warnbox">รายการเดิมที่ไม่อยู่ในไฟล์ใหม่ (จะถูกเอาออกจากตารางราคา ประวัติเก่าไม่กระทบ): ${r.removed.slice(0, 15).map(x => esc(x.item)).join(', ')}${r.removed.length > 15 ? ' ...' : ''}</div>`;
+  if (r.added.length) h += `<div class="note">รายการใหม่: ${r.added.slice(0, 15).map(x => esc(x.item)).join(', ')}${r.added.length > 15 ? ' ...' : ''}</div>`;
+  if (ch) h += `<div class="tw"><table><tr><th>รายการที่เปลี่ยน</th><th class="n">เดิม</th><th class="n">ใหม่</th></tr>${ch}</table></div>${r.changed.length > 40 ? `<div class="mu">... และอีก ${r.changed.length - 40} รายการ</div>` : ''}`;
+  h += `<button class="btn" id="pr-go" ${bad || !r.ok ? 'disabled' : ''} onclick="prGo()">ใช้ตารางราคานี้ (${r.ok} รายการ)</button>${bad ? '<div class="mu" style="margin-top:6px">ต้องแก้ไฟล์ให้ไม่มีแถวผิดพลาดก่อน จึงจะบันทึกได้</div>' : ''}`;
+  out.innerHTML = h;
+}
+function prGo() {
+  run(async () => {
+    if (!PRUP) throw new Error('กรุณาเลือกไฟล์ก่อน');
+    const b = $('pr-go'); b.disabled = true; b.textContent = 'กำลังบันทึก...';
+    try {
+      const r = await api('importPrices', { rows: PRUP.rows, price_date: $('pr-date').value });
+      $('pr-out').innerHTML = `<div class="note" style="margin-top:10px"><b class="ok">บันทึกตารางราคาแล้ว ${r.ok} รายการ</b> (ราคาวันที่ ${esc(thDate(r.price_date))})</div>`;
+      PRUP = null; $('pr-file').value = ''; await loadPrices(); toast('บันทึกตารางราคาแล้ว');
+    } catch (e) { b.disabled = false; b.textContent = 'ลองอีกครั้ง'; throw e; }
+  });
+}
+
 // ---------- ธนาคารขยะ ----------
 function memBox(m, bal) {
   const c = PJ[m.project] || {};
@@ -639,6 +1067,7 @@ async function loadMember(key) {
   $('bank-form').hidden = false;
   $('bank-date').textContent = todayStr();
   ['bank-dep', 'bank-kg', 'bank-wd'].forEach(i => $(i).value = '');
+  basketReset();
   const closed = m.status === 'closed';
   $('bank-closed').hidden = !closed; $('bank-fields').hidden = closed;
   $('bank-close').hidden = PJ[m.project].withdraw || !(j.balance > 0);
@@ -657,19 +1086,37 @@ function scanFor(kind, mode) {
 }
 function manual() { run(async () => { const k = $('bank-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี'); await loadMember(k); }); }
 
+function resultHtml(j) {
+  const rows = (j.lines || []).map(l => `<div class="lrow"><span>${esc(l.seq)}. ${esc(l.item)}<small>${fmt(l.weight_kg)} กก. × ${fm(l.price)}</small></span><b>${fm(l.amount)}</b></div>`).join('');
+  return `<div>${esc(j.member.name)}</div>${rows ? `<div class="lines">${rows}</div>` : ''}
+    ${j.deposit ? `<div class="trow" style="margin-top:8px"><span>ยอดรับซื้อ${j.kg ? ' · ' + fmt(j.kg) + ' กก.' : ''}</span><b>${fm(j.deposit)} บาท</b></div>` : ''}
+    ${j.withdrawn ? `<div class="trow"><span>ถอนเงิน</span><b>${fm(j.withdrawn)} บาท</b></div>` : ''}
+    <div class="mu" style="margin-top:6px">ยอดสะสมคงเหลือ</div><div class="big ok">${fm(j.balance)} บาท</div>
+    ${PRN.on ? '<button class="btn" onclick="event.stopPropagation();printLast()">🖨️ พิมพ์ใบเสร็จ</button>' : ''}
+    <button class="btn alt" onclick="closeRes()">ปิด</button>`;
+}
 function saveBank() {
   run(async () => {
     if (!cur.bank) throw new Error('กรุณาแตะบัตรหรือสแกน QR ก่อน');
+    const hasBasket = !$('basket-wrap').hidden;
+    const items = hasBasket ? basketItems() : [];
     const dep = parseFloat($('bank-dep').value) || 0, kg = parseFloat($('bank-kg').value) || 0;
-    if (dep > 0 && kg <= 0) throw new Error('กรุณากรอกน้ำหนักขยะ (กก.)');
+    if (items.length && (dep > 0 || kg > 0)) throw new Error('มีทั้งรายการขยะและช่อง "กรอกยอดเงินเอง" ให้เลือกใช้อย่างใดอย่างหนึ่ง');
+    const payload = { member_id: cur.bank.member_id, project: cur.bank.project, withdraw: PJ[cur.bank.project].withdraw ? ($('bank-wd').value || 0) : 0 };
+    if (items.length) payload.items = items;
+    else {
+      if (dep > 0 && kg <= 0) throw new Error('กรุณากรอกน้ำหนักขยะ (กก.)');
+      payload.deposit = dep; payload.weight = kg;
+    }
     const b = $('bank-save'); b.disabled = true;
     try {
-      const j = await api('bank', { member_id: cur.bank.member_id, project: cur.bank.project, deposit: dep, weight: kg, withdraw: PJ[cur.bank.project].withdraw ? ($('bank-wd').value || 0) : 0 });
-      cur.bankBal = j.balance;
+      const j = await api('bank', payload);
+      cur.bankBal = j.balance; window._lastTxn = j;
       $('bank-mem').innerHTML = memBox(j.member, j.balance);
       $('bank-close').hidden = PJ[cur.bank.project].withdraw || !(j.balance > 0);
       ['bank-dep', 'bank-kg', 'bank-wd'].forEach(i => $(i).value = '');
-      showRes('✅', 'บันทึกแล้ว', `<div>${esc(j.member.name)}</div><div class="mu">ยอดคงเหลือใหม่</div><div class="big ok">${fmt(j.balance)} บาท</div>`, 3000);
+      basketReset();
+      showRes('✅', 'บันทึกแล้ว', resultHtml(j), 0);
     } finally { b.disabled = false; }
   });
 }
@@ -679,8 +1126,9 @@ function closeAccount() {
     const m = cur.bank;
     if (!confirm(`ถอนยอดทั้งหมด ${fmt(cur.bankBal)} บาท ของ ${m.name} และปิดบัญชี?\nทำแล้วย้อนกลับไม่ได้`)) return;
     const j = await api('bank', { member_id: m.member_id, project: m.project, close: true });
+    window._lastTxn = j;
     await loadMember(m.member_id);
-    showRes('✅', 'ปิดบัญชีแล้ว', `<div>${esc(m.name)}</div><div class="mu">ถอนยอดทั้งหมด</div><div class="big ok">${fmt(j.withdrawn)} บาท</div>`, 0);
+    showRes('✅', 'ปิดบัญชีแล้ว', resultHtml(j), 0);
   });
 }
 
@@ -868,7 +1316,7 @@ function loadHist() {
 let lastReport = null;
 function fillReportWhat() {
   const sel = $('r-what'), keep = sel.value;
-  const opts = [['bank:community', PJ.community.name], ['bank:kids', PJ.kids.name], ['bank:all', 'ธนาคารขยะ รวมทั้งสองโครงการ'], ['oil:', 'น้ำมันเก่าแลกน้ำมันใหม่']]
+  const opts = [['items:community', 'สรุปตามประเภทขยะ: ' + PJ.community.short], ['items:kids', 'สรุปตามประเภทขยะ: ' + PJ.kids.short], ['items:all', 'สรุปตามประเภทขยะ: รวมทั้งสองโครงการ'], ['bank:community', 'ยอดเงิน: ' + PJ.community.name], ['bank:kids', 'ยอดเงิน: ' + PJ.kids.name], ['bank:all', 'ยอดเงิน: รวมทั้งสองโครงการ'], ['oil:', 'น้ำมันเก่าแลกน้ำมันใหม่']]
     .concat(ACTS.map(a => ['event:' + a, 'กิจกรรม: ' + a]));
   sel.innerHTML = opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
   if (keep && opts.some(o => o[0] === keep)) sel.value = keep;
@@ -892,7 +1340,8 @@ function loadReport() {
   run(async () => {
     const [kind, arg] = $('r-what').value.split(':');
     const q = { kind, year: $('r-year').value };
-    if (kind === 'bank') q.project = arg === 'all' ? '' : arg;
+    if (kind === 'bank' || kind === 'items') q.project = arg === 'all' ? '' : arg;
+    if (kind === 'items') q.month = $('r-month').value;
     if (kind === 'event') q.event_name = arg;
     const r = await api('report', q);
     lastReport = r;
@@ -901,6 +1350,7 @@ function loadReport() {
   });
 }
 function renderReport(r) {
+  if (r.kind === 'items') return renderItemsReport(r);
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const head = first => '<tr><th>' + first + '</th>' + cols.map(c => `<th class="n">${c[1]}</th>`).join('') + '</tr>';
   const rowHtml = (label, o, cls) => `<tr class="${cls || ''}"><td>${label}</td>` + cols.map(c => `<td class="n">${fz(o[c[0]])}</td>`).join('') + '</tr>';
@@ -922,7 +1372,45 @@ function renderReport(r) {
     <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>
     <div class="card"><h2>${r.kind === 'event' ? 'ผู้เข้าร่วมรายคน' : 'สรุปรายคน'} ปี ${+r.year + 543}</h2><div class="tw">${peopleT}</div></div>`;
 }
+function renderItemsReport(r) {
+  const t = r.total, scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+  const tiles = [[t.sellers, 'ผู้มาขาย (คน)'], [t.tx, 'จำนวนครั้งที่ขาย'], [t.kg, 'น้ำหนักรวม (กก.) *'], [t.baht, 'ยอดซื้อรวม (บาท)']];
+  const catRows = r.categories.map(c => `<details class="cat"><summary><span>${esc(c.category)}</span><span class="n">${fmt(c.kg)} กก.</span><span class="n">${fmt(c.baht)} บาท</span></summary>
+    <table><tr><th>รายการ</th><th class="n">กก.</th><th class="n">บาท</th><th class="n">ครั้ง</th></tr>${c.items.map(i => `<tr><td>${esc(i.seq ? i.seq + '. ' : '')}${esc(i.item)}</td><td class="n">${fmt(i.kg)}</td><td class="n">${fmt(i.baht)}</td><td class="n">${i.count}</td></tr>`).join('')}</table></details>`).join('');
+  const u = r.unspecified;
+  const unspec = (u.tx || u.baht) ? `<div class="trow" style="margin-top:8px"><span>ไม่ระบุประเภท (ข้อมูลย้อนหลัง / กรอกยอดเอง) ${u.tx} ครั้ง</span><b>${u.kg ? fmt(u.kg) + ' กก. · ' : ''}${fmt(u.baht)} บาท</b></div>` : '';
+  const mHead = '<tr><th>เดือน</th><th class="n">ผู้ขาย (คน)</th><th class="n">ครั้ง</th><th class="n">กก. *</th><th class="n">ยอดซื้อ (บาท)</th></tr>';
+  const mRows = r.months.map(m => `<tr><td>${thMonth(m.month)}</td><td class="n">${fz(m.sellers)}</td><td class="n">${fz(m.tx)}</td><td class="n">${fz(m.kg)}</td><td class="n">${fz(m.baht)}</td></tr>`).join('');
+  const yRows = r.yearly.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${fz(y.sellers)}</td><td class="n">${fz(y.tx)}</td><td class="n">${fz(y.kg)}</td><td class="n">${fz(y.baht)}</td></tr>`).join('');
+  $('r-out').innerHTML = `
+    <div class="card"><h2>${esc(r.title)}</h2><div class="mu">สรุปตามประเภทขยะ · ${esc(scopeTxt)}</div>
+      <div class="grid" style="margin-top:10px">${tiles.map(x => `<div class="stat"><div class="v">${fmt(x[0])}</div><div class="l">${x[1]}</div></div>`).join('')}</div>
+      <div class="btns2"><button class="btn alt" onclick="exportReport('xlsx')">⬇️ Excel</button><button class="btn alt" onclick="exportReport('csv')">⬇️ CSV</button></div>
+    </div>
+    <div class="card"><h2>ขยะแต่ละประเภท (${esc(scopeTxt)})</h2>
+      ${catRows || '<div class="mu">ยังไม่มีรายการที่ระบุประเภทในช่วงนี้</div>'}${unspec}
+      <div class="mu" style="margin-top:8px">* กก. นับเฉพาะรายการที่บันทึกน้ำหนักไว้ ข้อมูลย้อนหลังที่ไม่มีน้ำหนักไม่ถูกนับ แตะแต่ละหมวดเพื่อดูรายการ</div></div>
+    <div class="card"><h2>รายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table>${mHead}${mRows}</table></div></div>
+    <div class="card"><h2>รายปี</h2><div class="tw"><table>${mHead.replace('เดือน', 'ปี (พ.ศ.)')}${yRows || ''}</table></div></div>`;
+}
+function itemsArrays(r) {
+  const scope = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+  const cat = [[r.title + ' · ' + scope], ['หมวด', 'ลำดับ', 'รายการ', 'น้ำหนัก (กก.)', 'ยอด (บาท)', 'ครั้ง']];
+  r.categories.forEach(c => {
+    c.items.forEach(i => cat.push([c.category, i.seq || '', i.item, i.kg, i.baht, i.count]));
+    cat.push([c.category + ' รวม', '', '', c.kg, c.baht, '']);
+  });
+  if (r.unspecified.tx || r.unspecified.baht) cat.push(['ไม่ระบุประเภท', '', '', r.unspecified.kg, r.unspecified.baht, r.unspecified.tx]);
+  cat.push(['รวมทั้งหมด', '', '', r.total.kg, r.total.baht, r.total.tx], ['ผู้มาขาย (คน)', '', '', r.total.sellers]);
+  const head = ['ช่วง', 'ผู้ขาย (คน)', 'ครั้ง', 'น้ำหนัก (กก.)', 'ยอดซื้อ (บาท)'];
+  return {
+    'ตามประเภท': cat,
+    'รายเดือน': [head].concat(r.months.map(m => [thMonth(m.month), m.sellers, m.tx, m.kg, m.baht])),
+    'รายปี': [head].concat(r.yearly.map(y => [+y.year + 543, y.sellers, y.tx, y.kg, y.baht]))
+  };
+}
 function reportArrays(r) {
+  if (r.kind === 'items') return itemsArrays(r);
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const hd = first => [first].concat(cols.map(c => c[1]));
   const row = (l, o) => [l].concat(cols.map(c => o[c[0]]));
@@ -937,6 +1425,7 @@ function exportReport(type) {
     if (!lastReport) throw new Error('ยังไม่มีรายงาน');
     const a = reportArrays(lastReport), name = 'รายงาน-' + lastReport.title.replace(/[\\/:*?"<>|]/g, '') + '-' + (+lastReport.year + 543);
     if (type === 'xlsx') downloadXlsx(name, a);
+    else if (lastReport.kind === 'items') downloadCsv(name, a['ตามประเภท'].concat([[], ['รายเดือน']], a['รายเดือน'], [[], ['รายปี']], a['รายปี']));
     else downloadCsv(name, a['รายเดือน'].concat([[], ['รายปี']], a['รายปี'], [[], ['รายคน']], a['รายคน']));
   });
 }
@@ -990,11 +1479,17 @@ const SYN = {
   date: ['วันที่ขาย', 'วันที่', 'date'],
   deposit: ['ยอดฝาก(บาท)', 'ยอดฝาก', 'ยอดขาย(บาท)', 'ยอดขาย', 'จำนวนเงิน', 'deposit', 'depositbaht'],
   weight: ['น้ำหนัก(กก.)', 'น้ำหนัก', 'weight', 'weightkg'],
-  withdraw: ['ยอดถอน(บาท)', 'ยอดถอน', 'withdraw', 'withdrawbaht']
+  withdraw: ['ยอดถอน(บาท)', 'ยอดถอน', 'withdraw', 'withdrawbaht'],
+  seq: ['ลำดับ', 'เลขลำดับ', 'ลำดับที่', 'no', 'seq'],
+  category: ['หมวด', 'หมวดหมู่', 'หมวดสินค้า', 'category'],
+  item: ['ชื่อสินค้า', 'รายการ', 'ชื่อรายการ', 'สินค้า', 'item'],
+  unit: ['หน่วย', 'unit'],
+  price: ['ราคา/กก.(บาท)', 'ราคา/กก.', 'ราคาต่อกก.', 'ราคา(บาท)', 'ราคา', 'price'],
+  status: ['สถานะ', 'status']
 };
 const normH = s => String(s || '').toLowerCase().replace(/[\s_\-\.]/g, '').replace(/\(กก\)/g, '(กก.)');
 const NSYN = {}; Object.keys(SYN).forEach(k => SYN[k].forEach(s => { NSYN[normH(s)] = k; }));
-const KIND_FIELDS = { members: ['account_no', 'member_code', 'name', 'guardian', 'address', 'phone'], sales: ['account_no', 'member_code', 'date', 'deposit', 'weight', 'withdraw'] };
+const KIND_FIELDS = { members: ['account_no', 'member_code', 'name', 'guardian', 'address', 'phone'], sales: ['account_no', 'member_code', 'date', 'deposit', 'weight', 'withdraw'], prices: ['seq', 'category', 'item', 'unit', 'price', 'status'] };
 
 function parseCsv(text) {
   const first = text.split(/\r?\n/)[0] || '';
@@ -1041,6 +1536,9 @@ function mapRows(aoa, kind) {
   }
   if (hi < 0) throw new Error('ไม่พบแถวหัวคอลัมน์ ให้ใช้แม่แบบที่ดาวน์โหลดจากหน้านี้');
   if (kind === 'members' && !('name' in map)) throw new Error('ไม่พบคอลัมน์ "ชื่อ-นามสกุล" ในไฟล์');
+  if (kind === 'prices') {
+    ['item', 'category', 'price'].forEach(k => { if (!(k in map)) throw new Error('ไม่พบคอลัมน์ "' + ({ item: 'ชื่อสินค้า', category: 'หมวด', price: 'ราคา/กก. (บาท)' })[k] + '" ในไฟล์ ให้ดาวน์โหลดตารางราคาปัจจุบันเป็นแม่แบบ'); });
+  }
   if (kind === 'sales') {
     if (!('date' in map)) throw new Error('ไม่พบคอลัมน์ "วันที่ขาย" ในไฟล์');
     if (!('deposit' in map) && !('withdraw' in map)) throw new Error('ไม่พบคอลัมน์ "ยอดฝาก (บาท)" ในไฟล์');
@@ -1160,6 +1658,7 @@ function init() {
     if (j.projects) { PJ = j.projects; buildSeg(); if (!PJ[proj]) proj = 'community'; setProj(proj, true); }
     ratio = j.oil_ratio || 2; $('ratio').textContent = ratio;
     fillActs(j.activities);
+    await loadPrices();
   });
 }
 buildSeg(); setProj(proj, true);
