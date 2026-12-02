@@ -412,6 +412,13 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <label>เว้นท้ายใบเสร็จ (ไว้ฉีก/ตัด)</label>
   <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
   <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
+  <label>วิธีส่งไปเครื่องพิมพ์</label>
+  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option></select>
+  <div id="ble-box" style="display:none">
+    <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="bleConnect()">🔗 เชื่อมต่อเครื่องพิมพ์</button><button class="btn alt sm" style="padding:10px 6px" onclick="bleForget()">ตัดการเชื่อมต่อ</button></div>
+    <div id="ble-st" class="mu" style="font-size:13px;margin:6px 0">ยังไม่เชื่อมต่อ</div>
+    <div class="mu" style="font-size:12px">กดเชื่อมต่อแล้วเลือกเครื่อง (เช่น PT-210, BT-II) ถ้าไม่เห็นเครื่องในรายการ แปลว่าไม่ใช่บลูทูธ BLE ให้ใช้วิธีส่งภาพไปแอปแทน ตั้งกระดาษ 48 มม. สำหรับเครื่อง 58 มม. ทั่วไป</div>
+  </div>
   <div class="mu" style="font-size:13px;margin:10px 0 2px">ทดสอบก่อนใช้จริง: ส่งภาพไปแอปเครื่องพิมพ์ (เช่น Labelife) แล้วกดพิมพ์ในแอป</div>
   <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('short')">ใบสั้น (1 รายการ)</button><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('medium')">ใบกลาง (5)</button>
   <button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('long')">ใบยาว (15)</button><button class="btn alt sm" style="padding:10px 6px" onclick="testPrint('ruler')">วัดขนาด/ไม้บรรทัด</button></div>
@@ -524,13 +531,13 @@ function setProj(p, quiet) {
 
 const LOGO_BW = "data:image/png;base64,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";
 // ---------- ตั้งค่าเครื่องพิมพ์ใบเสร็จ ----------
-const PRN = { paper: '80x0', tail: 5, on: true, sharp: true };
+const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'share' };
 try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
 function savePrn() {
-  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked;
+  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; bleUi();
   try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
 }
-function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; }
+function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; $('s-mode').value = PRN.mode || 'share'; bleUi(); }
 
 let LOGO_IMG = null;
 function loadLogo() {
@@ -614,7 +621,81 @@ async function receiptPngs(lines, o) {
   }
   return outs;
 }
+// ---------- พิมพ์ตรงผ่านบลูทูธ (Web Bluetooth + ESC/POS) ----------
+const BLE_SVC = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+  '0000ff00-0000-1000-8000-00805f9b34fb', '0000ffe0-0000-1000-8000-00805f9b34fb', '0000fee7-0000-1000-8000-00805f9b34fb', '0000ae30-0000-1000-8000-00805f9b34fb', '00001101-0000-1000-8000-00805f9b34fb'];
+let BLE = { dev: null, ch: null };
+function bleUi() {
+  const b = $('ble-box'); if (!b) return;
+  const ok = !!navigator.bluetooth;
+  b.style.display = PRN.mode === 'ble' ? 'block' : 'none';
+  const st = $('ble-st');
+  if (PRN.mode === 'ble') st.textContent = !ok ? '❌ เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth (ใช้ Chrome บน Android) ' : (BLE.ch && BLE.dev && BLE.dev.gatt.connected ? '✅ เชื่อมต่อแล้ว: ' + (BLE.dev.name || 'เครื่องพิมพ์') : 'ยังไม่เชื่อมต่อ');
+}
+async function bleFindChar(dev) {
+  const srv = await dev.gatt.connect();
+  const list = await srv.getPrimaryServices();
+  for (const sv of list) {
+    const cs = await sv.getCharacteristics();
+    const c = cs.find(x => x.properties.writeWithoutResponse) || cs.find(x => x.properties.write);
+    if (c) return c;
+  }
+  throw new Error('ไม่พบช่องส่งข้อมูลของเครื่องพิมพ์ (อาจไม่ใช่เครื่อง BLE)');
+}
+async function bleConnect() {
+  if (!navigator.bluetooth) { bleUi(); toast('เบราว์เซอร์นี้ไม่รองรับบลูทูธ ใช้ Chrome บน Android'); return; }
+  try {
+    if (!BLE.dev) BLE.dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SVC });
+    BLE.dev.addEventListener && BLE.dev.addEventListener('gattserverdisconnected', () => { BLE.ch = null; bleUi(); });
+    BLE.ch = await bleFindChar(BLE.dev);
+    bleUi(); toast('เชื่อมต่อเครื่องพิมพ์แล้ว');
+  } catch (e) { BLE.dev = null; BLE.ch = null; bleUi(); if (e.name !== 'NotFoundError') toast('เชื่อมต่อไม่สำเร็จ: ' + (e.message || e)); }
+}
+function bleForget() { try { if (BLE.dev && BLE.dev.gatt.connected) BLE.dev.gatt.disconnect(); } catch (e) {} BLE.dev = null; BLE.ch = null; bleUi(); }
+async function bleEnsure() {
+  if (BLE.ch && BLE.dev && BLE.dev.gatt.connected) return BLE.ch;
+  if (BLE.dev) { try { BLE.ch = await bleFindChar(BLE.dev); return BLE.ch; } catch (e) { BLE.dev = null; } }
+  BLE.dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SVC });
+  BLE.ch = await bleFindChar(BLE.dev); bleUi(); return BLE.ch;
+}
+// ภาพ -> ESC/POS raster (GS v 0) แบ่งเป็นแถบ ไม่ให้บัฟเฟอร์เครื่องล้น
+async function escposFromBlob(blob) {
+  const bmp = await createImageBitmap(blob), W = Math.ceil(bmp.width / 8) * 8, H = bmp.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(bmp, 0, 0);
+  const d = g.getImageData(0, 0, W, H).data, wb = W / 8, out = [];
+  for (let y0 = 0; y0 < H; y0 += 128) {
+    const h = Math.min(128, H - y0), row = new Uint8Array(wb * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) {
+      const i = ((y0 + y) * W + x) * 4;
+      if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) row[y * wb + (x >> 3)] |= 0x80 >> (x & 7);
+    }
+    out.push(new Uint8Array([0x1d, 0x76, 0x30, 0, wb & 255, wb >> 8, h & 255, h >> 8]), row);
+  }
+  return out;
+}
+async function bleWrite(ch, bytes) {
+  const N = 100, nr = !!ch.properties.writeWithoutResponse;
+  for (let i = 0; i < bytes.length; i += N) {
+    const part = bytes.slice(i, i + N);
+    if (nr && ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(part); else await ch.writeValue(part);
+    await new Promise(r => setTimeout(r, nr ? 12 : 2));
+  }
+}
+async function blePrint(blobs) {
+  const ch = await bleEnsure();
+  await bleWrite(ch, new Uint8Array([0x1b, 0x40]));
+  for (const b of blobs) {
+    for (const part of await escposFromBlob(b)) await bleWrite(ch, part);
+    await bleWrite(ch, new Uint8Array([0x1b, 0x64, 3]));
+    await new Promise(r => setTimeout(r, 300));
+  }
+}
 async function sharePngs(blobs, base, names) {
+  if (PRN.mode === 'ble') {
+    try { await blePrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); return; }
+    catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์ตรงไม่สำเร็จ (' + (e.message || e) + ') ส่งภาพไปแอปแทน'); }
+  }
   const files = blobs.map((b, i) => new File([b], (names && names[i]) || (base + (blobs.length > 1 ? '-' + (i + 1) : '')) + '.png', { type: 'image/png' }));
   if (navigator.canShare && navigator.canShare({ files })) {
     try { await navigator.share({ files, title: 'ใบเสร็จ' }); return; } catch (e) { if (e.name === 'AbortError') return; }
