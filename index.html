@@ -92,20 +92,23 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:600;padding:6px 0}
 #printview .pbar{position:sticky;top:0;background:var(--g);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:2}
 #printview .pbar span{flex:1;font-size:14px}
 #printview .pbar button{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;background:#fff;color:var(--g)}
-.qgrid{display:grid;grid-template-columns:repeat(3,62mm);gap:6mm;justify-content:center;padding:10mm}
-.qcard{border:1px dashed #888;border-radius:3mm;height:72mm;padding:3mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#000;background:#fff}
-.qcard .qh{font-size:11pt;font-weight:700;line-height:1.2}
-.qcard img{width:42mm;height:42mm;image-rendering:pixelated}
-.qcard .qn{font-size:12pt;font-weight:700;line-height:1.2}
-.qcard .qi{font-size:14pt;font-weight:700;letter-spacing:.06em}
-.qcard .qm{font-size:9pt;color:#333}
-@media (max-width:640px){.qgrid{grid-template-columns:repeat(auto-fill,minmax(62mm,1fr));padding:12px}}
+.qgrid{display:grid;grid-template-columns:repeat(3,50mm);gap:4mm;justify-content:center;padding:10mm}
+.qcard{width:50mm;height:80mm;box-sizing:border-box;border:.2mm dashed #999;border-radius:3mm;padding:3mm 2.5mm;text-align:center;break-inside:avoid;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#000;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qcard .qlogo{width:14mm;height:14mm;object-fit:contain}
+.qcard .qh{font-size:8.5pt;font-weight:700;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.qcard img.qr{width:31mm;height:31mm;image-rendering:pixelated}
+.qcard .qn{font-size:9.5pt;font-weight:700;line-height:1.2}
+.qcard .qi{font-size:12pt;font-weight:700;letter-spacing:.06em}
+.slips{padding:12px;text-align:center}
+.slips img{width:120mm;max-width:100%;display:block;margin:0 auto 6mm;border:1px dashed #bbb;background:#fff}
+@media (max-width:640px){.qgrid{grid-template-columns:repeat(auto-fill,50mm);padding:12px}}
 @media print{
   @page{size:A4;margin:8mm}
   body>*:not(#printview){display:none!important}
   #printview{position:static;display:block!important;overflow:visible}
   #printview .pbar{display:none}
-  .qgrid{padding:0;grid-template-columns:repeat(3,62mm)}
+  .qgrid{padding:0;grid-template-columns:repeat(3,50mm);gap:4mm}
+  .slips{padding:0}.slips img{border:0;margin:0 auto 8mm;break-inside:avoid}
 }
 
 header h1{display:flex;align-items:center;gap:10px}
@@ -413,7 +416,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <select id="s-paper" onchange="savePrn()">
     <option value="48x0">ม้วนต่อเนื่อง กว้าง 48 มม.</option><option value="58x0">ม้วนต่อเนื่อง กว้าง 58 มม.</option><option value="76x0">ม้วนต่อเนื่อง กว้าง 76 มม.</option>
     <option value="80x0">ม้วนต่อเนื่อง กว้าง 80 มม.</option><option value="100x0">ม้วนต่อเนื่อง กว้าง 100 มม.</option>
-    <option value="100x150">ฉลาก 100 × 150 มม.</option><option value="100x75">ฉลาก 100 × 75 มม.</option><option value="80x60">ฉลาก 80 × 60 มม.</option>
+    <option value="a4">กระดาษ A4 (เครื่องพิมพ์ทั่วไป ใบเสร็จกว้าง 120 มม.)</option><option value="100x150">ฉลาก 100 × 150 มม.</option><option value="100x75">ฉลาก 100 × 75 มม.</option><option value="80x60">ฉลาก 80 × 60 มม.</option>
   </select>
   <label>เว้นท้ายใบเสร็จ (ไว้ฉีก/ตัด)</label>
   <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
@@ -539,6 +542,7 @@ const LOGO_BW = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAGAAQAAAACMv
 // ---------- ตั้งค่าเครื่องพิมพ์ใบเสร็จ ----------
 const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'share' };
 try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
+const paperDims = p => (p === 'a4' ? '120x0' : p).split('x').map(Number);
 function savePrn() {
   PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; bleUi();
   try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
@@ -597,7 +601,7 @@ function paintReceipt(g, W, lines, doDraw) {
 }
 async function receiptPngs(lines, o) {
   o = Object.assign({ paper: PRN.paper, tail: PRN.tail, sharp: PRN.sharp }, o || {});
-  const [wmm, hmm] = o.paper.split('x').map(Number), W = Math.round(wmm * 8);
+  const [wmm, hmm] = paperDims(o.paper), W = Math.round(wmm * 8);
   try { await document.fonts.load('20px "Noto Sans Thai"'); await document.fonts.load('bold 20px "Noto Sans Thai"'); } catch (e) {}
   await loadLogo();
   const probe = document.createElement('canvas'); probe.width = W; probe.height = 10;
@@ -697,7 +701,14 @@ async function blePrint(blobs) {
     await new Promise(r => setTimeout(r, 300));
   }
 }
+function showSlips(blobs) {
+  const g = $('pv-grid'); g.className = 'slips';
+  g.innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="ใบเสร็จ">`).join('');
+  $('pv-info').textContent = 'ใบเสร็จ A4: กด "พิมพ์" แล้วเลือกเครื่องพิมพ์ (ขนาดกระดาษ A4, ขนาด 100%)';
+  $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
+}
 async function sharePngs(blobs, base, names) {
+  if (PRN.paper === 'a4') { showSlips(blobs); return; }
   if (PRN.mode === 'ble') {
     try { await blePrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); return; }
     catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์ตรงไม่สำเร็จ (' + (e.message || e) + ') ส่งภาพไปแอปแทน'); }
@@ -755,7 +766,7 @@ function sampleTxn(n) {
     lines, kg: Math.round(lines.reduce((a, l) => a + l.weight_kg, 0) * 100) / 100, deposit: dep, balance: 1250 + dep, withdrawn: 0 };
 }
 function rulerLines(paper) {
-  const [wmm] = paper.split('x').map(Number), L = [{ t: 'ทดสอบขนาด ' + wmm + ' มม.', b: 1, c: 1, s: 24 }, { t: 'วัดไม้บรรทัด: เส้นด้านล่างต้องยาว ' + (wmm - 4) + ' มม.', c: 1, s: 16 }, { line: 1, thick: 1 }];
+  const [wmm] = paperDims(paper), L = [{ t: 'ทดสอบขนาด ' + wmm + ' มม.', b: 1, c: 1, s: 24 }, { t: 'วัดไม้บรรทัด: เส้นด้านล่างต้องยาว ' + (wmm - 4) + ' มม.', c: 1, s: 16 }, { line: 1, thick: 1 }];
   L.push({ t: '|' + '—'.repeat(Math.max(4, Math.floor(wmm / 4))) + '|', c: 1, s: 20 });
   L.push({ t: 'ตัวอักษรเล็ก 16 / กลาง 20 / ใหญ่ 28', s: 16 }); L.push({ t: 'ตัวอักษรกลาง 0123456789 กขคงจ', s: 20 }); L.push({ t: 'ตัวใหญ่ 1,250.00', b: 1, s: 28 });
   L.push({ line: 1, thick: 1 });
@@ -939,9 +950,10 @@ async function bindOk() {
   try { $('m-bind').classList.remove('on'); bindRes = null; b.res(acc); } catch (e) { b.rej(e); }
 }
 // เครื่องอ่าน USB: เลขบัตร (UID) -> ค้นสมาชิก ถ้าไม่พบให้ผูกกับเลขบัญชีทันที
+let LU = null; // ผลค้นหาล่าสุดจากการแตะบัตร ใช้ซ้ำใน loadMember เพื่อไม่ต้องเรียกเซิร์ฟเวอร์สองรอบ
 async function resolveUid(cands) {
   for (const c of cands) {
-    try { const j = await api('lookup', { key: c, project: proj }); return j.member.member_id; }
+    try { const j = await api('lookup', { key: c, project: proj }); LU = { key: j.member.member_id, j, t: Date.now() }; return j.member.member_id; }
     catch (e) { if (!/ไม่พบสมาชิก/.test(e.message || '')) throw e; }
   }
   const uid = cands[0], acc = await bindAsk(uid);
@@ -959,11 +971,13 @@ function qrImg(text) {
   const q = window.qrcode(0, 'M'); q.addData(String(text)); q.make();
   return q.createDataURL(8, 2);
 }
+const CARD_TITLE = { community: 'สมาชิก อถล. อบต.เปลี่ยน', kids: 'ธนาคารขยะหนูน้อยตำบลเปลี่ยน' };
 function qrCardHtml(m) {
-  const c = PJ[m.project] || {};
-  return `<div class="qcard"><div class="qh">${esc(c.name || '')}</div><img src="${qrImg(m.member_id)}" alt="QR ${esc(m.member_id)}"><div class="qn">${esc(m.name)}</div><div class="qi">${esc(m.member_id)}</div><div class="qm">${m.member_code ? 'รหัส ' + esc(m.member_code) : '&nbsp;'}</div></div>`;
+  const logo = (document.querySelector('header .logo') || {}).src || '';
+  return `<div class="qcard"><img class="qlogo" src="${logo}" alt=""><div class="qh">${esc(CARD_TITLE[m.project] || (PJ[m.project] || {}).name || '')}</div><img class="qr" src="${qrImg(m.member_id)}" alt="QR ${esc(m.member_id)}"><div><div class="qn">${esc(m.name)}</div><div class="qi">${esc(m.member_id)}</div></div></div>`;
 }
 function showPrint(list, info) {
+  $('pv-grid').className = 'qgrid';
   $('pv-grid').innerHTML = list.map(qrCardHtml).join('');
   $('pv-info').textContent = info;
   $('printview').classList.add('on');
@@ -1197,7 +1211,8 @@ function memBox(m, bal) {
   <div class="mu" style="margin-top:6px">ยอดคงเหลือ${m.status === 'closed' ? ' (ปิดบัญชีแล้ว)' : ''}</div><div class="bal">${fmt(bal)} บาท</div></div>`;
 }
 async function loadMember(key) {
-  const j = await api('lookup', { key, project: proj });
+  let j;
+  if (LU && LU.key === key && Date.now() - LU.t < 8000) { j = LU.j; LU = null; } else j = await api('lookup', { key, project: proj });
   const m = j.member;
   if (m.project !== proj) { setProj(m.project, true); toast('สลับไปโครงการ ' + PJ[m.project].short + ' ตามสมาชิกที่สแกน'); }
   cur.bank = m; cur.bankBal = j.balance;
