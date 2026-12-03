@@ -242,7 +242,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     <div class="only-community"><label>ที่อยู่</label><input id="m-addr"></div>
     <label><span class="only-community">เบอร์โทร</span><span class="only-kids">เบอร์โทรผู้ปกครอง (ไม่บังคับ)</span></label><input id="m-tel" type="tel" inputmode="tel">
     <div class="row">
-      <div><label>รหัสสมาชิก (ไม่บังคับ)</label><input id="m-code" autocapitalize="characters"></div>
+      <div><label>รหัสสมาชิก / เลขบัตร (แตะบัตรที่เครื่องอ่าน USB ได้)</label><input id="m-code" autocapitalize="characters"></div>
       <div><label>เลขบัญชี (เว้นว่าง = อัตโนมัติ)</label><input id="m-acc" class="ph-acc" autocapitalize="characters" maxlength="8"></div>
     </div>
     <button class="btn only-community" onclick="registerMember()">ลงทะเบียน และแตะบัตรเปล่าเพื่อเขียน</button>
@@ -391,6 +391,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 </nav>
 
 <!-- Modals -->
+<div class="modal" id="m-usb"><div class="mbox"><div class="ic pulse">💳</div><div class="big">แตะบัตรที่เครื่องอ่าน</div><input id="usb-in" inputmode="none" autocomplete="off" placeholder="เลขบัตรจะขึ้นที่นี่" style="text-align:center;margin:10px 0"><button class="btn alt" onclick="usbCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-nfc"><div class="mbox"><div class="ic pulse">📲</div><div class="big" id="nfc-msg">แตะบัตรที่ด้านหลังโทรศัพท์</div><button class="btn alt" onclick="nfcCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-qr"><div class="mbox"><div class="big" style="font-size:20px;margin-top:0">เล็งกล้องไปที่ QR</div><video id="qr-video" muted playsinline></video><button class="btn alt" onclick="qrCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-res" onclick="closeRes()"><div class="mbox"><div class="ic" id="res-ic">✅</div><div class="big" id="res-name"></div><div id="res-body"></div></div></div>
@@ -401,6 +402,9 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
   <button class="btn" onclick="saveSet()">บันทึกการตั้งค่า</button>
   <button class="btn alt" onclick="testConn()">🔍 ทดสอบการเชื่อมต่อ</button>
+  <h3 style="margin-top:18px">💳 เครื่องอ่านบัตร (เครื่องนี้)</h3>
+  <select id="s-reader" onchange="saveRd()"><option value="phone">NFC ในตัวเครื่อง (Chrome บน Android)</option><option value="usb">เครื่องอ่านบัตร USB (ต่อสาย)</option></select>
+  <div class="mu" style="font-size:12px;margin:4px 0">แบบ USB: เสียบเครื่องอ่าน กดแตะบัตร แล้วเลขบัตร (UID) จะขึ้นเอง ระบบใช้ช่อง "รหัสสมาชิก" ผูกบัตรกับสมาชิก</div>
   <h3 style="margin-top:18px">🖨️ ใบเสร็จ</h3>
   <label class="chk2"><input type="checkbox" id="s-pon" onchange="savePrn()"> แสดงปุ่มพิมพ์ใบเสร็จหลังบันทึก (เครื่องนี้)</label>
   <label>ขนาดกระดาษ</label>
@@ -413,7 +417,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
   <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
   <label>วิธีส่งไปเครื่องพิมพ์</label>
-  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option></select>
+  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="save">บันทึกภาพลงเครื่อง แล้วเปิดแอปเครื่องพิมพ์เลือกรูปเอง (Labelife)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option></select>
   <div id="ble-box" style="display:none">
     <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="bleConnect()">🔗 เชื่อมต่อเครื่องพิมพ์</button><button class="btn alt sm" style="padding:10px 6px" onclick="bleForget()">ตัดการเชื่อมต่อ</button></div>
     <div id="ble-st" class="mu" style="font-size:13px;margin:6px 0">ยังไม่เชื่อมต่อ</div>
@@ -697,11 +701,11 @@ async function sharePngs(blobs, base, names) {
     catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์ตรงไม่สำเร็จ (' + (e.message || e) + ') ส่งภาพไปแอปแทน'); }
   }
   const files = blobs.map((b, i) => new File([b], (names && names[i]) || (base + (blobs.length > 1 ? '-' + (i + 1) : '')) + '.png', { type: 'image/png' }));
-  if (navigator.canShare && navigator.canShare({ files })) {
+  if (PRN.mode !== 'save' && navigator.canShare && navigator.canShare({ files })) {
     try { await navigator.share({ files, title: 'ใบเสร็จ' }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   files.forEach((f, i) => setTimeout(() => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); }, i * 400));
-  toast('บันทึกภาพแล้ว เปิดในแอปเครื่องพิมพ์ > พิมพ์รูปภาพ');
+  toast('บันทึกภาพแล้ว (ดูในโฟลเดอร์ดาวน์โหลด/แกลเลอรี) เปิด Labelife > พิมพ์รูปภาพ แล้วเลือกภาพล่าสุด');
 }
 function receiptLines(j) {
   const m = j.member || {}, L = [];
@@ -770,7 +774,7 @@ function testPrint(kind) {
   });
 }
 
-function openSet() { $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
+function openSet() { $('s-reader').value = RD; $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
 function saveSet() {
   S.url = $('s-url').value.trim(); S.pin = $('s-pin').value; S.staff = $('s-staff').value.trim();
   localStorage.setItem('url', S.url); localStorage.setItem('pin', S.pin); localStorage.setItem('staff', S.staff);
@@ -819,7 +823,25 @@ function nfcCancel() { if (nfcCtrl) nfcCtrl.abort(); nfcHide(); }
 function nfcCheck() {
   if (!('NDEFReader' in window)) throw new Error('เครื่องนี้ไม่รองรับ NFC บนเว็บ ใช้ Chrome บน Android หรือสแกน QR/พิมพ์เลขบัญชีแทน');
 }
+let RD = 'phone'; try { RD = localStorage.getItem('rd') || 'phone'; } catch (e) {}
+function saveRd() { RD = $('s-reader').value; try { localStorage.setItem('rd', RD); } catch (e) {} }
+let usbRej = null;
+function usbCancel() { if (usbRej) usbRej(new Error('ยกเลิก')); }
+function usbRead() {
+  return new Promise((res, rej) => {
+    const inp = $('usb-in'), m = $('m-usb'); inp.value = ''; m.classList.add('on');
+    let tm = null, done = false;
+    const fin = (ok, v) => { if (done) return; done = true; clearTimeout(tm); inp.onkeydown = inp.oninput = inp.onblur = null; m.classList.remove('on'); usbRej = null; ok ? res(v) : rej(v); };
+    usbRej = e => fin(false, e);
+    const take = () => { const v = inp.value.trim(); if (v) { try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} fin(true, v); } };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); take(); } };
+    inp.oninput = () => { clearTimeout(tm); if (inp.value.trim().length >= 6) tm = setTimeout(take, 600); };
+    inp.onblur = () => { if (!done) setTimeout(() => inp.focus(), 50); };
+    setTimeout(() => inp.focus(), 50);
+  });
+}
 async function nfcRead() {
+  if (RD === 'usb') return usbRead();
   nfcCheck();
   nfcCtrl = new AbortController();
   const sig = nfcCtrl.signal;
@@ -842,6 +864,7 @@ async function nfcRead() {
   } finally { nfcHide(); nfcCtrl.abort(); }
 }
 async function nfcWrite(text) {
+  if (RD === 'usb') return;
   nfcCheck();
   nfcCtrl = new AbortController();
   nfcShow('แตะบัตรเปล่าเพื่อเขียน ' + text);
@@ -1275,6 +1298,7 @@ function pickPhoto(inp, prevId) {
 function registerMember() {
   run(async () => {
     const kids = proj === 'kids';
+    if (RD === 'usb' && !kids && !$('m-code').value.trim()) throw new Error('แตะบัตรที่เครื่องอ่านในช่อง "รหัสสมาชิก" ก่อนลงทะเบียน (เลขบัตรจะขึ้นเอง)');
     const j = await api('register', {
       project: proj, name: $('m-name').value, guardian: kids ? $('m-guard').value : '', address: kids ? '' : $('m-addr').value,
       phone: $('m-tel').value, member_code: $('m-code').value, account_no: $('m-acc').value, photo: kids ? '' : (photos['m-prev'] || '')
@@ -1292,7 +1316,7 @@ function registerMember() {
       $('m-result').innerHTML = `<div class="mem">${m.photo ? `<img class="avatar" src="${m.photo}">` : ''}<b>${esc(m.name)}</b><div>เลขบัญชี <b>${esc(id)}</b></div>${m.member_code ? `<div class="mu">รหัสสมาชิก ${esc(m.member_code)}</div>` : ''}</div>`;
       try {
         await nfcWrite(id);
-        showRes('✅', 'เขียนบัตรสำเร็จ', `<div class="mu">เลขบัญชี</div><div class="big ok">${esc(id)}</div>`, 3000);
+        showRes('✅', RD === 'usb' ? 'ผูกบัตรสำเร็จ' : 'เขียนบัตรสำเร็จ', `<div class="mu">เลขบัญชี</div><div class="big ok">${esc(id)}</div>`, 3000);
       } catch (e) {
         $('m-result').innerHTML += `<p class="warn">ลงทะเบียนแล้ว แต่เขียนบัตรไม่สำเร็จ: ${esc(e.message)}<br>ใช้ช่อง "เขียนบัตรใหม่" ด้านล่างกับเลข ${esc(id)}</p>`;
       }
@@ -1320,6 +1344,7 @@ function editSave() {
 function editPrintQr() { run(async () => { if (!cur.edit) throw new Error('กรุณาค้นหาสมาชิกก่อน'); showPrint([cur.edit], 'QR ของ ' + cur.edit.name); }); }
 function rewriteCard() {
   run(async () => {
+    if (RD === 'usb') throw new Error('โหมดเครื่องอ่าน USB: ผูกบัตรใหม่ที่เมนูแก้ไขสมาชิก ช่อง "รหัสสมาชิก"');
     const k = $('m-rewrite').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี');
     const j = await api('lookup', { key: k, project: proj });
     await nfcWrite(j.member.member_id);
