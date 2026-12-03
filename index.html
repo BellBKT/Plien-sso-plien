@@ -422,7 +422,9 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
   <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
   <label>วิธีส่งไปเครื่องพิมพ์</label>
-  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="save">บันทึกภาพลงเครื่อง แล้วเปิดแอปเครื่องพิมพ์เลือกรูปเอง (Labelife)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option></select>
+  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="save">บันทึกภาพลงเครื่อง แล้วเปิดแอปเครื่องพิมพ์เลือกรูปเอง (Labelife)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option><option value="wifi">พิมพ์ผ่าน WiFi (ESP32-S3 + D520BT)</option></select>
+  <label>IP ของ ESP32 (ใช้กับโหมด WiFi)</label>
+  <input id="s-ip" placeholder="192.168.1.50" onchange="savePrn()">
   <div id="ble-box" style="display:none">
     <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="bleConnect()">🔗 เชื่อมต่อเครื่องพิมพ์</button><button class="btn alt sm" style="padding:10px 6px" onclick="bleForget()">ตัดการเชื่อมต่อ</button></div>
     <div id="ble-st" class="mu" style="font-size:13px;margin:6px 0">ยังไม่เชื่อมต่อ</div>
@@ -544,10 +546,10 @@ const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'share' };
 try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
 const paperDims = p => (p === 'a4' ? '120x0' : p).split('x').map(Number);
 function savePrn() {
-  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; bleUi();
+  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; PRN.ip = $('s-ip').value.trim(); bleUi();
   try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
 }
-function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; $('s-mode').value = PRN.mode || 'share'; bleUi(); }
+function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; $('s-mode').value = PRN.mode || 'share'; $('s-ip').value = PRN.ip || ''; bleUi(); }
 
 let LOGO_IMG = null;
 function loadLogo() {
@@ -701,6 +703,27 @@ async function blePrint(blobs) {
     await new Promise(r => setTimeout(r, 300));
   }
 }
+// ---------- พิมพ์ผ่าน WiFi: ภาพ -> TSPL ส่งไป ESP32 ----------
+async function tsplFromBlob(blob) {
+  const bmp = await createImageBitmap(blob), wb = Math.ceil(bmp.width / 8), H = bmp.height;
+  const c = document.createElement('canvas'); c.width = wb * 8; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, H); g.drawImage(bmp, 0, 0);
+  const d = g.getImageData(0, 0, c.width, H).data, bits = new Uint8Array(wb * H).fill(255); // บิต 0 = ดำ
+  for (let y = 0; y < H; y++) for (let x = 0; x < c.width; x++) {
+    const i = (y * c.width + x) * 4;
+    if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) bits[y * wb + (x >> 3)] &= ~(0x80 >> (x & 7));
+  }
+  const [wmm, hmm] = paperDims(PRN.paper);
+  const head = `SIZE ${wmm} mm,${hmm || Math.ceil(H / 8)} mm\r\nGAP ${hmm ? 3 : 0} mm,0\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`;
+  return new Blob([head, bits, '\r\nPRINT 1\r\n']);
+}
+async function wifiPrint(blobs) {
+  if (!PRN.ip) throw new Error('ยังไม่ได้ใส่ IP ของ ESP32');
+  for (const b of blobs) {
+    const r = await fetch('http://' + PRN.ip + '/print', { method: 'POST', body: await tsplFromBlob(b), targetAddressSpace: 'local' });
+    if (!r.ok) throw new Error('ESP32 ตอบ ' + r.status);
+  }
+}
 function showSlips(blobs) {
   const g = $('pv-grid'); g.className = 'slips';
   g.innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="ใบเสร็จ">`).join('');
@@ -712,6 +735,11 @@ function showSlips(blobs) {
 }
 async function sharePngs(blobs, base, names) {
   if (PRN.paper === 'a4') { showSlips(blobs); return; }
+  if (PRN.mode === 'wifi') {
+    try { await wifiPrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); }
+    catch (e) { toast('พิมพ์ผ่าน WiFi ไม่สำเร็จ: ' + (e.message || e)); }
+    return;
+  }
   if (PRN.mode === 'ble') {
     try { await blePrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); return; }
     catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์ตรงไม่สำเร็จ (' + (e.message || e) + ') ส่งภาพไปแอปแทน'); }
