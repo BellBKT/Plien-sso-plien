@@ -242,7 +242,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     <div class="only-community"><label>ที่อยู่</label><input id="m-addr"></div>
     <label><span class="only-community">เบอร์โทร</span><span class="only-kids">เบอร์โทรผู้ปกครอง (ไม่บังคับ)</span></label><input id="m-tel" type="tel" inputmode="tel">
     <div class="row">
-      <div><label>รหัสสมาชิก / เลขบัตร (แตะบัตรที่เครื่องอ่าน USB ได้)</label><input id="m-code" autocapitalize="characters"></div>
+      <div><label>รหัสสมาชิก / เลขบัตร (แตะบัตรที่เครื่องอ่าน USB ได้)</label><input id="m-code" autocapitalize="characters" onfocus="this.select()"><button type="button" class="btn alt sm" style="margin-top:6px" onclick="scanCode('m-code')">💳 แตะบัตรอ่านเลข</button></div>
       <div><label>เลขบัญชี (เว้นว่าง = อัตโนมัติ)</label><input id="m-acc" class="ph-acc" autocapitalize="characters" maxlength="8"></div>
     </div>
     <button class="btn only-community" onclick="registerMember()">ลงทะเบียน และแตะบัตรเปล่าเพื่อเขียน</button>
@@ -271,7 +271,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
       <div data-for="kids"><label>ชื่อผู้ปกครอง</label><input id="e-guard"></div>
       <div data-for="community"><label>ที่อยู่</label><input id="e-addr"></div>
       <label>เบอร์โทร</label><input id="e-tel" type="tel" inputmode="tel">
-      <label>รหัสสมาชิก</label><input id="e-code" autocapitalize="characters">
+      <label>รหัสสมาชิก / เลขบัตร</label><input id="e-code" autocapitalize="characters" onfocus="this.select()"><button type="button" class="btn alt sm" style="margin-top:6px" onclick="scanCode('e-code')">💳 แตะบัตรอ่านเลข (แทนที่เลขเดิม)</button>
       <button class="btn" onclick="editSave()">💾 บันทึกการแก้ไข</button>
       <button class="btn alt" onclick="editPrintQr()">🖨️ แสดง / พิมพ์ QR ของสมาชิกคนนี้</button>
     </div>
@@ -826,6 +826,7 @@ function nfcCheck() {
 let RD = 'phone'; try { RD = localStorage.getItem('rd') || 'phone'; } catch (e) {}
 function saveRd() { RD = $('s-reader').value; try { localStorage.setItem('rd', RD); } catch (e) {} }
 let usbRej = null;
+function scanCode(id) { run(async () => { if (RD !== 'usb') throw new Error('ไปที่ ตั้งค่า > เครื่องอ่านบัตร แล้วเลือก เครื่องอ่านบัตร USB ก่อน'); $(id).value = (await usbRead()).toUpperCase(); toast('ใส่เลขบัตรแล้ว กดบันทึกเพื่อยืนยัน'); }); }
 function usbCancel() { if (usbRej) usbRej(new Error('ยกเลิก')); }
 function usbRead() {
   return new Promise((res, rej) => {
