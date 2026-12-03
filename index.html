@@ -706,6 +706,9 @@ function showSlips(blobs) {
   g.innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="ใบเสร็จ">`).join('');
   $('pv-info').textContent = 'ใบเสร็จ A4: กด "พิมพ์" แล้วเลือกเครื่องพิมพ์ (ขนาดกระดาษ A4, ขนาด 100%)';
   $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
+  // เปิดหน้าต่างพิมพ์ให้ทันทีเมื่อรูปพร้อม ไม่ต้องกดปุ่มพิมพ์อีกครั้ง
+  const imgs = Array.from(g.querySelectorAll('img'));
+  Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => setTimeout(() => { try { window.print(); } catch (e) {} }, 150));
 }
 async function sharePngs(blobs, base, names) {
   if (PRN.paper === 'a4') { showSlips(blobs); return; }
