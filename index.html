@@ -391,6 +391,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 </nav>
 
 <!-- Modals -->
+<div class="modal" id="m-bind"><div class="mbox"><div class="ic">🔗</div><div class="big">บัตรนี้ยังไม่ผูกกับสมาชิก</div><div class="mu" id="bind-uid" style="margin:4px 0 8px"></div><label>พิมพ์เลขบัญชีของเจ้าของบัตร</label><input id="bind-acc" placeholder="เช่น C0099" autocapitalize="characters" style="text-align:center"><button class="btn" onclick="bindOk()">ผูกบัตรนี้</button><button class="btn alt" onclick="bindNo()">ยกเลิก</button></div></div>
 <div class="modal" id="m-usb"><div class="mbox"><div class="ic pulse">💳</div><div class="big">แตะบัตรที่เครื่องอ่าน</div><input id="usb-in" inputmode="none" autocomplete="off" placeholder="เลขบัตรจะขึ้นที่นี่" style="text-align:center;margin:10px 0"><button class="btn alt" onclick="usbCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-nfc"><div class="mbox"><div class="ic pulse">📲</div><div class="big" id="nfc-msg">แตะบัตรที่ด้านหลังโทรศัพท์</div><button class="btn alt" onclick="nfcCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-qr"><div class="mbox"><div class="big" style="font-size:20px;margin-top:0">เล็งกล้องไปที่ QR</div><video id="qr-video" muted playsinline></video><button class="btn alt" onclick="qrCancel()">ยกเลิก</button></div></div>
@@ -918,7 +919,29 @@ async function qrRead() {
     });
   } finally { stream.getTracks().forEach(t => t.stop()); v.srcObject = null; $('m-qr').classList.remove('on'); }
 }
-const scanId = mode => mode === 'qr' ? qrRead() : nfcRead();
+let bindRes = null;
+function bindAsk(uid) {
+  return new Promise((res, rej) => { $('bind-uid').textContent = 'เลขบัตร ' + uid; $('bind-acc').value = ''; $('m-bind').classList.add('on'); bindRes = { res, rej }; setTimeout(() => $('bind-acc').focus(), 80); });
+}
+function bindNo() { $('m-bind').classList.remove('on'); if (bindRes) bindRes.rej(new Error('ยกเลิก')); bindRes = null; }
+async function bindOk() {
+  const acc = $('bind-acc').value.trim(); if (!acc) { toast('กรุณาพิมพ์เลขบัญชี', true); return; }
+  const b = bindRes; if (!b) return;
+  try { $('m-bind').classList.remove('on'); bindRes = null; b.res(acc); } catch (e) { b.rej(e); }
+}
+// เครื่องอ่าน USB: เลขบัตร (UID) -> ค้นสมาชิก ถ้าไม่พบให้ผูกกับเลขบัญชีทันที
+async function usbKey() {
+  const uid = await usbRead();
+  try { const j = await api('lookup', { key: uid, project: proj }); return j.member.member_id; }
+  catch (e) {
+    if (!/ไม่พบสมาชิก/.test(e.message || '')) throw e;
+    const acc = await bindAsk(uid);
+    const j = await api('updateMember', { member_id: acc, project: proj, member_code: uid });
+    toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว');
+    return j.member.member_id;
+  }
+}
+const scanId = mode => mode === 'qr' ? qrRead() : (RD === 'usb' ? usbKey() : nfcRead());
 
 // ---------- QR สร้าง / พิมพ์ ----------
 function qrImg(text) {
