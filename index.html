@@ -398,6 +398,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 <div class="modal" id="m-res" onclick="closeRes()"><div class="mbox"><div class="ic" id="res-ic">✅</div><div class="big" id="res-name"></div><div id="res-body"></div></div></div>
 <div class="modal" id="m-set"><div class="mbox" style="text-align:left">
   <h2>⚙️ ตั้งค่า</h2>
+  <div class="mu" style="font-size:12px">เวอร์ชันหน้าเว็บ: 2026-12-03-ผูกบัตรอัตโนมัติ</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -859,7 +860,15 @@ async function nfcRead() {
         for (const rec of e.message.records) {
           if (rec.recordType === 'text') { text = new TextDecoder(rec.encoding || 'utf-8').decode(rec.data).trim(); break; }
         }
-        if (!text) { rej(new Error('บัตรนี้ยังไม่ได้ลงทะเบียน (ไม่มีเลขบัญชี)')); return; }
+        if (!text) {
+          // บัตรที่ยังไม่ได้เขียนเลขบัญชี: ใช้เลขประจำบัตร (UID) แบบเดียวกับเครื่องอ่าน USB (เลขฐานสิบ)
+          const by = String(e.serialNumber || '').split(':').filter(Boolean).map(h => parseInt(h, 16));
+          if (by.length && by.every(n => n >= 0 && n < 256)) {
+            const be = by.reduce((a, n) => a * 256n + BigInt(n), 0n).toString(), le = by.slice().reverse().reduce((a, n) => a * 256n + BigInt(n), 0n).toString();
+            res({ cands: be === le ? [be] : [be, le] }); return;
+          }
+          rej(new Error('อ่านเลขประจำบัตรไม่ได้ ลองแตะใหม่')); return;
+        }
         res(text);
       };
     });
@@ -930,18 +939,19 @@ async function bindOk() {
   try { $('m-bind').classList.remove('on'); bindRes = null; b.res(acc); } catch (e) { b.rej(e); }
 }
 // เครื่องอ่าน USB: เลขบัตร (UID) -> ค้นสมาชิก ถ้าไม่พบให้ผูกกับเลขบัญชีทันที
-async function usbKey() {
-  const uid = await usbRead();
-  try { const j = await api('lookup', { key: uid, project: proj }); return j.member.member_id; }
-  catch (e) {
-    if (!/ไม่พบสมาชิก/.test(e.message || '')) throw e;
-    const acc = await bindAsk(uid);
-    const j = await api('updateMember', { member_id: acc, project: proj, member_code: uid });
-    toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว');
-    return j.member.member_id;
+async function resolveUid(cands) {
+  for (const c of cands) {
+    try { const j = await api('lookup', { key: c, project: proj }); return j.member.member_id; }
+    catch (e) { if (!/ไม่พบสมาชิก/.test(e.message || '')) throw e; }
   }
+  const uid = cands[0], acc = await bindAsk(uid);
+  const j = await api('updateMember', { member_id: acc, project: proj, member_code: uid });
+  toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว');
+  return j.member.member_id;
 }
-const scanId = mode => mode === 'qr' ? qrRead() : (RD === 'usb' ? usbKey() : nfcRead());
+async function usbKey() { return resolveUid([await usbRead()]); }
+async function phoneKey() { const r = await nfcRead(); return typeof r === 'string' ? r : resolveUid(r.cands); }
+const scanId = mode => mode === 'qr' ? qrRead() : (RD === 'usb' ? usbKey() : phoneKey());
 
 // ---------- QR สร้าง / พิมพ์ ----------
 function qrImg(text) {
@@ -1212,7 +1222,25 @@ function scanFor(kind, mode) {
     }
   });
 }
-function manual() { run(async () => { const k = $('bank-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี'); await loadMember(k); }); }
+// เครื่องอ่านแบบคีย์บอร์ดจะพิมพ์เลขแล้วกด Enter เอง: ให้ช่องค้นหารับ Enter
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target || !e.target.id) return;
+  if (e.target.id === 'bank-key') { e.preventDefault(); manual(); }
+  else if (e.target.id === 'e-key') { e.preventDefault(); editLoad(); }
+});
+function manual() {
+  run(async () => {
+    const k = $('bank-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี');
+    try { await loadMember(k); }
+    catch (e) {
+      // เลขยาวแบบเลขบัตร (จากเครื่องอ่าน USB ที่พิมพ์ลงช่อง) และยังไม่ผูก -> ถามเลขบัญชีแล้วผูกให้
+      if (!/ไม่พบสมาชิก/.test(e.message || '') || !/^\d{7,}$/.test(k)) throw e;
+      const acc = await bindAsk(k);
+      const j = await api('updateMember', { member_id: acc, project: proj, member_code: k });
+      toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว'); await loadMember(j.member.member_id);
+    }
+  });
+}
 
 function resultHtml(j) {
   const rows = (j.lines || []).map(l => `<div class="lrow"><span>${esc(l.seq)}. ${esc(l.item)}<small>${fmt(l.weight_kg)} กก. × ${fm(l.price)}</small></span><b>${fm(l.amount)}</b></div>`).join('');
