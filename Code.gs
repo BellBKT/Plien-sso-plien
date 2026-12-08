@@ -6,6 +6,7 @@
 // ===== ตั้งค่า (แก้ได้) =====
 const PIN = '1234';      // รหัสผ่านเจ้าหน้าที่ ควรเปลี่ยนก่อนใช้งานจริง
 const TZ = 'Asia/Bangkok';
+const OIL_BAG_KG = 1;    // น้ำมันใหม่บรรจุถุงละกี่ กก. (แลกได้เฉพาะถุงเต็ม เศษฝากไว้แลกครั้งหน้า)
 const OIL_RATIO = 2;     // น้ำมันเก่า 2 กก. แลกน้ำมันใหม่ 1 กก.
 const PHOTO_FOLDER = 'อบต-รูปสมาชิก'; // โฟลเดอร์ใน Google Drive เก็บรูป (เป็นส่วนตัว ไม่แชร์สาธารณะ)
 
@@ -19,7 +20,7 @@ const PROJECTS = {
 const DEF = {
   Members:    { h: ['member_id', 'member_code', 'project', 'name', 'guardian', 'address', 'phone', 'photo_id', 'status', 'created_at'], t: ['member_id', 'member_code', 'phone', 'created_at'] },
   Bank:       { h: ['timestamp', 'date', 'project', 'member_id', 'name', 'deposit_baht', 'weight_kg', 'withdraw_baht', 'balance_after', 'staff', 'source', 'batch', 'txn'], t: ['timestamp', 'date', 'member_id', 'batch', 'txn'] },
-  Oil:        { h: ['timestamp', 'date', 'member_id', 'name', 'address', 'phone', 'old_oil_kg', 'new_oil_kg', 'staff'], t: ['timestamp', 'date', 'member_id', 'phone'] },
+  Oil:        { h: ['timestamp', 'date', 'member_id', 'name', 'address', 'phone', 'old_oil_kg', 'new_oil_kg', 'staff', 'carry_before_kg', 'carry_after_kg', 'bags', 'txn'], t: ['timestamp', 'date', 'member_id', 'phone', 'txn'] },
   Events:     { h: ['timestamp', 'date', 'time', 'event_name', 'member_id', 'name'], t: ['timestamp', 'date', 'time', 'member_id'] },
   Activities: { h: ['event_name', 'created_at'], t: ['created_at'] },
   Prices:     { h: ['seq', 'category', 'item', 'unit', 'price', 'status', 'price_date', 'updated_at'], t: ['price_date', 'updated_at'] },
@@ -113,6 +114,14 @@ function num_(v) {
   return isNaN(n) ? 0 : n;
 }
 function round2_(n) { return Math.round(n * 100) / 100; }
+
+// ยอดน้ำมันเก่าที่ฝากไว้ของสมาชิก (กก.): carry_after_kg ของรายการล่าสุด ถ้าไม่เคยมีให้เป็น 0
+function oilCarry_(memberId) {
+  const id = String(memberId).toUpperCase();
+  const mine = rows_('Oil').filter(function (r) { return String(r.member_id).toUpperCase() === id; });
+  if (!mine.length) return 0;
+  return num_(mine[mine.length - 1].carry_after_kg);
+}
 
 // ===== สมาชิก =====
 function proj_(p) {
@@ -635,6 +644,7 @@ const ACTIONS = {
     return {
       activities: rows_('Activities').map(function (r) { return r.event_name; }),
       oil_ratio: OIL_RATIO,
+      oil_bag_kg: OIL_BAG_KG,
       projects: PROJECTS,
       prices: priceInfo_()
     };
@@ -806,17 +816,46 @@ const ACTIONS = {
     return { prices: priceList_() };
   },
 
+  // ยอดน้ำมันเก่าที่ฝากไว้ของสมาชิก (กก.) ดูจากรายการล่าสุดของคนนั้น
+  oilBalance: function (q) {
+    const m = findMember_(q.key || q.member_id, '');
+    return { member: withPhoto_(m), carry_kg: oilCarry_(m.member_id) };
+  },
+
   oil: function (q) {
-    const name = String(q.name || '').trim();
     const old = num_(q.old_kg);
-    if (!name) throw new Error('กรุณากรอกชื่อ');
     if (old <= 0) throw new Error('กรุณากรอกน้ำหนักน้ำมันเก่า');
-    const nw = (q.new_kg === '' || q.new_kg === undefined || q.new_kg === null) ? old / OIL_RATIO : num_(q.new_kg);
+    let m = null;
+    if (String(q.member_id || '').trim()) m = findMember_(q.member_id, '');
+    const name = m ? String(m.name) : String(q.name || '').trim();
+    if (!name) throw new Error('กรุณากรอกชื่อ');
+    // คิดเป็นกรัมทั้งหมด กันเลขทศนิยมคลาดเคลื่อน
+    const g = function (kg) { return Math.round(kg * 1000); };
+    const perBag = OIL_RATIO * OIL_BAG_KG * 1000;           // น้ำมันเก่าที่ใช้ต่อ 1 ถุง (กรัม)
+    const before = m ? g(oilCarry_(m.member_id)) : 0;
+    const total = before + g(old);
+    const maxBags = Math.floor(total / perBag);
+    let bags = (q.bags === '' || q.bags === undefined || q.bags === null) ? maxBags : num_(q.bags);
+    if (bags < 0 || bags !== Math.floor(bags)) throw new Error('จำนวนถุงต้องเป็นจำนวนเต็ม');
+    if (bags > maxBags) throw new Error('แลกได้สูงสุด ' + maxBags + ' ถุง');
+    const left = total - bags * perBag;                      // เศษที่เหลือ (กรัมน้ำมันเก่า)
+    const keep = m ? left : 0;                               // ไม่ใช่สมาชิก: ไม่ฝากเศษ
+    const lost = m ? 0 : left;
+    const ts = now_(), day = today_();
+    const txn = 'O' + Utilities.formatDate(new Date(), TZ, 'yyyyMMdd-HHmmss') + ('0' + Math.floor(Math.random() * 100)).slice(-2);
+    const newKg = bags * OIL_BAG_KG;
     append_('Oil', {
-      timestamp: now_(), date: today_(), member_id: q.member_id || '', name: name,
-      address: q.address || '', phone: q.phone || '', old_oil_kg: old, new_oil_kg: nw, staff: q.staff || ''
+      timestamp: ts, date: day, member_id: m ? m.member_id : '', name: name,
+      address: q.address || (m ? m.address : '') || '', phone: q.phone || (m ? m.phone : '') || '',
+      old_oil_kg: old, new_oil_kg: newKg, staff: q.staff || '',
+      carry_before_kg: before / 1000, carry_after_kg: keep / 1000, bags: bags, txn: txn
     });
-    return { new_oil_kg: nw };
+    return {
+      txn: txn, date: day, time: ts.slice(11), name: name, member_id: m ? m.member_id : '', is_member: !!m,
+      old_kg: old, carry_before_kg: before / 1000, total_old_kg: total / 1000,
+      bags: bags, new_kg: newKg, carry_after_kg: keep / 1000, carry_after_new_kg: keep / 1000 / OIL_RATIO,
+      lost_old_kg: lost / 1000, max_bags: maxBags, bag_kg: OIL_BAG_KG, ratio: OIL_RATIO
+    };
   },
 
   addActivity: function (q) {

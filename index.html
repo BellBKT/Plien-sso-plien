@@ -190,17 +190,21 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 <section class="tab" id="t-oil">
   <div class="card">
     <h2>🛢️ น้ำมันเก่าแลกน้ำมันใหม่</h2>
-    <p class="mu" style="margin:0 0 8px">น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ 1 กก.</p>
+    <p class="mu" style="margin:0 0 8px">น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ 1 กก. แลกได้เฉพาะถุงเต็ม (ถุงละ <b id="bagkg">1</b> กก.) เศษที่เหลือฝากไว้แลกครั้งหน้า</p>
     <div class="btns2">
       <button class="btn alt" onclick="scanFor('oil','nfc')">📱 แตะบัตร</button>
       <button class="btn alt" onclick="scanFor('oil','qr')">📷 สแกน QR</button>
     </div>
-    <p class="mu" style="margin:6px 0 0">ถ้าเป็นสมาชิก แตะบัตรหรือสแกน QR จะกรอกชื่ออัตโนมัติ (ไม่บังคับ)</p>
+    <label>หรือพิมพ์เลขบัญชีสมาชิก</label>
+    <div class="btns2"><input id="oil-key" placeholder="เช่น C0001" style="flex:2"><button class="btn alt sm" style="padding:10px 6px" onclick="oilFind()">ค้นหา</button></div>
+    <p class="mu" style="margin:6px 0 0">ถ้าเป็นสมาชิก แตะบัตรหรือสแกน QR จะกรอกชื่อและดึงยอดฝากอัตโนมัติ ถ้าไม่ใช่สมาชิก แลกได้เฉพาะถุงเต็ม เศษจะไม่ถูกฝาก</p>
+    <div id="oil-bal" class="mu" hidden style="margin-top:6px"></div>
     <label>ชื่อ-นามสกุล</label><input id="oil-name">
     <label>ที่อยู่</label><input id="oil-addr">
     <label>เบอร์โทร</label><input id="oil-tel" type="tel" inputmode="tel">
     <label>น้ำหนักน้ำมันเก่า (กก.)</label><input id="oil-old" type="number" inputmode="decimal" min="0" oninput="calcOil()">
-    <label>น้ำหนักน้ำมันใหม่ที่แลกได้ (กก.)</label><input id="oil-new" type="number" inputmode="decimal" min="0">
+    <div id="oil-plan" class="mu" style="margin:8px 0"></div>
+    <label>จำนวนถุงน้ำมันใหม่ที่แลก (ลดลงได้ ที่เหลือจะฝากไว้)</label><input id="oil-bags" type="number" inputmode="numeric" min="0" step="1" oninput="oilPlan()">
     <button class="btn" onclick="saveOil()">💾 บันทึก</button>
   </div>
 </section>
@@ -1262,9 +1266,7 @@ function scanFor(kind, mode) {
     const key = await scanId(mode);
     if (kind === 'bank') await loadMember(key);
     else if (kind === 'oil') {
-      const j = await api('lookup', { key }); const m = j.member;
-      $('oil-name').value = m.name; $('oil-addr').value = m.address || ''; $('oil-tel').value = m.phone || '';
-      cur.oil = m.member_id; toast('ดึงข้อมูล ' + m.name + ' แล้ว');
+      await oilLoad(key);
     }
   });
 }
@@ -1335,12 +1337,95 @@ function closeAccount() {
 }
 
 // ---------- น้ำมัน ----------
-function calcOil() { const o = parseFloat($('oil-old').value); $('oil-new').value = isNaN(o) ? '' : +(o / ratio).toFixed(2); }
+let bagKg = 1;
+cur.oilCarry = 0;
+// คำนวณเป็นกรัม กันทศนิยมคลาดเคลื่อน
+function oilCalc() {
+  const gm = x => Math.round((parseFloat(x) || 0) * 1000);
+  const perBag = Math.round(ratio * bagKg * 1000);
+  const before = cur.oil ? gm(cur.oilCarry) : 0, old = gm($('oil-old').value), total = before + old;
+  return { perBag, before, old, total, max: Math.floor(total / perBag) };
+}
+function calcOil() {
+  const c = oilCalc();
+  $('oil-bags').value = c.old > 0 ? c.max : '';
+  oilPlan();
+}
+function oilPlan() {
+  const c = oilCalc(), el = $('oil-plan');
+  if (c.old <= 0) { el.innerHTML = ''; return; }
+  let bags = parseInt($('oil-bags').value, 10); if (isNaN(bags) || bags < 0) bags = 0; if (bags > c.max) bags = c.max;
+  const left = c.total - bags * c.perBag, k = g => fmt(g / 1000);
+  el.innerHTML = `${cur.oil ? `ยอดฝากเดิม ${k(c.before)} + วันนี้ ${k(c.old)} = ` : ''}น้ำมันเก่ารวม <b>${k(c.total)}</b> กก.<br>
+    แลกได้สูงสุด <b>${c.max}</b> ถุง · แลกครั้งนี้ <b>${bags}</b> ถุง (${fmt(bags * bagKg)} กก.)<br>
+    ${cur.oil ? `เหลือฝาก <b>${k(left)}</b> กก. น้ำมันเก่า (เทียบเท่า ${fmt(left / 1000 / ratio)} กก. น้ำมันใหม่)`
+      : (left > 0 ? `<span style="color:#c62828">ไม่ได้เลือกสมาชิก: เศษ ${k(left)} กก. จะไม่ถูกฝาก</span>` : '')}`;
+}
+async function oilLoad(key) {
+  const j = await api('oilBalance', { key });
+  const m = j.member;
+  $('oil-name').value = m.name; $('oil-addr').value = m.address || ''; $('oil-tel').value = m.phone || '';
+  cur.oil = m.member_id; cur.oilCarry = j.carry_kg || 0;
+  const b = $('oil-bal'); b.hidden = false;
+  b.innerHTML = `สมาชิก ${esc(m.name)} (${esc(m.member_id)}) · ยอดน้ำมันเก่าที่ฝากไว้ <b>${fmt(cur.oilCarry)}</b> กก.`;
+  toast('ดึงข้อมูล ' + m.name + ' แล้ว'); calcOil();
+}
+function oilFind() { run(async () => { const k = $('oil-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี'); await oilLoad(k); $('oil-key').value = ''; }); }
+function oilReset() {
+  ['oil-name', 'oil-addr', 'oil-tel', 'oil-old', 'oil-bags', 'oil-key'].forEach(i => $(i).value = '');
+  cur.oil = null; cur.oilCarry = 0; $('oil-bal').hidden = true; $('oil-plan').innerHTML = '';
+}
+function oilResultHtml(j) {
+  return `<div>${esc(j.name)}${j.is_member ? ' · ' + esc(j.member_id) : ''}</div>
+    <div class="trow" style="margin-top:8px"><span>น้ำมันเก่าวันนี้</span><b>${fmt(j.old_kg)} กก.</b></div>
+    ${j.is_member ? `<div class="trow"><span>ยอดฝากยกมา</span><b>${fmt(j.carry_before_kg)} กก.</b></div>` : ''}
+    <div class="trow"><span>น้ำมันเก่ารวม</span><b>${fmt(j.total_old_kg)} กก.</b></div>
+    <div class="mu" style="margin-top:6px">แลกน้ำมันใหม่ได้ ${j.bags} ถุง</div><div class="big ok">${fmt(j.new_kg)} กก.</div>
+    ${j.is_member ? `<div class="trow"><span>เหลือฝากไว้ (น้ำมันเก่า)</span><b>${fmt(j.carry_after_kg)} กก.</b></div>
+      <div class="mu">เทียบเท่าน้ำมันใหม่ ${fmt(j.carry_after_new_kg)} กก.</div>`
+      : (j.lost_old_kg > 0 ? `<div class="mu" style="color:#c62828">เศษ ${fmt(j.lost_old_kg)} กก. ไม่ได้ฝาก (ไม่ใช่สมาชิก)</div>` : '')}
+    ${PRN.on ? '<button class="btn" onclick="event.stopPropagation();printOil()">🖨️ พิมพ์ใบเสร็จ</button>' : ''}
+    <button class="btn alt" onclick="closeRes()">ปิด</button>`;
+}
+function oilReceiptLines(j) {
+  const L = [];
+  L.push({ logo: 1 });
+  L.push({ t: 'องค์การบริหารส่วนตำบลเปลี่ยน', b: 1, c: 1, s: 22 });
+  L.push({ line: 1 });
+  L.push({ t: 'ใบเสร็จน้ำมันเก่าแลกน้ำมันใหม่', b: 1, c: 1, s: 22 });
+  L.push({ t: 'เลขที่', r: j.txn, s: 16 });
+  L.push({ t: 'วันที่', r: thDate(j.date) + ' ' + String(j.time || '').slice(0, 5), s: 18 });
+  if (j.is_member) L.push({ t: 'เลขบัญชี', r: j.member_id, s: 18 });
+  L.push({ t: 'ชื่อ  ' + (j.name || ''), s: 18 });
+  L.push({ line: 1 });
+  L.push({ t: 'น้ำมันเก่าวันนี้', r: fmt(j.old_kg) + ' กก.', s: 19 });
+  if (j.is_member) L.push({ t: 'ยอดฝากยกมา', r: fmt(j.carry_before_kg) + ' กก.', s: 19 });
+  L.push({ t: 'น้ำมันเก่ารวม', r: fmt(j.total_old_kg) + ' กก.', s: 19 });
+  L.push({ t: 'อัตราแลก', r: j.ratio + ' : 1', s: 18 });
+  L.push({ line: 1 });
+  L.push({ t: 'น้ำมันใหม่ที่แลก ' + j.bags + ' ถุง', b: 1, r: fmt(j.new_kg) + ' กก.', s: 21 });
+  if (j.is_member) {
+    L.push({ t: 'เหลือฝาก (น้ำมันเก่า)', b: 1, r: fmt(j.carry_after_kg) + ' กก.', s: 19 });
+    L.push({ t: 'เทียบเท่าน้ำมันใหม่', r: fmt(j.carry_after_new_kg) + ' กก.', s: 18 });
+  } else if (j.lost_old_kg > 0) L.push({ t: 'เศษที่ไม่ได้ฝาก', r: fmt(j.lost_old_kg) + ' กก.', s: 18 });
+  L.push({ line: 1 });
+  L.push({ t: 'เจ้าหน้าที่: ' + (S.staff || '-'), s: 16 });
+  L.push({ t: 'ขอบคุณที่ร่วมโครงการ', c: 1, s: 18 });
+  return L;
+}
+function printOil() {
+  const j = window._lastOil; if (!j) return;
+  run(async () => { await sharePngs(await receiptPngs(oilReceiptLines(j)), 'oil-' + (j.txn || 'x')); });
+}
 function saveOil() {
   run(async () => {
-    const j = await api('oil', { member_id: cur.oil || '', name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value, old_kg: $('oil-old').value, new_kg: $('oil-new').value });
-    showRes('✅', 'บันทึกแล้ว', `<div>${esc($('oil-name').value)}</div><div class="mu">แลกน้ำมันใหม่ได้</div><div class="big ok">${fmt(j.new_oil_kg)} กก.</div>`, 3000);
-    ['oil-name', 'oil-addr', 'oil-tel', 'oil-old', 'oil-new'].forEach(i => $(i).value = ''); cur.oil = null;
+    const c = oilCalc(); if (c.old <= 0) throw new Error('กรุณากรอกน้ำหนักน้ำมันเก่า');
+    const bags = parseInt($('oil-bags').value, 10);
+    if (isNaN(bags) || bags < 0) throw new Error('กรุณากรอกจำนวนถุงที่แลก');
+    if (bags > c.max) throw new Error('แลกได้สูงสุด ' + c.max + ' ถุง');
+    const j = await api('oil', { member_id: cur.oil || '', name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value, old_kg: $('oil-old').value, bags });
+    window._lastOil = j; oilReset();
+    showRes('✅', 'บันทึกแล้ว', oilResultHtml(j), 0);
   });
 }
 
@@ -1452,7 +1537,7 @@ function rewriteCard() {
 }
 
 // ---------- ตาราง / กราฟ / ดาวน์โหลด ----------
-const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', event_name: 'กิจกรรม', created_at: 'วันที่สมัคร', status: 'สถานะ', source: 'ที่มา', batch: 'ชุดนำเข้า' };
+const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', carry_before_kg: 'ฝากยกมา (กก.)', carry_after_kg: 'เหลือฝาก (กก.)', bags: 'จำนวนถุง', txn: 'เลขที่', event_name: 'กิจกรรม', created_at: 'วันที่สมัคร', status: 'สถานะ', source: 'ที่มา', batch: 'ชุดนำเข้า' };
 function table(headers, rows, only) {
   if (!rows.length) return '<div class="mu">ยังไม่มีข้อมูล</div>';
   const idx = headers.map((h, i) => i).filter(i => !only || only.includes(headers[i]));
@@ -1860,7 +1945,7 @@ function init() {
   run(async () => {
     const j = await api('ping');
     if (j.projects) { PJ = j.projects; buildSeg(); if (!PJ[proj]) proj = 'community'; setProj(proj, true); }
-    ratio = j.oil_ratio || 2; $('ratio').textContent = ratio;
+    ratio = j.oil_ratio || 2; $('ratio').textContent = ratio; bagKg = j.oil_bag_kg || 1; $('bagkg').textContent = bagKg;
     fillActs(j.activities);
     await loadPrices();
   });
