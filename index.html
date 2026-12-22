@@ -156,11 +156,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <div class="card">
     <h2>♻️ <span class="pname"></span></h2>
     <div class="btns2">
-      <button class="btn" id="bank-b1" onclick="scanFor('bank','nfc')">📱 แตะบัตร NFC</button>
       <button class="btn alt" id="bank-b2" onclick="scanFor('bank','qr')">📷 สแกน QR</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <div><label>หรือพิมพ์เลขบัญชี / รหัสสมาชิก</label><input id="bank-key" class="ph-acc" autocapitalize="characters"></div>
+      <div><label>หรือพิมพ์เลขบัญชี / ชื่อ</label><input id="bank-key" class="ph-acc" autocapitalize="characters"></div>
       <button class="btn sm" onclick="manual('bank')">ค้นหา</button>
     </div>
     <div id="bank-mem"></div>
@@ -190,21 +189,17 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 <section class="tab" id="t-oil">
   <div class="card">
     <h2>🛢️ น้ำมันเก่าแลกน้ำมันใหม่</h2>
-    <p class="mu" style="margin:0 0 8px">น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ 1 กก. แลกได้เฉพาะถุงเต็ม (ถุงละ <b id="bagkg">1</b> กก.) เศษที่เหลือฝากไว้แลกครั้งหน้า</p>
+    <p class="mu" style="margin:0 0 8px">น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ 1 กก.</p>
     <div class="btns2">
-      <button class="btn alt" onclick="scanFor('oil','nfc')">📱 แตะบัตร</button>
       <button class="btn alt" onclick="scanFor('oil','qr')">📷 สแกน QR</button>
     </div>
-    <label>หรือพิมพ์เลขบัญชีสมาชิก</label>
-    <div class="btns2"><input id="oil-key" placeholder="เช่น C0001" style="flex:2"><button class="btn alt sm" style="padding:10px 6px" onclick="oilFind()">ค้นหา</button></div>
-    <p class="mu" style="margin:6px 0 0">ถ้าเป็นสมาชิก แตะบัตรหรือสแกน QR จะกรอกชื่อและดึงยอดฝากอัตโนมัติ ถ้าไม่ใช่สมาชิก แลกได้เฉพาะถุงเต็ม เศษจะไม่ถูกฝาก</p>
-    <div id="oil-bal" class="mu" hidden style="margin-top:6px"></div>
+    <p class="mu" style="margin:6px 0 0">ถ้าเป็นสมาชิก สแกน QR หรือพิมพ์ชื่อ จะกรอกชื่ออัตโนมัติ (ไม่บังคับ)</p>
+    <label>หรือพิมพ์เลขบัญชี / ชื่อสมาชิก</label><div class="row"><input id="oil-key" autocapitalize="characters" placeholder="เช่น C0001 หรือ ชื่อ"><button class="btn sm" onclick="scanFor('oil','text')">ค้นหา</button></div>
     <label>ชื่อ-นามสกุล</label><input id="oil-name">
     <label>ที่อยู่</label><input id="oil-addr">
     <label>เบอร์โทร</label><input id="oil-tel" type="tel" inputmode="tel">
     <label>น้ำหนักน้ำมันเก่า (กก.)</label><input id="oil-old" type="number" inputmode="decimal" min="0" oninput="calcOil()">
-    <div id="oil-plan" class="mu" style="margin:8px 0"></div>
-    <label>จำนวนถุงน้ำมันใหม่ที่แลก (ลดลงได้ ที่เหลือจะฝากไว้)</label><input id="oil-bags" type="number" inputmode="numeric" min="0" step="1" oninput="oilPlan()">
+    <label>น้ำหนักน้ำมันใหม่ที่แลกได้ (กก.)</label><input id="oil-new" type="number" inputmode="decimal" min="0">
     <button class="btn" onclick="saveOil()">💾 บันทึก</button>
   </div>
 </section>
@@ -221,11 +216,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     </div>
     <label class="chk"><input type="checkbox" id="ev-cont"> สแกนต่อเนื่อง (เด้งแล้วรอคนถัดไปอัตโนมัติ)</label>
     <div class="btns2">
-      <button class="btn" onclick="scanEvent('nfc')">📱 แตะบัตร NFC</button>
       <button class="btn alt" onclick="scanEvent('qr')">📷 สแกน QR</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <div><label>หรือพิมพ์เลขบัญชี</label><input id="ev-key" autocapitalize="characters" placeholder="เช่น C0001 หรือ K0001"></div>
+      <div><label>หรือพิมพ์เลขบัญชี / ชื่อ</label><input id="ev-key" autocapitalize="characters" placeholder="เช่น C0001 หรือ ชื่อสมาชิก"></div>
       <button class="btn sm" onclick="manualEvent()">เช็คอิน</button>
     </div>
   </div>
@@ -237,7 +231,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <div class="seg projseg" data-kind="mem"></div>
   <div class="card">
     <h2>👤 ลงทะเบียนสมาชิก <span class="pill pname-s"></span></h2>
-    <p class="mu only-community" style="margin:0">เลขบัญชีออกอัตโนมัติ (หรือกำหนดเองได้) แล้วเขียนลงบัตร NFC เปล่า</p>
+    <p class="mu only-community" style="margin:0">เลขบัญชีออกอัตโนมัติ (หรือกำหนดเองได้) แล้วพิมพ์บัตร QR ให้สมาชิก</p>
     <p class="mu only-kids" style="margin:0">เลขบัญชีออกอัตโนมัติ (หรือกำหนดเองได้) แล้วสร้าง QR ประจำตัวสำหรับพิมพ์ ไม่ต้องใช้บัตร</p>
     <div class="only-community" style="text-align:center;margin-top:10px">
       <img id="m-prev" class="avatar" style="display:none" alt="">
@@ -249,10 +243,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     <div class="only-community"><label>ที่อยู่</label><input id="m-addr"></div>
     <label><span class="only-community">เบอร์โทร</span><span class="only-kids">เบอร์โทรผู้ปกครอง (ไม่บังคับ)</span></label><input id="m-tel" type="tel" inputmode="tel">
     <div class="row">
-      <div><label>รหัสสมาชิก / เลขบัตร (แตะบัตรที่เครื่องอ่าน USB ได้)</label><input id="m-code" autocapitalize="characters" onfocus="this.select()"><button type="button" class="btn alt sm" style="margin-top:6px" onclick="scanCode('m-code')">💳 แตะบัตรอ่านเลข</button></div>
+      <div><label>รหัสสมาชิก (ไม่บังคับ)</label><input id="m-code" autocapitalize="characters" onfocus="this.select()"></div>
       <div><label>เลขบัญชี (เว้นว่าง = อัตโนมัติ)</label><input id="m-acc" class="ph-acc" autocapitalize="characters" maxlength="8"></div>
     </div>
-    <button class="btn only-community" onclick="registerMember()">ลงทะเบียน และแตะบัตรเปล่าเพื่อเขียน</button>
+    <button class="btn only-community" onclick="registerMember()">ลงทะเบียน และสร้าง QR</button>
     <button class="btn only-kids" onclick="registerMember()">ลงทะเบียน และสร้าง QR</button>
     <div id="m-result"></div>
   </div>
@@ -260,11 +254,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <div class="card">
     <h2>✏️ แก้ไขข้อมูล / ดู QR สมาชิก</h2>
     <div class="row">
-      <div><label>เลขบัญชี หรือ รหัสสมาชิก</label><input id="e-key" autocapitalize="characters"></div>
+      <div><label>เลขบัญชี หรือ ชื่อ</label><input id="e-key" autocapitalize="characters"></div>
       <button class="btn sm" onclick="editLoad()">ค้นหา</button>
     </div>
     <div class="btns2">
-      <button class="btn alt" onclick="editScan('nfc')">📱 แตะบัตร</button>
       <button class="btn alt" onclick="editScan('qr')">📷 สแกน QR</button>
     </div>
     <div id="e-form" hidden>
@@ -278,7 +271,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
       <div data-for="kids"><label>ชื่อผู้ปกครอง</label><input id="e-guard"></div>
       <div data-for="community"><label>ที่อยู่</label><input id="e-addr"></div>
       <label>เบอร์โทร</label><input id="e-tel" type="tel" inputmode="tel">
-      <label>รหัสสมาชิก / เลขบัตร</label><input id="e-code" autocapitalize="characters" onfocus="this.select()"><button type="button" class="btn alt sm" style="margin-top:6px" onclick="scanCode('e-code')">💳 แตะบัตรอ่านเลข (แทนที่เลขเดิม)</button>
+      <label>รหัสสมาชิก / เลขบัตร</label><input id="e-code" autocapitalize="characters" onfocus="this.select()">
       <button class="btn" onclick="editSave()">💾 บันทึกการแก้ไข</button>
       <button class="btn alt" onclick="editPrintQr()">🖨️ แสดง / พิมพ์ QR ของสมาชิกคนนี้</button>
     </div>
@@ -295,12 +288,6 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     <button class="btn" onclick="printSheet()">สร้างแผ่น QR สำหรับพิมพ์</button>
   </div>
 
-  <div class="card only-community">
-    <h2>เขียนบัตรใหม่ (บัตรหาย/เสีย)</h2>
-    <div class="row">
-      <div><label>เลขบัญชีเดิม</label><input id="m-rewrite" class="ph-acc" autocapitalize="characters"></div>
-      <button class="btn sm" onclick="rewriteCard()">เขียนบัตร</button>
-    </div>
   </div>
 </section>
 
@@ -343,11 +330,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
     <div class="card">
       <h2>🧾 ประวัติและยอดรวมรายคน</h2>
       <div class="row">
-        <div><label>เลขบัญชี หรือ รหัสสมาชิก</label><input id="hs-key" autocapitalize="characters"></div>
+        <div><label>เลขบัญชี หรือ ชื่อ</label><input id="hs-key" autocapitalize="characters"></div>
         <button class="btn sm" onclick="loadMemHist()">ค้นหา</button>
       </div>
       <div class="btns2">
-        <button class="btn alt" onclick="histScan('nfc')">📱 แตะบัตร</button>
         <button class="btn alt" onclick="histScan('qr')">📷 สแกน QR</button>
       </div>
     </div>
@@ -398,22 +384,17 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 </nav>
 
 <!-- Modals -->
-<div class="modal" id="m-bind"><div class="mbox"><div class="ic">🔗</div><div class="big">บัตรนี้ยังไม่ผูกกับสมาชิก</div><div class="mu" id="bind-uid" style="margin:4px 0 8px"></div><label>พิมพ์เลขบัญชีของเจ้าของบัตร</label><input id="bind-acc" placeholder="เช่น C0099" autocapitalize="characters" style="text-align:center"><button class="btn" onclick="bindOk()">ผูกบัตรนี้</button><button class="btn alt" onclick="bindNo()">ยกเลิก</button></div></div>
-<div class="modal" id="m-usb"><div class="mbox"><div class="ic pulse">💳</div><div class="big">แตะบัตรที่เครื่องอ่าน</div><input id="usb-in" inputmode="none" autocomplete="off" placeholder="เลขบัตรจะขึ้นที่นี่" style="text-align:center;margin:10px 0"><button class="btn alt" onclick="usbCancel()">ยกเลิก</button></div></div>
-<div class="modal" id="m-nfc"><div class="mbox"><div class="ic pulse">📲</div><div class="big" id="nfc-msg">แตะบัตรที่ด้านหลังโทรศัพท์</div><button class="btn alt" onclick="nfcCancel()">ยกเลิก</button></div></div>
+<div class="modal" id="m-pick"><div class="mbox"><div class="big" style="font-size:20px;margin-top:0">เลือกสมาชิก</div><div id="pick-list" style="max-height:50vh;overflow:auto"></div><button class="btn alt" onclick="pickCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-qr"><div class="mbox"><div class="big" style="font-size:20px;margin-top:0">เล็งกล้องไปที่ QR</div><video id="qr-video" muted playsinline></video><button class="btn alt" onclick="qrCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-res" onclick="closeRes()"><div class="mbox"><div class="ic" id="res-ic">✅</div><div class="big" id="res-name"></div><div id="res-body"></div></div></div>
 <div class="modal" id="m-set"><div class="mbox" style="text-align:left">
   <h2>⚙️ ตั้งค่า</h2>
-  <div class="mu" style="font-size:12px">เวอร์ชันหน้าเว็บ: 2026-12-03-ผูกบัตรอัตโนมัติ</div>
+  <div class="mu" style="font-size:12px">เวอร์ชันหน้าเว็บ: 2026-12-22-ค้นหาชื่อ-ไม่มีNFC</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
   <button class="btn" onclick="saveSet()">บันทึกการตั้งค่า</button>
   <button class="btn alt" onclick="testConn()">🔍 ทดสอบการเชื่อมต่อ</button>
-  <h3 style="margin-top:18px">💳 เครื่องอ่านบัตร (เครื่องนี้)</h3>
-  <select id="s-reader" onchange="saveRd()"><option value="phone">NFC ในตัวเครื่อง (Chrome บน Android)</option><option value="usb">เครื่องอ่านบัตร USB (ต่อสาย)</option></select>
-  <div class="mu" style="font-size:12px;margin:4px 0">แบบ USB: เสียบเครื่องอ่าน กดแตะบัตร แล้วเลขบัตร (UID) จะขึ้นเอง ระบบใช้ช่อง "รหัสสมาชิก" ผูกบัตรกับสมาชิก</div>
   <h3 style="margin-top:18px">🖨️ ใบเสร็จ</h3>
   <label class="chk2"><input type="checkbox" id="s-pon" onchange="savePrn()"> แสดงปุ่มพิมพ์ใบเสร็จหลังบันทึก (เครื่องนี้)</label>
   <label>ขนาดกระดาษ</label>
@@ -426,9 +407,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
   <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
   <label>วิธีส่งไปเครื่องพิมพ์</label>
-  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="save">บันทึกภาพลงเครื่อง แล้วเปิดแอปเครื่องพิมพ์เลือกรูปเอง (Labelife)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option><option value="wifi">พิมพ์ผ่าน WiFi (ESP32-S3 + D520BT)</option></select>
-  <label>IP ของ ESP32 (ใช้กับโหมด WiFi)</label>
-  <input id="s-ip" placeholder="192.168.1.50" onchange="savePrn()">
+  <select id="s-mode" onchange="savePrn()"><option value="share">ส่งภาพไปแอปเครื่องพิมพ์ (ใช้ได้ทุกเครื่อง)</option><option value="save">บันทึกภาพลงเครื่อง แล้วเปิดแอปเครื่องพิมพ์เลือกรูปเอง (Labelife)</option><option value="ble">พิมพ์ตรงผ่านบลูทูธ (Chrome บน Android, เครื่อง BLE)</option></select>
   <div id="ble-box" style="display:none">
     <div class="btns2"><button class="btn alt sm" style="padding:10px 6px" onclick="bleConnect()">🔗 เชื่อมต่อเครื่องพิมพ์</button><button class="btn alt sm" style="padding:10px 6px" onclick="bleForget()">ตัดการเชื่อมต่อ</button></div>
     <div id="ble-st" class="mu" style="font-size:13px;margin:6px 0">ยังไม่เชื่อมต่อ</div>
@@ -458,7 +437,7 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 const S = { url: localStorage.getItem('url') || '', pin: localStorage.getItem('pin') || '', staff: localStorage.getItem('staff') || '' };
 let PJ = {
-  community: { name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน', short: 'ชุมชน', prefix: 'C', withdraw: true, scan: 'nfc' },
+  community: { name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน', short: 'ชุมชน', prefix: 'C', withdraw: true, scan: 'qr' },
   kids: { name: 'ธนาคารขยะหนูน้อยตำบลเปลี่ยน', short: 'หนูน้อย', prefix: 'K', withdraw: false, scan: 'qr' }
 };
 let proj = localStorage.getItem('proj') || 'community';
@@ -515,7 +494,7 @@ $('rep-seg').querySelectorAll('button').forEach(b => b.onclick = () => {
 // ---------- โครงการ ----------
 function buildSeg() {
   document.querySelectorAll('.projseg').forEach(el => {
-    el.innerHTML = Object.keys(PJ).map(k => `<button data-p="${k}">${esc(PJ[k].name)}<br><span style="font-size:12px;font-weight:400">${PJ[k].scan === 'qr' ? 'ใช้ QR' : 'ใช้บัตร NFC'}</span></button>`).join('');
+    el.innerHTML = Object.keys(PJ).map(k => `<button data-p="${k}">${esc(PJ[k].name)}<br><span style="font-size:12px;font-weight:400">${'ใช้ QR'}</span></button>`).join('');
     el.querySelectorAll('button').forEach(b => b.onclick = () => setProj(b.dataset.p));
   });
 }
@@ -550,10 +529,10 @@ const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'share' };
 try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
 const paperDims = p => (p === 'a4' ? '120x0' : p).split('x').map(Number);
 function savePrn() {
-  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; PRN.ip = $('s-ip').value.trim(); bleUi();
+  PRN.paper = $('s-paper').value; PRN.tail = +$('s-tail').value; PRN.on = $('s-pon').checked; PRN.sharp = $('s-sharp').checked; PRN.mode = $('s-mode').value; bleUi();
   try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
 }
-function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; $('s-mode').value = PRN.mode || 'share'; $('s-ip').value = PRN.ip || ''; bleUi(); }
+function fillPrn() { $('s-paper').value = PRN.paper; $('s-tail').value = String(PRN.tail); $('s-pon').checked = !!PRN.on; $('s-sharp').checked = !!PRN.sharp; $('s-mode').value = PRN.mode || 'share'; bleUi(); }
 
 let LOGO_IMG = null;
 function loadLogo() {
@@ -707,27 +686,6 @@ async function blePrint(blobs) {
     await new Promise(r => setTimeout(r, 300));
   }
 }
-// ---------- พิมพ์ผ่าน WiFi: ภาพ -> TSPL ส่งไป ESP32 ----------
-async function tsplFromBlob(blob) {
-  const bmp = await createImageBitmap(blob), wb = Math.ceil(bmp.width / 8), H = bmp.height;
-  const c = document.createElement('canvas'); c.width = wb * 8; c.height = H; const g = c.getContext('2d');
-  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, H); g.drawImage(bmp, 0, 0);
-  const d = g.getImageData(0, 0, c.width, H).data, bits = new Uint8Array(wb * H).fill(255); // บิต 0 = ดำ
-  for (let y = 0; y < H; y++) for (let x = 0; x < c.width; x++) {
-    const i = (y * c.width + x) * 4;
-    if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) bits[y * wb + (x >> 3)] &= ~(0x80 >> (x & 7));
-  }
-  const [wmm, hmm] = paperDims(PRN.paper);
-  const head = `SIZE ${wmm} mm,${hmm || Math.ceil(H / 8)} mm\r\nGAP ${hmm ? 3 : 0} mm,0\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`;
-  return new Blob([head, bits, '\r\nPRINT 1\r\n']);
-}
-async function wifiPrint(blobs) {
-  if (!PRN.ip) throw new Error('ยังไม่ได้ใส่ IP ของ ESP32');
-  for (const b of blobs) {
-    const r = await fetch('http://' + PRN.ip + '/print', { method: 'POST', body: await tsplFromBlob(b), targetAddressSpace: 'local' });
-    if (!r.ok) throw new Error('ESP32 ตอบ ' + r.status);
-  }
-}
 function showSlips(blobs) {
   const g = $('pv-grid'); g.className = 'slips';
   g.innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="ใบเสร็จ">`).join('');
@@ -739,11 +697,6 @@ function showSlips(blobs) {
 }
 async function sharePngs(blobs, base, names) {
   if (PRN.paper === 'a4') { showSlips(blobs); return; }
-  if (PRN.mode === 'wifi') {
-    try { await wifiPrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); }
-    catch (e) { toast('พิมพ์ผ่าน WiFi ไม่สำเร็จ: ' + (e.message || e)); }
-    return;
-  }
   if (PRN.mode === 'ble') {
     try { await blePrint(blobs); toast('ส่งไปเครื่องพิมพ์แล้ว'); return; }
     catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์ตรงไม่สำเร็จ (' + (e.message || e) + ') ส่งภาพไปแอปแทน'); }
@@ -822,7 +775,7 @@ function testPrint(kind) {
   });
 }
 
-function openSet() { $('s-reader').value = RD; $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
+function openSet() { $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
 function saveSet() {
   S.url = $('s-url').value.trim(); S.pin = $('s-pin').value; S.staff = $('s-staff').value.trim();
   localStorage.setItem('url', S.url); localStorage.setItem('pin', S.pin); localStorage.setItem('staff', S.staff);
@@ -861,76 +814,6 @@ async function testConn() {
     }
     show();
   }
-}
-
-// ---------- NFC ----------
-let nfcCtrl = null;
-function nfcShow(msg) { $('nfc-msg').textContent = msg; $('m-nfc').classList.add('on'); }
-function nfcHide() { $('m-nfc').classList.remove('on'); }
-function nfcCancel() { if (nfcCtrl) nfcCtrl.abort(); nfcHide(); }
-function nfcCheck() {
-  if (!('NDEFReader' in window)) throw new Error('เครื่องนี้ไม่รองรับ NFC บนเว็บ ใช้ Chrome บน Android หรือสแกน QR/พิมพ์เลขบัญชีแทน');
-}
-let RD = 'phone'; try { RD = localStorage.getItem('rd') || 'phone'; } catch (e) {}
-function saveRd() { RD = $('s-reader').value; try { localStorage.setItem('rd', RD); } catch (e) {} }
-let usbRej = null;
-function scanCode(id) { run(async () => { if (RD !== 'usb') throw new Error('ไปที่ ตั้งค่า > เครื่องอ่านบัตร แล้วเลือก เครื่องอ่านบัตร USB ก่อน'); $(id).value = (await usbRead()).toUpperCase(); toast('ใส่เลขบัตรแล้ว กดบันทึกเพื่อยืนยัน'); }); }
-function usbCancel() { if (usbRej) usbRej(new Error('ยกเลิก')); }
-function usbRead() {
-  return new Promise((res, rej) => {
-    const inp = $('usb-in'), m = $('m-usb'); inp.value = ''; m.classList.add('on');
-    let tm = null, done = false;
-    const fin = (ok, v) => { if (done) return; done = true; clearTimeout(tm); inp.onkeydown = inp.oninput = inp.onblur = null; m.classList.remove('on'); usbRej = null; ok ? res(v) : rej(v); };
-    usbRej = e => fin(false, e);
-    const take = () => { const v = inp.value.trim(); if (v) { try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} fin(true, v); } };
-    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); take(); } };
-    inp.oninput = () => { clearTimeout(tm); if (inp.value.trim().length >= 6) tm = setTimeout(take, 600); };
-    inp.onblur = () => { if (!done) setTimeout(() => inp.focus(), 50); };
-    setTimeout(() => inp.focus(), 50);
-  });
-}
-async function nfcRead() {
-  if (RD === 'usb') return usbRead();
-  nfcCheck();
-  nfcCtrl = new AbortController();
-  const sig = nfcCtrl.signal;
-  nfcShow('แตะบัตรที่ด้านหลังโทรศัพท์');
-  try {
-    const r = new NDEFReader();
-    await r.scan({ signal: sig });
-    return await new Promise((res, rej) => {
-      sig.addEventListener('abort', () => rej(new Error('ยกเลิก')));
-      r.onreadingerror = () => toast('อ่านบัตรไม่ได้ ลองแตะใหม่', true);
-      r.onreading = e => {
-        let text = '';
-        for (const rec of e.message.records) {
-          if (rec.recordType === 'text') { text = new TextDecoder(rec.encoding || 'utf-8').decode(rec.data).trim(); break; }
-        }
-        if (!text) {
-          // บัตรที่ยังไม่ได้เขียนเลขบัญชี: ใช้เลขประจำบัตร (UID) แบบเดียวกับเครื่องอ่าน USB (เลขฐานสิบ)
-          const by = String(e.serialNumber || '').split(':').filter(Boolean).map(h => parseInt(h, 16));
-          if (by.length && by.every(n => n >= 0 && n < 256)) {
-            const be = by.reduce((a, n) => a * 256n + BigInt(n), 0n).toString(), le = by.slice().reverse().reduce((a, n) => a * 256n + BigInt(n), 0n).toString();
-            res({ cands: be === le ? [be] : [be, le] }); return;
-          }
-          rej(new Error('อ่านเลขประจำบัตรไม่ได้ ลองแตะใหม่')); return;
-        }
-        res(text);
-      };
-    });
-  } finally { nfcHide(); nfcCtrl.abort(); }
-}
-async function nfcWrite(text) {
-  if (RD === 'usb') return;
-  nfcCheck();
-  nfcCtrl = new AbortController();
-  nfcShow('แตะบัตรเปล่าเพื่อเขียน ' + text);
-  try {
-    await new NDEFReader().write({ records: [{ recordType: 'text', data: text }] }, { signal: nfcCtrl.signal });
-  } catch (e) {
-    if (e.name === 'AbortError') throw new Error('ยกเลิก');
-    throw e;
-  } finally { nfcHide(); }
 }
 
 // ---------- สแกน QR ----------
@@ -974,31 +857,27 @@ async function qrRead() {
     });
   } finally { stream.getTracks().forEach(t => t.stop()); v.srcObject = null; $('m-qr').classList.remove('on'); }
 }
-let bindRes = null;
-function bindAsk(uid) {
-  return new Promise((res, rej) => { $('bind-uid').textContent = 'เลขบัตร ' + uid; $('bind-acc').value = ''; $('m-bind').classList.add('on'); bindRes = { res, rej }; setTimeout(() => $('bind-acc').focus(), 80); });
+// ค้นหาสมาชิกด้วยชื่อ: เลขบัญชี/รหัสส่งผ่านตามเดิม, ข้อความอื่นค้นจากชื่อ (หลายคนให้เลือก)
+let pickRej = null;
+function pickCancel() { $('m-pick').classList.remove('on'); if (pickRej) pickRej(new Error('ยกเลิก')); pickRej = null; }
+function pickMember(list) {
+  return new Promise((res, rej) => {
+    const box = $('pick-list'); pickRej = rej;
+    box.innerHTML = list.map(m => `<button class="btn alt" data-id="${esc(m.member_id)}" style="width:100%;margin:4px 0;text-align:left">${esc(m.name)} · ${esc(m.member_id)}${m.guardian ? ' · ผู้ปกครอง ' + esc(m.guardian) : ''}</button>`).join('');
+    box.onclick = e => { const b = e.target.closest('button'); if (!b) return; $('m-pick').classList.remove('on'); pickRej = null; res(b.dataset.id); };
+    $('m-pick').classList.add('on');
+  });
 }
-function bindNo() { $('m-bind').classList.remove('on'); if (bindRes) bindRes.rej(new Error('ยกเลิก')); bindRes = null; }
-async function bindOk() {
-  const acc = $('bind-acc').value.trim(); if (!acc) { toast('กรุณาพิมพ์เลขบัญชี', true); return; }
-  const b = bindRes; if (!b) return;
-  try { $('m-bind').classList.remove('on'); bindRes = null; b.res(acc); } catch (e) { b.rej(e); }
+async function resolveKey(k) {
+  k = String(k || '').trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชีหรือชื่อ');
+  if (/^[A-Za-z]?\d+$/.test(k)) return k;
+  const q = k.replace(/\s+/g, '').toLowerCase();
+  const all = (await api('listMembers', {})).members || [];
+  const hit = all.filter(m => String(m.name || '').replace(/\s+/g, '').toLowerCase().includes(q)).slice(0, 30);
+  if (!hit.length) throw new Error('ไม่พบสมาชิกชื่อ "' + k + '"');
+  return hit.length === 1 ? hit[0].member_id : pickMember(hit);
 }
-// เครื่องอ่าน USB: เลขบัตร (UID) -> ค้นสมาชิก ถ้าไม่พบให้ผูกกับเลขบัญชีทันที
-let LU = null; // ผลค้นหาล่าสุดจากการแตะบัตร ใช้ซ้ำใน loadMember เพื่อไม่ต้องเรียกเซิร์ฟเวอร์สองรอบ
-async function resolveUid(cands) {
-  for (const c of cands) {
-    try { const j = await api('lookup', { key: c, project: proj }); LU = { key: j.member.member_id, j, t: Date.now() }; return j.member.member_id; }
-    catch (e) { if (!/ไม่พบสมาชิก/.test(e.message || '')) throw e; }
-  }
-  const uid = cands[0], acc = await bindAsk(uid);
-  const j = await api('updateMember', { member_id: acc, project: proj, member_code: uid });
-  toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว');
-  return j.member.member_id;
-}
-async function usbKey() { return resolveUid([await usbRead()]); }
-async function phoneKey() { const r = await nfcRead(); return typeof r === 'string' ? r : resolveUid(r.cands); }
-const scanId = mode => mode === 'qr' ? qrRead() : (RD === 'usb' ? usbKey() : phoneKey());
+const scanId = mode => qrRead();
 
 // ---------- QR สร้าง / พิมพ์ ----------
 function qrImg(text) {
@@ -1247,7 +1126,7 @@ function memBox(m, bal) {
 }
 async function loadMember(key) {
   let j;
-  if (LU && LU.key === key && Date.now() - LU.t < 8000) { j = LU.j; LU = null; } else j = await api('lookup', { key, project: proj });
+  j = await api('lookup', { key, project: proj });
   const m = j.member;
   if (m.project !== proj) { setProj(m.project, true); toast('สลับไปโครงการ ' + PJ[m.project].short + ' ตามสมาชิกที่สแกน'); }
   cur.bank = m; cur.bankBal = j.balance;
@@ -1263,10 +1142,12 @@ async function loadMember(key) {
 }
 function scanFor(kind, mode) {
   run(async () => {
-    const key = await scanId(mode);
+    const key = mode === 'text' ? await resolveKey($('oil-key').value) : await scanId(mode);
     if (kind === 'bank') await loadMember(key);
     else if (kind === 'oil') {
-      await oilLoad(key);
+      const j = await api('lookup', { key }); const m = j.member;
+      $('oil-name').value = m.name; $('oil-addr').value = m.address || ''; $('oil-tel').value = m.phone || '';
+      cur.oil = m.member_id; $('oil-key').value = ''; toast('ดึงข้อมูล ' + m.name + ' แล้ว');
     }
   });
 }
@@ -1275,18 +1156,13 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target || !e.target.id) return;
   if (e.target.id === 'bank-key') { e.preventDefault(); manual(); }
   else if (e.target.id === 'e-key') { e.preventDefault(); editLoad(); }
+  else if (e.target.id === 'ev-key') { e.preventDefault(); manualEvent(); }
+  else if (e.target.id === 'oil-key') { e.preventDefault(); scanFor('oil', 'text'); }
+  else if (e.target.id === 'hs-key') { e.preventDefault(); loadMemHist(); }
 });
 function manual() {
   run(async () => {
-    const k = $('bank-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี');
-    try { await loadMember(k); }
-    catch (e) {
-      // เลขยาวแบบเลขบัตร (จากเครื่องอ่าน USB ที่พิมพ์ลงช่อง) และยังไม่ผูก -> ถามเลขบัญชีแล้วผูกให้
-      if (!/ไม่พบสมาชิก/.test(e.message || '') || !/^\d{7,}$/.test(k)) throw e;
-      const acc = await bindAsk(k);
-      const j = await api('updateMember', { member_id: acc, project: proj, member_code: k });
-      toast('ผูกบัตรกับ ' + j.member.name + ' แล้ว'); await loadMember(j.member.member_id);
-    }
+    await loadMember(await resolveKey($('bank-key').value));
   });
 }
 
@@ -1301,7 +1177,7 @@ function resultHtml(j) {
 }
 function saveBank() {
   run(async () => {
-    if (!cur.bank) throw new Error('กรุณาแตะบัตรหรือสแกน QR ก่อน');
+    if (!cur.bank) throw new Error('กรุณาสแกน QR หรือค้นหาสมาชิกก่อน');
     const hasBasket = !$('basket-wrap').hidden;
     const items = hasBasket ? basketItems() : [];
     const dep = parseFloat($('bank-dep').value) || 0, kg = parseFloat($('bank-kg').value) || 0;
@@ -1326,7 +1202,7 @@ function saveBank() {
 }
 function closeAccount() {
   run(async () => {
-    if (!cur.bank) throw new Error('กรุณาแตะบัตรหรือสแกน QR ก่อน');
+    if (!cur.bank) throw new Error('กรุณาสแกน QR หรือค้นหาสมาชิกก่อน');
     const m = cur.bank;
     if (!confirm(`ถอนยอดทั้งหมด ${fmt(cur.bankBal)} บาท ของ ${m.name} และปิดบัญชี?\nทำแล้วย้อนกลับไม่ได้`)) return;
     const j = await api('bank', { member_id: m.member_id, project: m.project, close: true });
@@ -1337,95 +1213,12 @@ function closeAccount() {
 }
 
 // ---------- น้ำมัน ----------
-let bagKg = 1;
-cur.oilCarry = 0;
-// คำนวณเป็นกรัม กันทศนิยมคลาดเคลื่อน
-function oilCalc() {
-  const gm = x => Math.round((parseFloat(x) || 0) * 1000);
-  const perBag = Math.round(ratio * bagKg * 1000);
-  const before = cur.oil ? gm(cur.oilCarry) : 0, old = gm($('oil-old').value), total = before + old;
-  return { perBag, before, old, total, max: Math.floor(total / perBag) };
-}
-function calcOil() {
-  const c = oilCalc();
-  $('oil-bags').value = c.old > 0 ? c.max : '';
-  oilPlan();
-}
-function oilPlan() {
-  const c = oilCalc(), el = $('oil-plan');
-  if (c.old <= 0) { el.innerHTML = ''; return; }
-  let bags = parseInt($('oil-bags').value, 10); if (isNaN(bags) || bags < 0) bags = 0; if (bags > c.max) bags = c.max;
-  const left = c.total - bags * c.perBag, k = g => fmt(g / 1000);
-  el.innerHTML = `${cur.oil ? `ยอดฝากเดิม ${k(c.before)} + วันนี้ ${k(c.old)} = ` : ''}น้ำมันเก่ารวม <b>${k(c.total)}</b> กก.<br>
-    แลกได้สูงสุด <b>${c.max}</b> ถุง · แลกครั้งนี้ <b>${bags}</b> ถุง (${fmt(bags * bagKg)} กก.)<br>
-    ${cur.oil ? `เหลือฝาก <b>${k(left)}</b> กก. น้ำมันเก่า (เทียบเท่า ${fmt(left / 1000 / ratio)} กก. น้ำมันใหม่)`
-      : (left > 0 ? `<span style="color:#c62828">ไม่ได้เลือกสมาชิก: เศษ ${k(left)} กก. จะไม่ถูกฝาก</span>` : '')}`;
-}
-async function oilLoad(key) {
-  const j = await api('oilBalance', { key });
-  const m = j.member;
-  $('oil-name').value = m.name; $('oil-addr').value = m.address || ''; $('oil-tel').value = m.phone || '';
-  cur.oil = m.member_id; cur.oilCarry = j.carry_kg || 0;
-  const b = $('oil-bal'); b.hidden = false;
-  b.innerHTML = `สมาชิก ${esc(m.name)} (${esc(m.member_id)}) · ยอดน้ำมันเก่าที่ฝากไว้ <b>${fmt(cur.oilCarry)}</b> กก.`;
-  toast('ดึงข้อมูล ' + m.name + ' แล้ว'); calcOil();
-}
-function oilFind() { run(async () => { const k = $('oil-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี'); await oilLoad(k); $('oil-key').value = ''; }); }
-function oilReset() {
-  ['oil-name', 'oil-addr', 'oil-tel', 'oil-old', 'oil-bags', 'oil-key'].forEach(i => $(i).value = '');
-  cur.oil = null; cur.oilCarry = 0; $('oil-bal').hidden = true; $('oil-plan').innerHTML = '';
-}
-function oilResultHtml(j) {
-  return `<div>${esc(j.name)}${j.is_member ? ' · ' + esc(j.member_id) : ''}</div>
-    <div class="trow" style="margin-top:8px"><span>น้ำมันเก่าวันนี้</span><b>${fmt(j.old_kg)} กก.</b></div>
-    ${j.is_member ? `<div class="trow"><span>ยอดฝากยกมา</span><b>${fmt(j.carry_before_kg)} กก.</b></div>` : ''}
-    <div class="trow"><span>น้ำมันเก่ารวม</span><b>${fmt(j.total_old_kg)} กก.</b></div>
-    <div class="mu" style="margin-top:6px">แลกน้ำมันใหม่ได้ ${j.bags} ถุง</div><div class="big ok">${fmt(j.new_kg)} กก.</div>
-    ${j.is_member ? `<div class="trow"><span>เหลือฝากไว้ (น้ำมันเก่า)</span><b>${fmt(j.carry_after_kg)} กก.</b></div>
-      <div class="mu">เทียบเท่าน้ำมันใหม่ ${fmt(j.carry_after_new_kg)} กก.</div>`
-      : (j.lost_old_kg > 0 ? `<div class="mu" style="color:#c62828">เศษ ${fmt(j.lost_old_kg)} กก. ไม่ได้ฝาก (ไม่ใช่สมาชิก)</div>` : '')}
-    ${PRN.on ? '<button class="btn" onclick="event.stopPropagation();printOil()">🖨️ พิมพ์ใบเสร็จ</button>' : ''}
-    <button class="btn alt" onclick="closeRes()">ปิด</button>`;
-}
-function oilReceiptLines(j) {
-  const L = [];
-  L.push({ logo: 1 });
-  L.push({ t: 'องค์การบริหารส่วนตำบลเปลี่ยน', b: 1, c: 1, s: 22 });
-  L.push({ line: 1 });
-  L.push({ t: 'ใบเสร็จน้ำมันเก่าแลกน้ำมันใหม่', b: 1, c: 1, s: 22 });
-  L.push({ t: 'เลขที่', r: j.txn, s: 16 });
-  L.push({ t: 'วันที่', r: thDate(j.date) + ' ' + String(j.time || '').slice(0, 5), s: 18 });
-  if (j.is_member) L.push({ t: 'เลขบัญชี', r: j.member_id, s: 18 });
-  L.push({ t: 'ชื่อ  ' + (j.name || ''), s: 18 });
-  L.push({ line: 1 });
-  L.push({ t: 'น้ำมันเก่าวันนี้', r: fmt(j.old_kg) + ' กก.', s: 19 });
-  if (j.is_member) L.push({ t: 'ยอดฝากยกมา', r: fmt(j.carry_before_kg) + ' กก.', s: 19 });
-  L.push({ t: 'น้ำมันเก่ารวม', r: fmt(j.total_old_kg) + ' กก.', s: 19 });
-  L.push({ t: 'อัตราแลก', r: j.ratio + ' : 1', s: 18 });
-  L.push({ line: 1 });
-  L.push({ t: 'น้ำมันใหม่ที่แลก ' + j.bags + ' ถุง', b: 1, r: fmt(j.new_kg) + ' กก.', s: 21 });
-  if (j.is_member) {
-    L.push({ t: 'เหลือฝาก (น้ำมันเก่า)', b: 1, r: fmt(j.carry_after_kg) + ' กก.', s: 19 });
-    L.push({ t: 'เทียบเท่าน้ำมันใหม่', r: fmt(j.carry_after_new_kg) + ' กก.', s: 18 });
-  } else if (j.lost_old_kg > 0) L.push({ t: 'เศษที่ไม่ได้ฝาก', r: fmt(j.lost_old_kg) + ' กก.', s: 18 });
-  L.push({ line: 1 });
-  L.push({ t: 'เจ้าหน้าที่: ' + (S.staff || '-'), s: 16 });
-  L.push({ t: 'ขอบคุณที่ร่วมโครงการ', c: 1, s: 18 });
-  return L;
-}
-function printOil() {
-  const j = window._lastOil; if (!j) return;
-  run(async () => { await sharePngs(await receiptPngs(oilReceiptLines(j)), 'oil-' + (j.txn || 'x')); });
-}
+function calcOil() { const o = parseFloat($('oil-old').value); $('oil-new').value = isNaN(o) ? '' : +(o / ratio).toFixed(2); }
 function saveOil() {
   run(async () => {
-    const c = oilCalc(); if (c.old <= 0) throw new Error('กรุณากรอกน้ำหนักน้ำมันเก่า');
-    const bags = parseInt($('oil-bags').value, 10);
-    if (isNaN(bags) || bags < 0) throw new Error('กรุณากรอกจำนวนถุงที่แลก');
-    if (bags > c.max) throw new Error('แลกได้สูงสุด ' + c.max + ' ถุง');
-    const j = await api('oil', { member_id: cur.oil || '', name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value, old_kg: $('oil-old').value, bags });
-    window._lastOil = j; oilReset();
-    showRes('✅', 'บันทึกแล้ว', oilResultHtml(j), 0);
+    const j = await api('oil', { member_id: cur.oil || '', name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value, old_kg: $('oil-old').value, new_kg: $('oil-new').value });
+    showRes('✅', 'บันทึกแล้ว', `<div>${esc($('oil-name').value)}</div><div class="mu">แลกน้ำมันใหม่ได้</div><div class="big ok">${fmt(j.new_oil_kg)} กก.</div>`, 3000);
+    ['oil-name', 'oil-addr', 'oil-tel', 'oil-old', 'oil-new'].forEach(i => $(i).value = ''); cur.oil = null;
   });
 }
 
@@ -1440,7 +1233,7 @@ function fillActs(list) {
 function addAct() {
   run(async () => { const j = await api('addActivity', { name: $('ev-new').value }); $('ev-new').value = ''; fillActs(j.activities); $('ev-sel').value = j.activities[j.activities.length - 1]; loadEvList(); toast('เพิ่มกิจกรรมแล้ว'); });
 }
-let evMode = 'nfc';
+let evMode = 'qr';
 async function doCheckin(key) {
   const ev = $('ev-sel').value; if (!ev) throw new Error('กรุณาเลือกหรือเพิ่มกิจกรรมก่อน');
   const j = await api('checkin', { event_name: ev, member_id: key });
@@ -1453,7 +1246,7 @@ async function doCheckin(key) {
   loadEvList();
 }
 function scanEvent(mode) { evMode = mode || evMode; run(async () => { await doCheckin(await scanId(evMode)); }); }
-function manualEvent() { run(async () => { const k = $('ev-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี'); await doCheckin(k); $('ev-key').value = ''; }); }
+function manualEvent() { run(async () => { const k = await resolveKey($('ev-key').value); await doCheckin(k); $('ev-key').value = ''; }); }
 async function loadEvList() {
   const ev = $('ev-sel').value; if (!ev || !S.url) { $('ev-list').textContent = 'เลือกกิจกรรมเพื่อดูรายชื่อ'; return; }
   try {
@@ -1481,7 +1274,6 @@ function pickPhoto(inp, prevId) {
 function registerMember() {
   run(async () => {
     const kids = proj === 'kids';
-    if (RD === 'usb' && !kids && !$('m-code').value.trim()) throw new Error('แตะบัตรที่เครื่องอ่านในช่อง "รหัสสมาชิก" ก่อนลงทะเบียน (เลขบัตรจะขึ้นเอง)');
     const j = await api('register', {
       project: proj, name: $('m-name').value, guardian: kids ? $('m-guard').value : '', address: kids ? '' : $('m-addr').value,
       phone: $('m-tel').value, member_code: $('m-code').value, account_no: $('m-acc').value, photo: kids ? '' : (photos['m-prev'] || '')
@@ -1489,20 +1281,12 @@ function registerMember() {
     const m = j.member, id = m.member_id;
     ['m-name', 'm-guard', 'm-addr', 'm-tel', 'm-code', 'm-acc'].forEach(i => $(i).value = '');
     delete photos['m-prev']; $('m-prev').style.display = 'none';
-    if (kids) {
+    {
       let qr = '';
       try { qr = `<div class="qbox"><img src="${qrImg(id)}" alt="QR ${esc(id)}"></div>`; } catch (e) { qr = `<p class="warn">${esc(e.message)}</p>`; }
       $('m-result').innerHTML = `<div class="mem"><b>${esc(m.name)}</b><div>เลขบัญชี <b>${esc(id)}</b></div>${m.guardian ? `<div class="mu">ผู้ปกครอง ${esc(m.guardian)}</div>` : ''}${qr}<button class="btn" id="m-printone">🖨️ พิมพ์ QR คนนี้</button></div>`;
       const pb = $('m-printone'); if (pb) pb.onclick = () => run(async () => showPrint([m], 'QR ของ ' + m.name));
       toast('ลงทะเบียนแล้ว เลขบัญชี ' + id);
-    } else {
-      $('m-result').innerHTML = `<div class="mem">${m.photo ? `<img class="avatar" src="${m.photo}">` : ''}<b>${esc(m.name)}</b><div>เลขบัญชี <b>${esc(id)}</b></div>${m.member_code ? `<div class="mu">รหัสสมาชิก ${esc(m.member_code)}</div>` : ''}</div>`;
-      try {
-        await nfcWrite(id);
-        showRes('✅', RD === 'usb' ? 'ผูกบัตรสำเร็จ' : 'เขียนบัตรสำเร็จ', `<div class="mu">เลขบัญชี</div><div class="big ok">${esc(id)}</div>`, 3000);
-      } catch (e) {
-        $('m-result').innerHTML += `<p class="warn">ลงทะเบียนแล้ว แต่เขียนบัตรไม่สำเร็จ: ${esc(e.message)}<br>ใช้ช่อง "เขียนบัตรใหม่" ด้านล่างกับเลข ${esc(id)}</p>`;
-      }
     }
   });
 }
@@ -1515,7 +1299,7 @@ function editFill(m) {
   delete photos['e-prev'];
   $('e-prev').src = m.photo || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 10 10%22%3E%3Crect width=%2210%22 height=%2210%22 fill=%22%23ddd%22/%3E%3C/svg%3E';
 }
-function editLoad() { run(async () => { const k = $('e-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชีหรือรหัสสมาชิก'); editFill((await api('lookup', { key: k, project: proj })).member); }); }
+function editLoad() { run(async () => { const k = await resolveKey($('e-key').value); editFill((await api('lookup', { key: k, project: proj })).member); }); }
 function editScan(mode) { run(async () => { editFill((await api('lookup', { key: await scanId(mode) })).member); }); }
 function editSave() {
   run(async () => {
@@ -1525,19 +1309,8 @@ function editSave() {
   });
 }
 function editPrintQr() { run(async () => { if (!cur.edit) throw new Error('กรุณาค้นหาสมาชิกก่อน'); showPrint([cur.edit], 'QR ของ ' + cur.edit.name); }); }
-function rewriteCard() {
-  run(async () => {
-    if (RD === 'usb') throw new Error('โหมดเครื่องอ่าน USB: ผูกบัตรใหม่ที่เมนูแก้ไขสมาชิก ช่อง "รหัสสมาชิก"');
-    const k = $('m-rewrite').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชี');
-    const j = await api('lookup', { key: k, project: proj });
-    await nfcWrite(j.member.member_id);
-    showRes('✅', 'เขียนบัตรสำเร็จ', `<div>${esc(j.member.name)}</div><div class="big ok">${esc(j.member.member_id)}</div>`, 3000);
-    $('m-rewrite').value = '';
-  });
-}
-
 // ---------- ตาราง / กราฟ / ดาวน์โหลด ----------
-const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', carry_before_kg: 'ฝากยกมา (กก.)', carry_after_kg: 'เหลือฝาก (กก.)', bags: 'จำนวนถุง', txn: 'เลขที่', event_name: 'กิจกรรม', created_at: 'วันที่สมัคร', status: 'สถานะ', source: 'ที่มา', batch: 'ชุดนำเข้า' };
+const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', event_name: 'กิจกรรม', created_at: 'วันที่สมัคร', status: 'สถานะ', source: 'ที่มา', batch: 'ชุดนำเข้า' };
 function table(headers, rows, only) {
   if (!rows.length) return '<div class="mu">ยังไม่มีข้อมูล</div>';
   const idx = headers.map((h, i) => i).filter(i => !only || only.includes(headers[i]));
@@ -1724,7 +1497,7 @@ let lastHist = null;
 function histScan(mode) { run(async () => { $('hs-key').value = await scanId(mode); await loadMemHist(); }); }
 function loadMemHist() {
   return run(async () => {
-    const k = $('hs-key').value.trim(); if (!k) throw new Error('กรุณาพิมพ์เลขบัญชีหรือรหัสสมาชิก');
+    const k = await resolveKey($('hs-key').value);
     const j = await api('memberHistory', { key: k, project: proj });
     lastHist = j;
     const t = j.total;
@@ -1945,7 +1718,7 @@ function init() {
   run(async () => {
     const j = await api('ping');
     if (j.projects) { PJ = j.projects; buildSeg(); if (!PJ[proj]) proj = 'community'; setProj(proj, true); }
-    ratio = j.oil_ratio || 2; $('ratio').textContent = ratio; bagKg = j.oil_bag_kg || 1; $('bagkg').textContent = bagKg;
+    ratio = j.oil_ratio || 2; $('ratio').textContent = ratio;
     fillActs(j.activities);
     await loadPrices();
   });
