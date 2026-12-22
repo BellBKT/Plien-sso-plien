@@ -156,10 +156,10 @@ details.cat th,details.cat td,#pr-out th,#pr-out td{padding:6px 4px}
   <div class="card">
     <h2>♻️ <span class="pname"></span></h2>
     <div class="btns2">
-      <button class="btn alt" id="bank-b2" onclick="scanFor('bank','qr')">📷 สแกน QR</button>
+      <button class="btn" id="bank-b2" onclick="scanFor('bank','qr')">📷 สแกน QR</button>
     </div>
     <div class="row" style="margin-top:10px">
-      <div><label>หรือพิมพ์เลขบัญชี / ชื่อ</label><input id="bank-key" class="ph-acc" autocapitalize="characters"></div>
+      <div><label>หรือพิมพ์เลขบัญชี / ชื่อ</label><input id="bank-key" autocapitalize="characters" placeholder="เช่น C0001 หรือ ชื่อ"></div>
       <button class="btn sm" onclick="manual('bank')">ค้นหา</button>
     </div>
     <div id="bank-mem"></div>
@@ -514,10 +514,6 @@ function setProj(p, quiet) {
   document.querySelectorAll('.pname').forEach(e => e.textContent = c.name);
   document.querySelectorAll('.pname-s').forEach(e => e.textContent = c.short);
   document.querySelectorAll('.ph-acc').forEach(e => e.placeholder = c.prefix + '0001');
-  const qrFirst = c.scan === 'qr';
-  $('bank-b1').className = 'btn' + (qrFirst ? ' alt' : '');
-  $('bank-b2').className = 'btn' + (qrFirst ? '' : ' alt');
-  $('bank-b1').style.order = qrFirst ? 2 : 1; $('bank-b2').style.order = qrFirst ? 1 : 2;
   if (changed && !quiet) { cur.bank = null; $('bank-mem').innerHTML = ''; $('bank-form').hidden = true; $('m-result').innerHTML = ''; }
 }
 
