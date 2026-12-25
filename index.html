@@ -564,7 +564,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-25 (ปัดเศษ · ใบเสร็จ 3/2 ใบ · D520BT WiFi TSPL · เทียบราคาครบทุกรายการ)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-25-ปัดลงทั้งหมด (ใบเสร็จ 3/2 ใบ · D520BT WiFi TSPL · เทียบราคาครบทุกรายการ)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -676,10 +676,10 @@ const thMonth = k => { const [y, m] = String(k).split('-'); return (TH_M[+m - 1]
 const thYear = y => (+y + 543) + ' (' + y + ')';
 const thDate = d => { if (!d) return ''; const a = String(d).split('-'); return a.length === 3 ? a[2] + '/' + a[1] + '/' + (+a[0] + 543) : d; };
 
-// ปัดเศษยอดรับซื้อต่อบิล: < 0.50 ปัดลง, >= 0.50 ปัดขึ้น (คิดเป็นสตางค์ตรงกับ Code.gs)
+// ปัดเศษยอดรับซื้อต่อบิลลงเป็นจำนวนเต็มบาททั้งหมด (ตรงกับ Code.gs)
 function roundBill(raw) {
   const rawSatang = Math.round(Number(raw || 0) * 100);
-  const net = Math.floor((rawSatang + 50) / 100);
+  const net = Math.floor(rawSatang / 100);
   const diff = Math.round(net * 100 - rawSatang) / 100;
   return { raw: rawSatang / 100, net, diff };
 }
@@ -1059,11 +1059,7 @@ function bankReceiptLines(j, isCopy) {
   });
   if ((j.lines || []).length) L.push({ line: 1 });
   if (j.kg) L.push({ t: 'น้ำหนักรวม', r: fmt(j.kg) + ' กก.', s: 18 });
-  if (j.round_diff) {
-    L.push({ t: 'รวมก่อนปัดเศษ', r: fm(j.raw_deposit) + ' บาท', s: 18 });
-    L.push({ t: 'ปัดเศษ', r: (j.round_diff > 0 ? '+' : '') + fm(j.round_diff) + ' บาท', s: 18 });
-  }
-  if (j.deposit || j.raw_deposit) L.push({ t: 'ยอดรับซื้อสุทธิ', b: 1, r: fm(j.deposit) + ' บาท', s: 21 });
+  if (j.deposit || j.raw_deposit) L.push({ t: 'ยอดรับซื้อสุทธิ', b: 1, r: fmt(j.deposit) + ' บาท', s: 21 });
   if (j.withdrawn) L.push({ t: 'ถอนเงิน', b: 1, r: fm(j.withdrawn) + ' บาท', s: 21 });
   if (j.closed) L.push({ t: '*** ปิดบัญชีแล้ว ***', b: 1, c: 1, s: 18 });
   L.push({ t: 'ยอดสะสมคงเหลือ', b: 1, r: fm(j.balance) + ' บาท', s: 21 });
@@ -1358,9 +1354,7 @@ function totals() {
   const after = (cur.bankBal || 0) + rb.net - wd;
   el.innerHTML = `<div class="totbox">
     <div class="trow"><span>${r.length} รายการ · รวมน้ำหนัก</span><b>${fmt(kg)} กก.</b></div>
-    ${rb.diff !== 0 ? `<div class="trow"><span class="mu">รวมก่อนปัดเศษ</span><span>${fm(rb.raw)} บาท</span></div>
-    <div class="trow"><span class="mu">ปัดเศษ (&lt;0.50 ลง / ≥0.50 ขึ้น)</span><b class="${rb.diff > 0 ? 'ok' : 'warn'}">${rb.diff > 0 ? '+' : ''}${fm(rb.diff)} บาท</b></div>` : ''}
-    <div class="trow big2"><span>ยอดรับซื้อสุทธิ</span><b>${fm(rb.net)} บาท</b></div>
+    <div class="trow big2"><span>ยอดรับซื้อสุทธิ</span><b>${fmt(rb.net)} บาท</b></div>
     ${wd ? `<div class="trow"><span>ถอนเงิน (ไม่ปัดเศษ)</span><b class="warn">-${fm(wd)} บาท</b></div>` : ''}
     <div class="trow"><span>ยอดสะสมหลังบันทึก</span><b class="${after < 0 ? 'err' : 'ok'}">${fm(after)} บาท</b></div>
   </div>`;
@@ -1546,8 +1540,7 @@ function resultHtml(j) {
   const nC = PRN.copiesBank || 3;
   return `<div><b>${esc(j.member.name)}</b> <span class="pill g">${esc(j.member.member_id)}</span></div>
     ${rows ? `<div class="lines">${rows}</div>` : ''}
-    ${j.round_diff ? `<div class="trow"><span class="mu">รวมก่อนปัด</span><span>${fm(j.raw_deposit)} บาท</span></div><div class="trow"><span class="mu">ปัดเศษ</span><b class="${j.round_diff > 0 ? 'ok' : 'warn'}">${j.round_diff > 0 ? '+' : ''}${fm(j.round_diff)} บาท</b></div>` : ''}
-    ${j.deposit || j.raw_deposit ? `<div class="trow"><span>ยอดรับซื้อสุทธิ${j.kg ? ' · ' + fmt(j.kg) + ' กก.' : ''}</span><b class="ok">${fm(j.deposit)} บาท</b></div>` : ''}
+    ${j.deposit || j.raw_deposit ? `<div class="trow"><span>ยอดรับซื้อสุทธิ${j.kg ? ' · ' + fmt(j.kg) + ' กก.' : ''}</span><b class="ok">${fmt(j.deposit)} บาท</b></div>` : ''}
     ${j.withdrawn ? `<div class="trow"><span>ถอนเงิน</span><b class="warn">${fm(j.withdrawn)} บาท</b></div>` : ''}
     <div class="mu" style="margin-top:6px">ยอดสะสมคงเหลือ</div><div class="big ok">${fm(j.balance)} บาท</div>
     ${PRN.on ? `<div class="btns2"><button class="btn" onclick="printLast(false)">🖨️ พิมพ์ (${nC} ใบ)</button><button class="btn alt" onclick="printLast(true)">📄 พิมพ์ A4</button></div>` : ''}
