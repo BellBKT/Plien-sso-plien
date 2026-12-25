@@ -564,7 +564,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-23 (ปัดเศษ · ใบเสร็จ 3/2 ใบ · D520BT WiFi TSPL · กราฟ PNG/PDF)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-25 (ปัดเศษ · ใบเสร็จ 3/2 ใบ · D520BT WiFi TSPL · เทียบราคาครบทุกรายการ)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -1439,13 +1439,68 @@ function prPick(input) {
     } catch (e) { out.innerHTML = `<div class="errbox">${esc(e.message)}</div>`; PRUP = null; if (e.message === 'ยกเลิก') throw e; }
   });
 }
-function renderPrPreview(r) {
+let PR_LAST = null, PR_FILTER = 'all';
+function buildPrItems(r) {
+  if (Array.isArray(r.items) && r.items.length) return r.items;
+  // สำรองกรณี Code.gs ยังเป็นเวอร์ชันเดิมที่ยังไม่ส่ง r.items: เทียบจากตารางราคาปัจจุบันในเครื่องให้ครบทุกแถว
+  const cur = {};
+  PRICES.forEach(p => { cur[String(p.item || '').replace(/\s+/g, ' ').toLowerCase()] = p; });
+  return ((PRUP && PRUP.rows) || []).map((row, idx) => {
+    const item = String(row.item || '').trim(), seq = Number(row.seq) || (idx + 1);
+    const off = /งด/.test(String(row.status || '')), status = off ? OFF : 'รับซื้อ';
+    const price = off ? '' : Number(String(row.price || '').replace(/,/g, ''));
+    const o = cur[item.replace(/\s+/g, ' ').toLowerCase()];
+    if (!o) return { seq, item, old_price: '', price, old_status: '', status, diff: 0, kind: 'new' };
+    if (o.status !== status) return { seq, item, old_price: o.price, price, old_status: o.status, status, diff: 0, kind: 'status' };
+    const diff = Math.round(((Number(price) || 0) - (Number(o.price) || 0)) * 100) / 100;
+    const kind = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'same');
+    return { seq, item, old_price: o.price, price, old_status: o.status, status, diff, kind };
+  }).sort((a, b) => a.seq - b.seq);
+}
+function renderPrPreview(r, keepFilter) {
+  PR_LAST = r;
+  if (!keepFilter) PR_FILTER = 'all';
   const bad = r.errors.length > 0, out = $('pr-out');
-  const ch = r.changed.slice(0, 40).map(c => `<tr><td>${esc(c.item)}</td><td class="n">${c.old_status === OFF ? 'งด' : fz(c.old_price)}</td><td class="n"><b>${c.status === OFF ? 'งด' : fz(c.price)}</b></td></tr>`).join('');
-  let h = `<div class="note" style="margin-top:10px"><b>ผลตรวจสอบ (ยังไม่ได้บันทึก)</b><br>ราคาวันที่ ${esc(thDate(r.price_date))} · ในไฟล์ ${r.total} แถว · ถูกต้อง <b>${r.ok}</b> · ผิดพลาด <b class="${bad ? 'err' : ''}">${r.errors.length}</b><br>ใหม่ ${r.added.length} · เปลี่ยน ${r.changed.length} · เหมือนเดิม ${r.same} · หายไป ${r.removed.length}</div>`;
+  const all = buildPrItems(r);
+  const cnt = { all: all.length, changed: 0, up: 0, down: 0, same: 0, new: 0, status: 0 };
+  all.forEach(x => { cnt[x.kind] = (cnt[x.kind] || 0) + 1; if (x.kind !== 'same') cnt.changed++; });
+  const list = all.filter(x => PR_FILTER === 'all' ? true : (PR_FILTER === 'changed' ? x.kind !== 'same' : x.kind === PR_FILTER));
+
+  const badge = x => {
+    if (x.kind === 'up') return `<span class="pill g">▲ +${fmt(x.diff)}</span>`;
+    if (x.kind === 'down') return `<span class="pill" style="background:var(--rd2);color:var(--rd)">▼ ${fmt(x.diff)}</span>`;
+    if (x.kind === 'new') return `<span class="pill">+ ใหม่</span>`;
+    if (x.kind === 'status') return `<span class="pill am">เปลี่ยนสถานะ</span>`;
+    return `<span class="mu">= เท่าเดิม</span>`;
+  };
+  const fbtn = (k, lbl) => `<button class="btn xs ${PR_FILTER === k ? '' : 'ghost'}" onclick="PR_FILTER='${k}';renderPrPreview(PR_LAST,true)">${lbl}</button>`;
+
+  let h = `<div class="note" style="margin-top:10px"><b>ผลตรวจสอบ (ยังไม่ได้บันทึก)</b><br>
+    ราคาวันที่ ${esc(thDate(r.price_date))} · ในไฟล์ ${r.total} แถว · ถูกต้อง <b>${r.ok}</b> · ผิดพลาด <b class="${bad ? 'err' : ''}">${r.errors.length}</b><br>
+    <span class="ok"><b>▲ เพิ่มขึ้น ${cnt.up}</b></span> · <span class="err"><b>▼ ลดลง ${cnt.down}</b></span> · <span class="mu"><b>= เท่าเดิม ${cnt.same}</b></span> · <b>+ ใหม่ ${cnt.new}</b>${cnt.status ? ` · เปลี่ยนสถานะ ${cnt.status}` : ''}${r.removed.length ? ` · หายไป ${r.removed.length}` : ''}
+  </div>`;
   h += errList(r.errors, []);
-  if (r.removed.length) h += `<div class="warnbox">รายการที่ไม่อยู่ในไฟล์ใหม่: ${r.removed.slice(0, 15).map(x => esc(x.item)).join(', ')}</div>`;
-  if (ch) h += `<div class="tw"><table><tr><th>รายการที่เปลี่ยน</th><th class="n">เดิม</th><th class="n">ใหม่</th></tr>${ch}</table></div>`;
+  if (r.removed.length) h += `<div class="warnbox">รายการเดิมที่ไม่อยู่ในไฟล์ใหม่ (${r.removed.length}): ${r.removed.slice(0, 20).map(x => esc(x.item)).join(', ')}${r.removed.length > 20 ? ' ...' : ''}</div>`;
+  if (all.length) {
+    h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px">
+      ${fbtn('all', 'ทั้งหมด (' + cnt.all + ')')}
+      ${fbtn('changed', 'เฉพาะที่เปลี่ยน (' + cnt.changed + ')')}
+      ${fbtn('up', '▲ เพิ่มขึ้น (' + cnt.up + ')')}
+      ${fbtn('down', '▼ ลดลง (' + cnt.down + ')')}
+      ${fbtn('same', '= เท่าเดิม (' + cnt.same + ')')}
+      ${cnt.new ? fbtn('new', '+ ใหม่ (' + cnt.new + ')') : ''}
+    </div>`;
+    h += `<div class="tw" style="max-height:46vh;overflow:auto;border:1px solid var(--bd);border-radius:12px"><table>
+      <tr><th style="width:44px">#</th><th>รายการ</th><th class="n">เดิม</th><th class="n">ใหม่</th><th class="n">เปรียบเทียบ</th></tr>` +
+      (list.length ? list.map(x => `<tr>
+        <td>${x.seq}</td>
+        <td>${esc(x.item)}</td>
+        <td class="n">${x.kind === 'new' ? '-' : (x.old_status === OFF ? 'งด' : fz(x.old_price))}</td>
+        <td class="n"><b>${x.status === OFF ? 'งด' : fz(x.price)}</b></td>
+        <td class="n">${badge(x)}</td>
+      </tr>`).join('') : `<tr><td colspan="5" class="mu" style="text-align:center;padding:12px">ไม่มีรายการในหมวดนี้</td></tr>`) +
+      `</table></div>`;
+  }
   h += `<button class="btn" id="pr-go" ${bad || !r.ok ? 'disabled' : ''} onclick="prGo()">ใช้ตารางราคานี้ (${r.ok} รายการ)</button>`;
   out.innerHTML = h;
 }
