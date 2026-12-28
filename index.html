@@ -28,7 +28,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;font-family:'Noto Sans Thai',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px;font-size:15px;line-height:1.5}
-/* Header */
 header{background:linear-gradient(135deg,#166534,#16a34a);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(21,128,61,.18)}
 .h-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
 header h1{font-size:17px;margin:0;display:flex;align-items:center;gap:10px;line-height:1.25}
@@ -37,15 +36,12 @@ header .logo{width:40px;height:40px;border-radius:50%;background:#fff;flex:none;
 .dot{width:8px;height:8px;border-radius:50%;background:#86efac;display:inline-block}
 .dot.warn{background:#fde047}
 header .h-btn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-header .h-btn:active{background:rgba(255,255,255,.3)}
 
-/* Top nav for tablet/desktop */
 nav.top{display:none;background:#fff;border-bottom:1px solid var(--bd);position:sticky;top:64px;z-index:9}
 nav.top .t-in{max-width:960px;margin:0 auto;padding:8px 14px;display:flex;gap:8px;overflow-x:auto}
 nav.top button{border:0;background:transparent;padding:9px 14px;border-radius:12px;font:inherit;font-size:14px;font-weight:600;color:var(--mu);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
 nav.top button.on{background:var(--g);color:#fff;box-shadow:0 1px 4px rgba(21,128,61,.25)}
 
-/* Bottom nav for mobile */
 nav.bot{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
 nav.bot button{border:0;background:none;padding:5px 2px;border-radius:12px;font:inherit;font-size:11.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-weight:600}
 nav.bot button span{font-size:20px;line-height:1.1}
@@ -66,8 +62,8 @@ label{display:block;font-size:13.5px;color:var(--mu);margin:10px 0 4px;font-weig
 input,select{width:100%;padding:11px 12px;border:1.5px solid var(--bd);border-radius:12px;font:inherit;background:#fff;color:var(--tx);transition:border-color .15s}
 input:focus,select:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px rgba(21,128,61,.12)}
 input[type=checkbox]{width:auto;accent-color:var(--g)}
+.big-in{font-size:24px;font-weight:800;color:var(--g);padding:12px 14px;border-color:#86efac}
 
-/* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 16px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;font-size:15.5px;margin-top:10px;cursor:pointer;transition:transform .08s,background .15s}
 .btn:active{transform:scale(.99)}
 .btn:hover{background:var(--g-dark)}
@@ -92,13 +88,11 @@ input[type=checkbox]{width:auto;accent-color:var(--g)}
   .charts2{grid-template-columns:1fr 1fr}
 }
 
-/* Segmented control */
 .seg{display:flex;background:#e2e8f0;border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
 .seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:inherit;font-size:13.5px;color:var(--mu);line-height:1.3;cursor:pointer;font-weight:600;transition:all .15s}
 .seg button.on{background:#fff;color:var(--g);font-weight:700;box-shadow:0 1px 4px rgba(15,23,42,.12)}
 .seg.kid button.on{color:var(--bl)}
 
-/* Badges & Boxes */
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;background:var(--bl2);color:var(--bl);font-weight:700}
 .pill.g{background:var(--g2);color:var(--g)}
 .pill.am{background:var(--am2);color:var(--am)}
@@ -111,7 +105,6 @@ input[type=checkbox]{width:auto;accent-color:var(--g)}
 .sub{display:none}.sub.on{display:block}
 .chk,.chk2{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--tx);font-weight:500;cursor:pointer}
 
-/* Member Card */
 .mem{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0;border-radius:14px;padding:14px;margin-top:12px;overflow:hidden}
 .mem.kid{background:linear-gradient(135deg,#eff6ff,#dbeafe);border-color:#bfdbfe}
 .mem.oil{background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fde68a}
@@ -122,28 +115,29 @@ input[type=checkbox]{width:auto;accent-color:var(--g)}
 .avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12);background:#e2e8f0}
 .mem .avatar{float:right;width:68px;height:68px;margin-left:10px}
 
-/* Stat cards */
 .stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
 .stat .v{font-size:22px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums;line-height:1.2}
 .stat .v.am{color:var(--am)}.stat .v.bl{color:var(--bl)}
 .stat .l{font-size:12.5px;color:var(--mu);margin-top:2px}
 
-/* Basket & Totals */
-.brow{display:grid;grid-template-columns:72px 1fr 92px 38px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd)}
-.brow input{padding:9px 6px;text-align:center;font-size:17px;font-weight:700}
-.brow .ba{text-align:right;font-weight:700;font-size:16px;color:var(--g);font-variant-numeric:tabular-nums}
-.brow .bx{border:1px solid var(--bd);background:#f8fafc;border-radius:10px;height:38px;font-size:14px;cursor:pointer;color:var(--mu)}
-.brow .bn{grid-column:1/-1;font-size:13px;color:var(--mu);line-height:1.35}
-.brow .bn.e{color:var(--rd);font-weight:600}
 .totbox{background:#f8fafc;border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-top:12px}
 .trow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;font-size:14px;font-variant-numeric:tabular-nums}
 .trow.big2{border-top:1px solid var(--bd);margin-top:6px;padding-top:8px;font-size:16px;font-weight:700}
 .trow.big2 b{font-size:22px;color:var(--g)}
-.lines{margin:8px 0;text-align:left;border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd);padding:6px 0;max-height:32vh;overflow:auto}
-.lrow{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13.5px}
-.lrow small{display:block;color:var(--mu);font-size:12px}
 
-/* Autocomplete dropdown */
+/* Waste Weight Entry */
+.cat-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.cat-pill{border:1.5px solid var(--bd);background:#fff;color:var(--mu);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.cat-pill.on{background:var(--g);border-color:var(--g);color:#fff}
+.wlist{max-height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.wrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--bd);border-radius:12px;background:#f8fafc}
+.wrow.filled{background:var(--g3);border-color:#86efac}
+.wrow .wi{min-width:0;flex:1}
+.wrow .wn{font-weight:700;font-size:14px;word-break:break-word}
+.wrow .wc{font-size:12px;color:var(--mu)}
+.wrow .wk{width:104px;padding:8px 10px;text-align:right;font-size:16px;font-weight:700}
+
+/* Autocomplete */
 .ac-wrap{position:relative}
 .ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1.5px solid var(--g);border-radius:12px;box-shadow:0 8px 24px rgba(15,23,42,.15);z-index:15;max-height:240px;overflow:auto;display:none}
 .ac-list.on{display:block}
@@ -151,15 +145,13 @@ input[type=checkbox]{width:auto;accent-color:var(--g)}
 .ac-item:last-child{border-bottom:0}
 .ac-item:hover{background:var(--g3)}
 
-/* Tables */
+/* Tables & Charts */
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
 th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 th{background:#f8fafc;font-weight:700;color:var(--tx);position:sticky;top:0}
 tr.tot td{font-weight:700;background:var(--g3)}
-
-/* Charts */
 .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .chart-box{width:100%;overflow-x:auto}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-bottom:6px}
@@ -171,7 +163,7 @@ tr.tot td{font-weight:700;background:var(--g3)}
 .cat-bar-bg{height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:3px}
 .cat-bar-fg{height:100%;border-radius:99px}
 
-/* Modals & Overlays */
+/* Modals & Print */
 .modal{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
 .modal.on{display:flex}
 .mbox{background:#fff;border-radius:20px;padding:20px;width:100%;max-width:440px;text-align:center;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -183,24 +175,9 @@ tr.tot td{font-weight:700;background:var(--g3)}
 .qbox img{width:180px;height:180px;image-rendering:pixelated;border:1px solid var(--bd);border-radius:10px;background:#fff}
 #qr-video{width:100%;border-radius:12px;background:#000;max-height:58vh}
 details{margin-top:10px}summary{cursor:pointer;font-weight:700;padding:6px 0}
-details.cat{border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin-top:8px}
-details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;font-size:14px}
+details.cat{border:1px solid var(--bd);border-radius:12px;padding:6px 10px;margin-top:8px;background:#fff}
+details.cat summary{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px}
 
-/* Price overlay */
-#pview{position:fixed;inset:0;background:#fff;z-index:35;display:none;flex-direction:column}
-#pview.on{display:flex}
-#pview .pbar{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-#pview .pbar button{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;background:#fff;color:var(--g);cursor:pointer}
-#pview .pbody{flex:1;overflow:auto;padding:14px;max-width:720px;width:100%;margin:0 auto}
-.pcat{font-size:13px;font-weight:700;color:var(--g);background:var(--g3);padding:6px 10px;border-radius:8px;margin:10px 0 4px}
-.pr{display:grid;grid-template-columns:42px 1fr auto 36px;gap:8px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--bd);cursor:pointer}
-.pr:hover{background:#f8fafc}
-.pr.off{opacity:.55}
-.pr .pn{color:var(--g);text-align:center}
-.pr .pp{font-weight:700;font-variant-numeric:tabular-nums}
-.pr .pe{border:1px solid var(--bd);background:#fff;border-radius:8px;height:32px;cursor:pointer}
-
-/* Print view (QR, A4 Slips, PDF Report) */
 #printview{position:fixed;inset:0;background:#fff;z-index:45;overflow:auto;display:none}
 #printview.on{display:block}
 #printview .pbar{position:sticky;top:0;background:var(--g);color:#fff;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:2}
@@ -226,8 +203,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
   #printview{position:static;display:block!important;overflow:visible}
   #printview .pbar{display:none}
   .qgrid{padding:0;grid-template-columns:repeat(3,50mm);gap:4mm}
-  .slips{padding:0;grid-template-columns:repeat(3,1fr);gap:4mm}
-  .slips.two{grid-template-columns:repeat(2,1fr)}
+  .slips{padding:0;grid-template-columns:repeat(2,1fr);gap:4mm}
   .slips img{border:0.2mm dashed #cbd5e1;max-width:100%;break-inside:avoid}
   .pdf-rep{padding:0;max-width:none}
 }
@@ -260,55 +236,120 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
 
 <main>
 
-<!-- ==================== 1. ธนาคารขยะ ==================== -->
+<!-- ==================== 1. ธนาคารขยะ (ยอดเงินรายคน + น้ำหนักขยะประจำรอบ) ==================== -->
 <section class="tab on" id="t-bank">
-  <div class="seg projseg" data-kind="bank"></div>
-  <div id="price-bar" class="note">กำลังโหลดตารางราคา...</div>
-
-  <div class="card">
-    <h2>♻️ <span class="pname"></span></h2>
-    <button class="btn" id="bank-b2" onclick="scanFor('bank','qr')">📷 สแกน QR สมาชิก</button>
-    <div class="row" style="margin-top:10px">
-      <div class="ac-wrap">
-        <label style="margin-top:0">หรือพิมพ์เลขบัญชี / ชื่อสมาชิก (ค้นหาทันที)</label>
-        <input id="bank-key" autocomplete="off" autocapitalize="characters" placeholder="เช่น C0001 หรือ พิมพ์ชื่อ" oninput="acShow('bank-key','bank-ac',k=>{ $('bank-key').value=k; manual(); })">
-        <div class="ac-list" id="bank-ac"></div>
-      </div>
-      <button class="btn sm" onclick="manual()">ค้นหา</button>
-    </div>
-    <div id="bank-mem"></div>
+  <div class="seg" id="bank-mode-seg">
+    <button class="on" data-bm="money">💰 ยอดเงินรายคน</button>
+    <button data-bm="weight">⚖️ น้ำหนักขยะประจำรอบ</button>
   </div>
 
-  <div class="card" id="bank-form" hidden>
-    <h2>บันทึกรายการ <span class="mu" id="bank-date"></span></h2>
-    <div id="bank-closed" class="warnbox" hidden>บัญชีนี้ปิดแล้ว (ถอนยอดทั้งหมดไปแล้ว) บันทึกรายการเพิ่มไม่ได้</div>
-    <div id="bank-fields">
-      <div id="basket-wrap">
-        <label style="margin-top:0">รายการขยะ: ใส่เลขลำดับ + น้ำหนัก (กก.) ระบบคำนวณและปัดเศษให้อัตโนมัติ</label>
-        <div id="basket"></div>
+  <!-- 1A. บันทึกยอดเงินรายคน (กรอกเฉพาะยอดเงิน ไม่ต้องออกใบเสร็จ) -->
+  <div class="sub on" id="bm-money">
+    <div class="seg projseg" data-kind="bank"></div>
+    <div class="card">
+      <h2>♻️ <span class="pname"></span></h2>
+      <button class="btn" onclick="scanFor('bank','qr')">📷 สแกน QR สมาชิก</button>
+      <div class="row" style="margin-top:10px">
+        <div class="ac-wrap">
+          <label style="margin-top:0">หรือพิมพ์เลขบัญชี / ชื่อสมาชิก (ค้นหาทันที)</label>
+          <input id="bank-key" autocomplete="off" autocapitalize="characters" placeholder="เช่น C0001 หรือ พิมพ์ชื่อ" oninput="acShow('bank-key','bank-ac',k=>{ $('bank-key').value=k; manual(); })">
+          <div class="ac-list" id="bank-ac"></div>
+        </div>
+        <button class="btn sm" onclick="manual()">ค้นหา</button>
       </div>
-      <div id="btot"></div>
-      <details id="legacy-wrap" style="margin-top:10px"><summary id="legacy-sum">กรอกยอดเงินเอง (ไม่ระบุประเภทขยะ)</summary>
-        <label>ยอดฝาก (ขายขยะได้ บาท)</label><input id="bank-dep" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()">
-        <label>น้ำหนักขยะ (กก.) <span class="err">*จำเป็นเมื่อมียอดฝาก</span></label><input id="bank-kg" type="number" inputmode="decimal" min="0" placeholder="0">
-      </details>
-      <div class="only-withdraw">
-        <label>ยอดถอน (บาท) <span class="mu">(ไม่ปัดเศษ)</span></label>
-        <input id="bank-wd" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()">
+      <div id="bank-mem"></div>
+    </div>
+
+    <div class="card" id="bank-form" hidden>
+      <h2>💰 บันทึกยอดเงิน</h2>
+      <div id="bank-closed" class="warnbox" hidden>บัญชีนี้ปิดแล้ว (ถอนยอดทั้งหมดไปแล้ว) บันทึกรายการเพิ่มไม่ได้</div>
+      <div id="bank-fields">
+        <label style="margin-top:0">วันที่บันทึก</label>
+        <input id="bank-day" type="date">
+        <label>ยอดเงินที่ขายได้รอบนี้ (บาท)</label>
+        <input id="bank-dep" class="big-in" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()">
+        <div class="only-withdraw">
+          <label>ยอดถอน (บาท) <span class="mu">(เว้นว่างถ้าไม่ได้ถอน)</span></label>
+          <input id="bank-wd" type="number" inputmode="decimal" min="0" placeholder="0" oninput="totals()">
+        </div>
+        <div id="btot"></div>
+        <div class="note bl only-nowithdraw" style="margin-top:10px">โครงการหนูน้อยสะสมอย่างเดียว ถอนยอดทั้งหมดเมื่อจบโครงการ (ปิดบัญชีทันที)</div>
+        <button class="btn" id="bank-save" onclick="saveBank()">💾 บันทึกยอดเงิน</button>
+        <button class="btn red only-nowithdraw" id="bank-close" onclick="closeAccount()">🔒 ถอนยอดทั้งหมด (จบโครงการ)</button>
       </div>
-      <div class="note bl only-nowithdraw" style="margin-top:10px">โครงการหนูน้อยสะสมอย่างเดียว ถอนยอดทั้งหมดเมื่อจบโครงการ (ไม่ปัดเศษและปิดบัญชีทันที)</div>
-      <button class="btn" id="bank-save" onclick="saveBank()">💾 บันทึกรายการ</button>
-      <button class="btn red only-nowithdraw" id="bank-close" onclick="closeAccount()">🔒 ถอนยอดทั้งหมด (จบโครงการ)</button>
+    </div>
+  </div>
+
+  <!-- 1B. บันทึกน้ำหนักขยะประจำรอบ (แยกรอบชุมชน / หนูน้อย + แยกหมวด + เพิ่มประเภทขยะได้เอง) -->
+  <div class="sub" id="bm-weight">
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0;flex:1">⚖️ บันทึกน้ำหนักขยะประจำรอบ</h2>
+        <label class="btn alt xs" style="margin:0;cursor:pointer">⬆️ นำเข้า Excel<input id="w-file" type="file" accept=".xlsx,.xls,.csv,.txt" style="display:none" onchange="importWasteExcel(this)"></label>
+      </div>
+      <div class="seg" id="w-proj-seg" style="margin-bottom:10px">
+        <button class="on" data-wp="community" onclick="setWProj('community')">♻️ รอบชุมชน (C)</button>
+        <button data-wp="kids" onclick="setWProj('kids')">🎒 รอบหนูน้อย (K)</button>
+      </div>
+      <div class="btns2">
+        <div><label style="margin-top:0">วันที่ขาย / ประจำรอบ</label><input id="w-date" type="date"></div>
+        <div><label style="margin-top:0">หมายเหตุ (ไม่บังคับ)</label><input id="w-note" placeholder="เช่น รอบเดือน ธ.ค."></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0;flex:1">เลือกหมวดหมู่ &amp; กรอกน้ำหนัก (กก.)</h2>
+        <button class="btn alt xs" onclick="toggleAddWaste()">➕ เพิ่มประเภทขยะใหม่</button>
+      </div>
+
+      <!-- กล่องเพิ่มประเภทขยะใหม่ในหมวด -->
+      <div id="w-add-box" class="note" hidden>
+        <div style="font-weight:700;margin-bottom:6px">เพิ่มประเภทขยะใหม่เข้าในหมวด</div>
+        <div class="btns2">
+          <div>
+            <label style="margin-top:0">เลือกหมวดหมู่</label>
+            <select id="w-add-cat" onchange="$('w-add-cat-new').hidden = this.value !== '__new__'"></select>
+            <input id="w-add-cat-new" hidden placeholder="พิมพ์ชื่อหมวดใหม่" style="margin-top:6px">
+          </div>
+          <div>
+            <label style="margin-top:0">ชื่อประเภทขยะใหม่</label>
+            <input id="w-add-item" placeholder="เช่น ทองแดงปอก">
+          </div>
+        </div>
+        <div class="btns2" style="margin-top:8px">
+          <button class="btn ghost xs" style="width:100%" onclick="toggleAddWaste()">ยกเลิก</button>
+          <button class="btn xs" style="width:100%" onclick="addWasteType()">💾 บันทึกประเภทใหม่</button>
+        </div>
+      </div>
+
+      <input id="w-search" placeholder="🔍 ค้นหาชื่อประเภทขยะ..." oninput="renderWasteForm()" style="margin-bottom:10px">
+      <div id="w-cat-pills" class="cat-pills"></div>
+      <div id="w-items" class="wlist"></div>
+
+      <div class="totbox">
+        <div class="trow"><span>กรอกน้ำหนักแล้ว</span><b id="w-cnt">0 รายการ</b></div>
+        <div class="trow big2"><span>น้ำหนักรวมรอบนี้</span><b id="w-tot">0 กก.</b></div>
+      </div>
+      <div class="btns2">
+        <button class="btn" id="w-save" onclick="saveWasteLog()">💾 บันทึกน้ำหนักรอบนี้</button>
+        <button class="btn ghost" onclick="clearWasteWeights()">ล้างตัวเลขทั้งหมด</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="align-items:center"><h2 style="margin:0">📋 ประวัติรอบน้ำหนักขยะที่บันทึกแล้ว</h2><button class="btn sm ghost" onclick="loadWasteLogs()">รีเฟรช</button></div>
+      <div id="w-logs" style="margin-top:10px" class="mu">กำลังโหลด...</div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 2. น้ำมันเก่าแลกน้ำมันใหม่ ==================== -->
+<!-- ==================== 2. น้ำมันเก่าแลกน้ำมันใหม่ (คงเดิม + ใบเสร็จ 2 ใบ) ==================== -->
 <section class="tab" id="t-oil">
   <div class="card">
     <h2>🛢️ น้ำมันเก่าแลกน้ำมันใหม่</h2>
     <div class="note" style="background:#fffbeb;border-color:#fde68a;color:#92400e">
-      กติกา: น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ <b>1 ถุง (<span id="bagkg">1</span> กก.)</b> · สมาชิกสามารถฝากเศษน้ำมันเก่าสะสมไว้แลกครั้งหน้าได้
+      กติกา: น้ำมันเก่า <b id="ratio">2</b> กก. แลกน้ำมันใหม่ <b>1 ถุง (<span id="bagkg">1</span> กก.)</b> · สมาชิกฝากเศษสะสมไว้แลกครั้งหน้าได้
     </div>
     <div class="btns2">
       <button class="btn amber" onclick="scanFor('oil','qr')">📷 สแกน QR สมาชิก</button>
@@ -333,22 +374,15 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     </div>
 
     <div class="btns2" style="margin-top:6px">
-      <div>
-        <label>น้ำมันเก่านำมาวันนี้ (กก.)</label>
-        <input id="oil-old" type="number" step="0.01" inputmode="decimal" min="0" placeholder="0.00" oninput="calcOil(false)">
-      </div>
-      <div>
-        <label>รับน้ำมันใหม่ (ถุง)</label>
-        <input id="oil-bags" type="number" step="1" inputmode="numeric" min="0" placeholder="0" oninput="calcOil(true)">
-      </div>
+      <div><label>น้ำมันเก่านำมาวันนี้ (กก.)</label><input id="oil-old" type="number" step="0.01" inputmode="decimal" min="0" placeholder="0.00" oninput="calcOil(false)"></div>
+      <div><label>รับน้ำมันใหม่ (ถุง)</label><input id="oil-bags" type="number" step="1" inputmode="numeric" min="0" placeholder="0" oninput="calcOil(true)"></div>
     </div>
-
     <div id="oil-calc" class="totbox" hidden></div>
     <button class="btn amber" id="oil-save" onclick="saveOil()">💾 บันทึกรายการน้ำมัน</button>
   </div>
 </section>
 
-<!-- ==================== 3. เข้าร่วมกิจกรรม ==================== -->
+<!-- ==================== 3. เข้าร่วมกิจกรรม (คงเดิม) ==================== -->
 <section class="tab" id="t-event">
   <div class="card">
     <h2>✅ เข้าร่วมกิจกรรม</h2>
@@ -359,7 +393,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
       <button class="btn sm" onclick="addAct()">+ เพิ่ม</button>
     </div>
     <label class="chk"><input type="checkbox" id="ev-cont"> โหมดสแกนต่อเนื่อง (บันทึกแล้วเปิดกล้องรอคนถัดไปอัตโนมัติ)</label>
-    <button class="btn" onclick="scanEvent('qr')">📷 สแกน QR เช็คอิน</button>
+    <button class="btn" onclick="scanEvent()">📷 สแกน QR เช็คอิน</button>
     <div class="row" style="margin-top:10px">
       <div class="ac-wrap">
         <label style="margin-top:0">หรือพิมพ์เลขบัญชี / ชื่อ</label>
@@ -375,14 +409,11 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
   </div>
 </section>
 
-<!-- ==================== 4. สมาชิก & QR ==================== -->
+<!-- ==================== 4. สมาชิก & QR (คงเดิม) ==================== -->
 <section class="tab" id="t-mem">
   <div class="seg projseg" data-kind="mem"></div>
-
   <div class="card">
     <h2>👤 ลงทะเบียนสมาชิกใหม่ <span class="pill pname-s"></span></h2>
-    <p class="mu only-community" style="margin:0">เลขบัญชีออกอัตโนมัติ (หรือกำหนดเองได้) แล้วพิมพ์บัตร QR ให้สมาชิก</p>
-    <p class="mu only-kids" style="margin:0">เลขบัญชีออกอัตโนมัติ (หรือกำหนดเองได้) แล้วสร้าง QR ประจำตัวสำหรับพิมพ์</p>
     <div class="only-community" style="text-align:center;margin-top:10px">
       <img id="m-prev" class="avatar" style="display:none" alt="">
       <input id="m-photo" type="file" accept="image/*" capture="user" style="display:none" onchange="pickPhoto(this,'m-prev')">
@@ -410,7 +441,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
       </div>
       <button class="btn sm" onclick="editLoad()">ค้นหา</button>
     </div>
-    <button class="btn alt" onclick="editScan('qr')">📷 สแกน QR สมาชิก</button>
+    <button class="btn alt" onclick="editScan()">📷 สแกน QR สมาชิก</button>
     <div id="e-form" hidden>
       <div style="text-align:center;margin-top:12px" data-for="community">
         <img id="e-prev" class="avatar" alt="">
@@ -432,7 +463,6 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
 
   <div class="card">
     <h2>🖨️ พิมพ์แผ่น QR หลายคน <span class="pill pname-s"></span></h2>
-    <p class="mu" style="margin:0">สร้างแผ่น A4 ตัดแจกได้ (3 คอลัมน์) ใช้ได้กับทั้งสองโครงการ</p>
     <div class="row">
       <div><label>ตั้งแต่เลขบัญชี (ไม่บังคับ)</label><input id="q-from" class="ph-acc" autocapitalize="characters"></div>
       <div><label>ถึงเลขบัญชี (ไม่บังคับ)</label><input id="q-to" class="ph-acc" autocapitalize="characters"></div>
@@ -451,7 +481,6 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     <button data-s="im">นำเข้าเก่า</button>
   </div>
 
-  <!-- ภาพรวม & กราฟ -->
   <div class="sub on" id="s-ov">
     <div class="card">
       <div class="row" style="align-items:center;flex-wrap:wrap">
@@ -467,7 +496,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
       <div class="btns2">
         <div>
           <label style="margin-top:0">ประเภทข้อมูล</label>
-          <select id="h-type"><option value="bank">ธนาคารขยะ</option><option value="lines">ธนาคารขยะ (แยกรายการขยะ)</option><option value="oil">น้ำมันเก่าแลกใหม่</option><option value="events">เข้าร่วมกิจกรรม</option><option value="members">สมาชิก</option></select>
+          <select id="h-type"><option value="bank">ธนาคารขยะ (ยอดเงิน)</option><option value="wastelog">น้ำหนักขยะประจำรอบ</option><option value="oil">น้ำมันเก่าแลกใหม่</option><option value="events">เข้าร่วมกิจกรรม</option><option value="members">สมาชิก</option></select>
         </div>
         <div>
           <label style="margin-top:0">กรองเลขบัญชี (ไม่บังคับ)</label>
@@ -479,15 +508,14 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     </div>
   </div>
 
-  <!-- รายงานรายเดือน/ปี -->
   <div class="sub" id="s-rp">
     <div class="card">
       <h2>📑 รายงานรายเดือน / รายปี</h2>
       <label>เลือกโครงการหรือกิจกรรม</label>
-      <select id="r-what" onchange="$('r-monthwrap').hidden = this.value.split(':')[0] !== 'items'"></select>
+      <select id="r-what" onchange="$('r-monthwrap').hidden = this.value.split(':')[0] !== 'waste'"></select>
       <div class="btns2">
         <div><label>ปี (พ.ศ.)</label><select id="r-year"></select></div>
-        <div id="r-monthwrap" hidden><label>เดือน (ประเภทขยะ)</label>
+        <div id="r-monthwrap" hidden><label>เดือน (น้ำหนักขยะ)</label>
           <select id="r-month"><option value="">ทั้งปี</option><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select>
         </div>
       </div>
@@ -496,7 +524,6 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     <div id="r-out"></div>
   </div>
 
-  <!-- ประวัติรายคน -->
   <div class="sub" id="s-hs">
     <div class="card">
       <h2>🧾 ประวัติและยอดรวมรายคน</h2>
@@ -508,30 +535,27 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
         </div>
         <button class="btn sm" onclick="loadMemHist()">ค้นหา</button>
       </div>
-      <button class="btn alt" onclick="histScan('qr')">📷 สแกน QR สมาชิก</button>
+      <button class="btn alt" onclick="histScan()">📷 สแกน QR สมาชิก</button>
     </div>
     <div id="hs-out"></div>
   </div>
 
-  <!-- นำเข้าข้อมูลเก่า -->
   <div class="sub" id="s-im">
     <div class="card">
-      <h2>📥 นำเข้าข้อมูลเก่า</h2>
-      <p class="mu" style="margin:0">ทำ 2 ขั้นตอนตามลำดับ: (1) นำเข้ารายชื่อสมาชิก (2) นำเข้ารายการขายย้อนหลัง รองรับ Excel (.xlsx) และ CSV</p>
+      <h2>📥 นำเข้าข้อมูลเก่า (Excel / CSV)</h2>
+      <p class="mu" style="margin:0">ทำ 2 ขั้นตอนตามลำดับ: (1) นำเข้ารายชื่อสมาชิก (2) นำเข้ารายการขาย (ยอดเงินรวมรายคน)</p>
       <label>นำเข้าให้โครงการ</label>
       <select id="im-proj" onchange="impReset()"></select>
     </div>
     <div class="card">
       <h2>ขั้นที่ 1: รายชื่อสมาชิก</h2>
-      <p class="mu" style="margin:0">คอลัมน์: เลขบัญชี, รหัสสมาชิก, ชื่อ-นามสกุล, ชื่อผู้ปกครอง (เด็ก), ที่อยู่, เบอร์โทร</p>
       <button class="btn alt" onclick="downloadTemplate('members')">⬇️ ดาวน์โหลดแม่แบบรายชื่อสมาชิก</button>
       <label>เลือกไฟล์ที่กรอกแล้ว</label>
       <input id="im-mfile" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="impPick('members',this)">
       <div id="im-mout"></div>
     </div>
     <div class="card">
-      <h2>ขั้นที่ 2: รายการขายย้อนหลัง</h2>
-      <p class="mu" style="margin:0">คอลัมน์: เลขบัญชี (หรือรหัสสมาชิก), วันที่ขาย, ยอดฝาก (บาท), น้ำหนัก (กก.) ไม่บังคับ, ยอดถอน (บาท) ไม่บังคับ</p>
+      <h2>ขั้นที่ 2: รายการขาย (ยอดเงิน)</h2>
       <button class="btn alt" onclick="downloadTemplate('sales')">⬇️ ดาวน์โหลดแม่แบบรายการขาย</button>
       <label>เลือกไฟล์ที่กรอกแล้ว</label>
       <input id="im-sfile" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="impPick('sales',this)">
@@ -564,7 +588,7 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-25-ปัดลงทั้งหมด (ใบเสร็จ 3/2 ใบ · D520BT WiFi TSPL · เทียบราคาครบทุกรายการ)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-28-V2 (ยอดเงินรายคน + น้ำหนักขยะแยกหมวด + ใบเสร็จน้ำมัน 2 ใบ)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -574,8 +598,8 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
   </div>
   <div id="s-test" class="mu" style="margin-top:8px;font-size:13px;line-height:1.6"></div>
 
-  <h3 style="margin-top:16px;border-top:1px solid var(--bd);padding-top:12px">🖨️ ตั้งค่าเครื่องพิมพ์ใบเสร็จ</h3>
-  <label class="chk2"><input type="checkbox" id="s-pon" onchange="savePrn()"> แสดงปุ่มพิมพ์ใบเสร็จหลังบันทึก</label>
+  <h3 style="margin-top:16px;border-top:1px solid var(--bd);padding-top:12px">🖨️ ตั้งค่าเครื่องพิมพ์ (ใบเสร็จน้ำมันเก่าแลกใหม่)</h3>
+  <label class="chk2"><input type="checkbox" id="s-pon" onchange="savePrn()"> แสดงปุ่มพิมพ์ใบเสร็จหลังบันทึกน้ำมัน</label>
   <label>วิธีส่งไปเครื่องพิมพ์</label>
   <select id="s-mode" onchange="savePrn()">
     <option value="wifi">WiFi ตรง (ESP32-S3 → D520BT · TSPL 80 มม.)</option>
@@ -586,13 +610,13 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
   </select>
 
   <div id="wifi-box" class="note bl" style="margin-top:8px;display:none">
-    <label style="margin-top:0">IP ของบอร์ด ESP32-S3 (ดูจากลาเบลที่พิมพ์ตอนเปิดเครื่อง)</label>
+    <label style="margin-top:0">IP ของบอร์ด ESP32-S3</label>
     <div class="row">
       <input id="s-ip" placeholder="เช่น 192.168.1.50 หรือ d520.local" oninput="savePrn()">
       <button class="btn sm" onclick="testWifiPrn()">ทดสอบ</button>
     </div>
     <div id="wifi-st" class="mu" style="margin-top:6px"></div>
-    <div class="mu" style="font-size:12px;margin-top:4px">หมายเหตุ: หากเปิดเว็บผ่าน https:// บน Chrome แล้วส่งไม่ผ่าน ให้แตะรูปกุญแจข้าง URL &gt; การตั้งค่าเว็บไซต์ &gt; เนื้อหาที่ไม่ปลอดภัย &gt; อนุญาต</div>
+    <div class="mu" style="font-size:12px;margin-top:4px">หากเปิดผ่าน https:// บน Chrome ให้แตะไอคอนข้าง URL &gt; การตั้งค่าเว็บไซต์ &gt; เนื้อหาที่ไม่ปลอดภัย &gt; อนุญาต</div>
   </div>
 
   <div id="ble-box" class="note" style="margin-top:8px;display:none">
@@ -601,66 +625,42 @@ details.cat summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;al
   </div>
 
   <div class="btns2">
-    <div><label>ใบเสร็จธนาคารขยะ (ใบ)</label><input id="s-cbank" type="number" min="1" max="5" onchange="savePrn()"></div>
-    <div><label>ใบเสร็จน้ำมัน (ใบ)</label><input id="s-coil" type="number" min="1" max="5" onchange="savePrn()"></div>
-  </div>
-  <div class="btns2">
+    <div><label>จำนวนใบเสร็จน้ำมัน (ใบ)</label><input id="s-coil" type="number" min="1" max="5" onchange="savePrn()"></div>
     <div>
       <label>ขนาดกระดาษ</label>
       <select id="s-paper" onchange="savePrn()">
         <option value="80x0">ม้วนต่อเนื่อง 80 มม.</option>
         <option value="58x0">ม้วนต่อเนื่อง 58 มม.</option>
-        <option value="48x0">ม้วนต่อเนื่อง 48 มม.</option>
-        <option value="100x0">ม้วนต่อเนื่อง 100 มม.</option>
         <option value="a4">กระดาษ A4</option>
-        <option value="100x150">ฉลาก 100×150 มม.</option>
-        <option value="80x60">ฉลาก 80×60 มม.</option>
       </select>
     </div>
+  </div>
+  <div class="btns2">
     <div>
       <label>เว้นท้ายใบเสร็จ</label>
-      <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option><option value="25">25 มม.</option></select>
+      <select id="s-tail" onchange="savePrn()"><option value="0">ไม่เว้น</option><option value="5">5 มม.</option><option value="10">10 มม.</option><option value="15">15 มม.</option></select>
+    </div>
+    <div style="display:flex;align-items:flex-end">
+      <button class="btn alt sm" style="width:100%" onclick="testOilPrint()">🖨️ ทดสอบพิมพ์น้ำมัน 2 ใบ</button>
     </div>
   </div>
-  <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (แนะนำสำหรับเครื่องความร้อน)</label>
-
-  <div class="mu" style="font-size:12.5px;margin:10px 0 4px">ทดสอบพิมพ์ก่อนใช้งานจริง:</div>
-  <div class="btns2">
-    <button class="btn alt xs" onclick="testPrint('short')">ใบสั้น (1 รายการ)</button>
-    <button class="btn alt xs" onclick="testPrint('medium')">ใบกลาง (5 รายการ)</button>
-    <button class="btn alt xs" onclick="testPrint('bank3')">ทดสอบขยะ 3 ใบ</button>
-    <button class="btn alt xs" onclick="testPrint('oil2')">ทดสอบน้ำมัน 2 ใบ</button>
-  </div>
+  <label class="chk2"><input type="checkbox" id="s-sharp" onchange="savePrn()"> ภาพขาวดำคมชัด (เครื่องความร้อน)</label>
 </div></div>
 
 <div id="printview"><div class="pbar"><span id="pv-info"></span><button onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button><button onclick="closePrint()">ปิด</button></div><div class="qgrid" id="pv-grid"></div></div>
-
-<div id="pview"><div class="pbar"><b id="pv-title">ราคารับซื้อ</b><button onclick="closePrices()">ปิด</button></div><div class="pbody">
-  <input id="pv-q" placeholder="ค้นหาเลขลำดับหรือชื่อรายการ" oninput="renderPriceList()" style="margin-bottom:6px">
-  <div id="pv-list"></div>
-  <details id="pv-up" style="margin-top:18px"><summary>⬆️ อัปโหลดราคาใหม่ (Excel / CSV)</summary>
-    <p class="mu" style="margin:6px 0">กด "ดาวน์โหลดตารางราคาปัจจุบัน" แก้ราคาในไฟล์ แล้วอัปโหลดกลับ ราคาที่ขายไปแล้วจะไม่ถูกแก้ย้อนหลัง</p>
-    <button class="btn alt" onclick="exportPrices()">⬇️ ดาวน์โหลดตารางราคาปัจจุบัน</button>
-    <label>วันที่ของราคา</label><input type="date" id="pr-date">
-    <label>เลือกไฟล์ (คอลัมน์: ลำดับ, หมวด, ชื่อสินค้า, หน่วย, ราคา/กก. (บาท), สถานะ)</label>
-    <input id="pr-file" type="file" accept=".xlsx,.xls,.csv,.txt" onchange="prPick(this)">
-    <div id="pr-out"></div>
-  </details>
-</div></div>
-
 <div id="toast"></div>
 
 <script>
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
-// ---------- สถานะหลัก & แคชเพื่อความเร็ว ----------
+// ---------- สถานะหลัก & แคช ----------
 const S = { url: localStorage.getItem('url') || '', pin: localStorage.getItem('pin') || '', staff: localStorage.getItem('staff') || '' };
 let PJ = {
   community: { name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน', short: 'ชุมชน', prefix: 'C', withdraw: true, scan: 'qr' },
   kids:      { name: 'ธนาคารขยะหนูน้อยตำบลเปลี่ยน', short: 'หนูน้อย', prefix: 'K', withdraw: false, scan: 'qr' }
 };
 let proj = localStorage.getItem('proj') || 'community';
-let ratio = 2, bagKg = 1, ACTS = [], MEMBERS = [];
+let ratio = 2, bagKg = 1, ACTS = [], MEMBERS = [], WCATALOG = [];
 const cur = { bank: null, bankBal: 0, oil: null, oilCarry: 0, edit: null };
 let sumCache = null;
 
@@ -676,19 +676,10 @@ const thMonth = k => { const [y, m] = String(k).split('-'); return (TH_M[+m - 1]
 const thYear = y => (+y + 543) + ' (' + y + ')';
 const thDate = d => { if (!d) return ''; const a = String(d).split('-'); return a.length === 3 ? a[2] + '/' + a[1] + '/' + (+a[0] + 543) : d; };
 
-// ปัดเศษยอดรับซื้อต่อบิลลงเป็นจำนวนเต็มบาททั้งหมด (ตรงกับ Code.gs)
-function roundBill(raw) {
-  const rawSatang = Math.round(Number(raw || 0) * 100);
-  const net = Math.floor(rawSatang / 100);
-  const diff = Math.round(net * 100 - rawSatang) / 100;
-  return { raw: rawSatang / 100, net, diff };
-}
-
 function toast(msg, err) {
   const t = $('toast'); t.textContent = msg; t.className = err ? 'err' : ''; t.style.display = 'block';
   clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 3800);
 }
-
 async function api(action, data) {
   if (!S.url) { openSet(); throw new Error('กรุณาตั้งค่า URL ก่อน'); }
   const body = JSON.stringify(Object.assign({ pin: S.pin, action, staff: S.staff }, data || {}));
@@ -707,13 +698,19 @@ async function api(action, data) {
 }
 const run = async fn => { try { await fn(); } catch (e) { if (e.message !== 'ยกเลิก') toast(e.message, true); } };
 
-// ---------- แท็บ (Mobile Bottom + Desktop Top) ----------
+// ---------- แท็บหลัก & แท็บย่อย ----------
 function switchTab(t) {
   document.querySelectorAll('nav.bot button, nav.top button').forEach(x => x.classList.toggle('on', x.dataset.t === t));
   document.querySelectorAll('.tab').forEach(el => el.classList.toggle('on', el.id === 't-' + t));
   if (t === 'rep' && $('s-ov').classList.contains('on')) loadSummary(false);
 }
 document.querySelectorAll('nav.bot button, nav.top button').forEach(b => b.onclick = () => switchTab(b.dataset.t));
+
+$('bank-mode-seg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  $('bank-mode-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#t-bank .sub').forEach(s => s.classList.toggle('on', s.id === 'bm-' + b.dataset.bm));
+  if (b.dataset.bm === 'weight') { renderWasteForm(); loadWasteLogs(); }
+});
 
 $('rep-seg').querySelectorAll('button').forEach(b => b.onclick = () => {
   $('rep-seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
@@ -749,7 +746,7 @@ function setProj(p, quiet) {
   if (changed && !quiet) { cur.bank = null; $('bank-mem').innerHTML = ''; $('bank-form').hidden = true; $('m-result').innerHTML = ''; }
 }
 
-// ---------- Instant Autocomplete จากแคช MEMBERS ----------
+// ---------- Instant Autocomplete ----------
 function acShow(inpId, listId, onPick) {
   const q = $(inpId).value.trim().replace(/\s+/g, '').toLowerCase();
   const box = $(listId);
@@ -768,19 +765,17 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.ac-wrap')) document.querySelectorAll('.ac-list').forEach(b => b.classList.remove('on'));
 });
 
-// ---------- ตั้งค่า & เครื่องพิมพ์ (WiFi TSPL / A4 / BLE / Share) ----------
+// ---------- ตั้งค่า & เครื่องพิมพ์ (ใบเสร็จน้ำมัน 2 ใบ) ----------
 const LOGO_BW = "data:image/png;base64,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";
-const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'wifi', ip: '', copiesBank: 3, copiesOil: 2 };
+const PRN = { paper: '80x0', tail: 5, on: true, sharp: true, mode: 'wifi', ip: '', copiesOil: 2 };
 try { Object.assign(PRN, JSON.parse(localStorage.getItem('prn') || '{}')); } catch (e) {}
 const paperDims = p => (p === 'a4' ? '80x0' : p).split('x').map(Number);
 
 function updateHeaderStatus() {
-  const txt = PRN.mode === 'wifi' ? (PRN.ip ? `D520BT WiFi (${PRN.ip})` : 'ยังไม่ใส่ IP เครื่องพิมพ์')
-    : PRN.mode === 'a4' ? 'โหมดพิมพ์ A4'
-    : PRN.mode === 'ble' ? 'โหมดบลูทูธ BLE'
-    : 'โหมดแชร์ภาพใบเสร็จ';
+  const txt = PRN.mode === 'wifi' ? (PRN.ip ? `D520BT (${PRN.ip})` : 'พร้อมใช้งาน')
+    : PRN.mode === 'a4' ? 'โหมดพิมพ์ A4' : 'พร้อมใช้งาน';
   $('h-prn').textContent = txt + (S.staff ? ' · ' + S.staff : '');
-  $('h-dot').className = 'dot' + ((PRN.mode === 'wifi' && !PRN.ip) || !S.url ? ' warn' : '');
+  $('h-dot').className = 'dot' + (!S.url ? ' warn' : '');
 }
 function savePrn() {
   PRN.paper = $('s-paper').value;
@@ -789,11 +784,9 @@ function savePrn() {
   PRN.sharp = $('s-sharp').checked;
   PRN.mode = $('s-mode').value;
   PRN.ip = $('s-ip').value.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
-  PRN.copiesBank = Math.max(1, Math.min(5, parseInt($('s-cbank').value, 10) || 3));
   PRN.copiesOil = Math.max(1, Math.min(5, parseInt($('s-coil').value, 10) || 2));
   $('wifi-box').style.display = PRN.mode === 'wifi' ? 'block' : 'none';
-  bleUi();
-  updateHeaderStatus();
+  bleUi(); updateHeaderStatus();
   try { localStorage.setItem('prn', JSON.stringify(PRN)); } catch (e) {}
 }
 function fillPrn() {
@@ -803,37 +796,28 @@ function fillPrn() {
   $('s-sharp').checked = !!PRN.sharp;
   $('s-mode').value = PRN.mode || 'wifi';
   $('s-ip').value = PRN.ip || '';
-  $('s-cbank').value = String(PRN.copiesBank || 3);
   $('s-coil').value = String(PRN.copiesOil || 2);
   $('wifi-box').style.display = PRN.mode === 'wifi' ? 'block' : 'none';
   bleUi();
 }
 async function testWifiPrn() {
-  savePrn();
-  const st = $('wifi-st');
+  savePrn(); const st = $('wifi-st');
   if (!PRN.ip) { st.innerHTML = '<span class="err">กรุณาใส่ IP ของบอร์ด ESP32-S3 ก่อน</span>'; return; }
-  st.textContent = 'กำลังทดสอบเชื่อมต่อ http://' + PRN.ip + '/ ...';
+  st.textContent = 'กำลังทดสอบเชื่อมต่อ...';
   try {
-    const r = await fetch('http://' + PRN.ip + '/', { method: 'GET' });
-    const t = await r.text();
-    const ok = /ปริ้นเตอร์พร้อม/.test(t);
-    st.innerHTML = ok ? '<b class="ok">✅ เชื่อมต่อสำเร็จ — ปริ้นเตอร์ D520BT พร้อมใช้งาน</b>' : '<b class="warn">⚠️ เจอบอร์ด ESP32 แล้ว แต่ยังไม่พบปริ้นเตอร์ USB (ตรวจสาย USB / เปิดเครื่อง D520BT)</b>';
-  } catch (e) {
-    st.innerHTML = '<b class="err">❌ เชื่อมต่อไม่ได้</b> (ตรวจว่าอยู่ WiFi เดียวกัน, IP ถูกต้อง, และอนุญาต "เนื้อหาที่ไม่ปลอดภัย" ใน Chrome แล้ว)';
-  }
+    const r = await fetch('http://' + PRN.ip + '/'); const t = await r.text();
+    st.innerHTML = /ปริ้นเตอร์พร้อม/.test(t) ? '<b class="ok">✅ เชื่อมต่อสำเร็จ — ปริ้นเตอร์ D520BT พร้อมใช้งาน</b>' : '<b class="warn">⚠️ เจอบอร์ดแล้ว แต่ยังไม่พบปริ้นเตอร์ USB</b>';
+  } catch (e) { st.innerHTML = '<b class="err">❌ เชื่อมต่อไม่ได้</b> (ตรวจ WiFi / IP / อนุญาตเนื้อหาที่ไม่ปลอดภัยใน Chrome)'; }
 }
 
-// ---------- วาดใบเสร็จ (Canvas 203 DPI = 8 dot/mm) ----------
+// วาดใบเสร็จน้ำมัน + ส่ง TSPL / A4 / BLE / Share
 let LOGO_IMG = null;
 function loadLogo() {
   if (LOGO_IMG) return Promise.resolve(LOGO_IMG);
   return new Promise(res => { const i = new Image(); i.onload = () => { LOGO_IMG = i; res(i); }; i.onerror = () => res(null); i.src = LOGO_BW; });
 }
 const SEG = (typeof Intl !== 'undefined' && Intl.Segmenter) ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
-function tokens(text) {
-  if (SEG) return Array.from(SEG.segment(text), s => s.segment);
-  return text.match(/[\s\S][ัิ-ฺ็-๎]*/g) || [];
-}
+const tokens = text => SEG ? Array.from(SEG.segment(text), s => s.segment) : (text.match(/[\s\S][ัิ-ฺ็-๎]*/g) || []);
 function wrapText(g, text, maxW) {
   const out = []; let line = '';
   const clusters = t => t.match(/[\s\S][ัิ-ฺ็-๎]*/g) || [];
@@ -850,20 +834,12 @@ const FONT = '"Noto Sans Thai","Sarabun","Tahoma",sans-serif';
 
 function paintReceipt(g, W, lines, doDraw) {
   const f = Math.min(1.35, Math.max(1, W / 480)), pad = Math.round(14 * f);
-  let y = Math.round(10 * f);
-  g.textBaseline = 'top'; g.fillStyle = '#000';
+  let y = Math.round(10 * f); g.textBaseline = 'top'; g.fillStyle = '#000';
   for (const l of lines) {
-    if (l.gap) { y += Math.round(l.gap * f); continue; }
     if (l.badge) {
       const sz = Math.round(24 * f), bh = Math.round(sz * 1.65);
-      if (doDraw) {
-        g.strokeStyle = '#000'; g.lineWidth = 3;
-        g.strokeRect(pad, y, W - pad * 2, bh);
-        g.font = 'bold ' + sz + 'px ' + FONT; g.textAlign = 'center';
-        g.fillText(l.badge, W / 2, y + Math.round((bh - sz) / 2) - 2);
-      }
-      y += bh + Math.round(10 * f);
-      continue;
+      if (doDraw) { g.strokeStyle = '#000'; g.lineWidth = 3; g.strokeRect(pad, y, W - pad * 2, bh); g.font = 'bold ' + sz + 'px ' + FONT; g.textAlign = 'center'; g.fillText(l.badge, W / 2, y + Math.round((bh - sz) / 2) - 2); }
+      y += bh + Math.round(10 * f); continue;
     }
     if (l.logo) {
       const lw = Math.round(Math.min(W * 0.38, 220));
@@ -871,11 +847,10 @@ function paintReceipt(g, W, lines, doDraw) {
       continue;
     }
     const sz = Math.round((l.s || 20) * f), lh = Math.round(sz * 1.4);
-    if (l.line) { if (doDraw) g.fillRect(pad, y + Math.round(lh / 2) - 1, W - pad * 2, l.thick ? 3 : 2); y += lh; continue; }
+    if (l.line) { if (doDraw) g.fillRect(pad, y + Math.round(lh / 2) - 1, W - pad * 2, 2); y += lh; continue; }
     g.font = (l.b ? 'bold ' : '') + sz + 'px ' + FONT;
     const rw = l.r ? g.measureText(String(l.r)).width + Math.round(10 * f) : 0;
-    const parts = wrapText(g, l.t || '', W - pad * 2 - rw);
-    parts.forEach((p, i) => {
+    wrapText(g, l.t || '', W - pad * 2 - rw).forEach((p, i) => {
       if (doDraw) {
         if (l.c) { g.textAlign = 'center'; g.fillText(p, W / 2, y); }
         else { g.textAlign = 'left'; g.fillText(p, pad, y); if (l.r && i === 0) { g.textAlign = 'right'; g.fillText(String(l.r), W - pad, y); } }
@@ -885,40 +860,30 @@ function paintReceipt(g, W, lines, doDraw) {
   }
   return y + Math.round(8 * f);
 }
-
-async function receiptCanvas(lines, o) {
-  o = Object.assign({ paper: PRN.paper, tail: PRN.tail, sharp: PRN.sharp }, o || {});
-  const [wmm] = paperDims(o.paper), W = Math.round(wmm * 8);
+async function receiptCanvas(lines) {
+  const [wmm] = paperDims(PRN.paper), W = Math.round(wmm * 8);
   try { await document.fonts.load('20px "Noto Sans Thai"'); await document.fonts.load('bold 20px "Noto Sans Thai"'); } catch (e) {}
   await loadLogo();
   const probe = document.createElement('canvas'); probe.width = W; probe.height = 10;
-  const used = paintReceipt(probe.getContext('2d'), W, lines, false);
-  const total = used + Math.round((o.tail || 0) * 8);
+  const total = paintReceipt(probe.getContext('2d'), W, lines, false) + Math.round((PRN.tail || 0) * 8);
   const cv = document.createElement('canvas'); cv.width = W; cv.height = total;
   const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, total);
   paintReceipt(g, W, lines, true);
-  if (o.sharp) {
+  if (PRN.sharp) {
     const im = g.getImageData(0, 0, W, total), d = im.data;
     for (let i = 0; i < d.length; i += 4) { const v = d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170 ? 0 : 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
     g.putImageData(im, 0, 0);
   }
   return cv;
 }
-
-// ---------- แปลง Canvas -> คำสั่ง TSPL สำหรับ ESP32-S3 -> D520BT (Continuous Roll 80mm) ----------
 function tsplFromCanvas(cv, wmm) {
-  const W = Math.ceil(cv.width / 8) * 8, H = cv.height, wb = W / 8;
-  const hmm = Math.max(20, Math.ceil(H / 8));
+  const W = Math.ceil(cv.width / 8) * 8, H = cv.height, wb = W / 8, hmm = Math.max(20, Math.ceil(H / 8));
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(cv, 0, 0);
-  const d = g.getImageData(0, 0, W, H).data;
-  // TSPL BITMAP: 1 = ขาว, 0 = ดำ
-  const bmp = new Uint8Array(wb * H); bmp.fill(0xFF);
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W; x++) {
-      const i = (y * W + x) * 4;
-      if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) bmp[y * wb + (x >> 3)] &= ~(0x80 >> (x & 7));
-    }
+  const d = g.getImageData(0, 0, W, H).data, bmp = new Uint8Array(wb * H); bmp.fill(0xFF);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = (y * W + x) * 4;
+    if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) bmp[y * wb + (x >> 3)] &= ~(0x80 >> (x & 7));
   }
   const enc = new TextEncoder();
   const head = enc.encode(`SIZE ${wmm} mm,${hmm} mm\r\nGAP 0 mm,0\r\nDIRECTION 1\r\nCLS\r\nBITMAP 0,0,${wb},${H},0,`);
@@ -927,148 +892,73 @@ function tsplFromCanvas(cv, wmm) {
   out.set(head, 0); out.set(bmp, head.length); out.set(tail, head.length + bmp.length);
   return out;
 }
-
 async function wifiPrintCanvases(canvases) {
-  if (!PRN.ip) throw new Error('ยังไม่ได้ตั้งค่า IP เครื่องพิมพ์ ESP32-S3 ในหน้าตั้งค่า');
+  if (!PRN.ip) throw new Error('ยังไม่ได้ตั้งค่า IP เครื่องพิมพ์ ESP32-S3');
   const [wmm] = paperDims(PRN.paper);
   for (let i = 0; i < canvases.length; i++) {
-    const payload = tsplFromCanvas(canvases[i], wmm);
-    const r = await fetch('http://' + PRN.ip + '/print', {
-      method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: payload
-    });
-    if (!r.ok) throw new Error('เครื่องพิมพ์ตอบกลับ ' + r.status + ' (ตรวจกระดาษ/สาย USB)');
+    const r = await fetch('http://' + PRN.ip + '/print', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: tsplFromCanvas(canvases[i], wmm) });
+    if (!r.ok) throw new Error('เครื่องพิมพ์ตอบกลับ ' + r.status);
     if (i + 1 < canvases.length) await new Promise(res => setTimeout(res, 250));
   }
 }
 
-// ---------- พิมพ์ตรงผ่านบลูทูธ (BLE ESC/POS) ----------
 const BLE_SVC = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455', '0000ff00-0000-1000-8000-00805f9b34fb', '0000ffe0-0000-1000-8000-00805f9b34fb', '0000fee7-0000-1000-8000-00805f9b34fb', '0000ae30-0000-1000-8000-00805f9b34fb', '00001101-0000-1000-8000-00805f9b34fb'];
 let BLE = { dev: null, ch: null };
 function bleUi() {
   const b = $('ble-box'); if (!b) return;
-  const ok = !!navigator.bluetooth;
   b.style.display = PRN.mode === 'ble' ? 'block' : 'none';
-  if (PRN.mode === 'ble') $('ble-st').textContent = !ok ? '❌ เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth' : (BLE.ch && BLE.dev && BLE.dev.gatt.connected ? '✅ เชื่อมต่อแล้ว: ' + (BLE.dev.name || 'เครื่องพิมพ์') : 'ยังไม่เชื่อมต่อ');
+  if (PRN.mode === 'ble') $('ble-st').textContent = !navigator.bluetooth ? '❌ เบราว์เซอร์ไม่รองรับ Web Bluetooth' : (BLE.ch && BLE.dev && BLE.dev.gatt.connected ? '✅ เชื่อมต่อแล้ว' : 'ยังไม่เชื่อมต่อ');
 }
 async function bleFindChar(dev) {
   const srv = await dev.gatt.connect();
-  for (const sv of await srv.getPrimaryServices()) {
-    const cs = await sv.getCharacteristics();
-    const c = cs.find(x => x.properties.writeWithoutResponse) || cs.find(x => x.properties.write);
-    if (c) return c;
-  }
-  throw new Error('ไม่พบช่องส่งข้อมูลของเครื่องพิมพ์ BLE');
+  for (const sv of await srv.getPrimaryServices()) { const cs = await sv.getCharacteristics(); const c = cs.find(x => x.properties.writeWithoutResponse) || cs.find(x => x.properties.write); if (c) return c; }
+  throw new Error('ไม่พบช่องส่งข้อมูล BLE');
 }
 async function bleConnect() {
-  if (!navigator.bluetooth) { bleUi(); toast('เบราว์เซอร์นี้ไม่รองรับบลูทูธ', true); return; }
-  try {
-    if (!BLE.dev) BLE.dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SVC });
-    BLE.dev.addEventListener && BLE.dev.addEventListener('gattserverdisconnected', () => { BLE.ch = null; bleUi(); });
-    BLE.ch = await bleFindChar(BLE.dev); bleUi(); toast('เชื่อมต่อเครื่องพิมพ์แล้ว');
-  } catch (e) { BLE.dev = null; BLE.ch = null; bleUi(); if (e.name !== 'NotFoundError') toast('เชื่อมต่อไม่สำเร็จ: ' + e.message, true); }
+  if (!navigator.bluetooth) { bleUi(); toast('ไม่รองรับบลูทูธ', true); return; }
+  try { if (!BLE.dev) BLE.dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SVC }); BLE.ch = await bleFindChar(BLE.dev); bleUi(); toast('เชื่อมต่อแล้ว'); }
+  catch (e) { BLE.dev = null; BLE.ch = null; bleUi(); }
 }
 function bleForget() { try { if (BLE.dev && BLE.dev.gatt.connected) BLE.dev.gatt.disconnect(); } catch (e) {} BLE.dev = null; BLE.ch = null; bleUi(); }
-async function bleEnsure() {
-  if (BLE.ch && BLE.dev && BLE.dev.gatt.connected) return BLE.ch;
-  if (BLE.dev) { try { BLE.ch = await bleFindChar(BLE.dev); return BLE.ch; } catch (e) { BLE.dev = null; } }
-  BLE.dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_SVC });
-  BLE.ch = await bleFindChar(BLE.dev); bleUi(); return BLE.ch;
-}
-async function escposFromCanvas(cv) {
-  const W = Math.ceil(cv.width / 8) * 8, H = cv.height, wb = W / 8, out = [];
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(cv, 0, 0);
-  const d = g.getImageData(0, 0, W, H).data;
-  for (let y0 = 0; y0 < H; y0 += 128) {
-    const h = Math.min(128, H - y0), row = new Uint8Array(wb * h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) {
-      const i = ((y0 + y) * W + x) * 4;
-      if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) row[y * wb + (x >> 3)] |= 0x80 >> (x & 7);
-    }
-    out.push(new Uint8Array([0x1d, 0x76, 0x30, 0, wb & 255, wb >> 8, h & 255, h >> 8]), row);
-  }
-  return out;
-}
-async function bleWrite(ch, bytes) {
-  const N = 100, nr = !!ch.properties.writeWithoutResponse;
-  for (let i = 0; i < bytes.length; i += N) {
-    const part = bytes.slice(i, i + N);
-    if (nr && ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(part); else await ch.writeValue(part);
-    await new Promise(r => setTimeout(r, nr ? 12 : 2));
-  }
-}
 async function blePrintCanvases(canvases) {
-  const ch = await bleEnsure();
-  await bleWrite(ch, new Uint8Array([0x1b, 0x40]));
+  if (!BLE.ch || !BLE.dev || !BLE.dev.gatt.connected) await bleConnect();
+  const ch = BLE.ch;
+  const write = async bytes => { const N = 100, nr = !!ch.properties.writeWithoutResponse; for (let i = 0; i < bytes.length; i += N) { const p = bytes.slice(i, i + N); if (nr && ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(p); else await ch.writeValue(p); await new Promise(r => setTimeout(r, nr ? 12 : 2)); } };
+  await write(new Uint8Array([0x1b, 0x40]));
   for (const cv of canvases) {
-    for (const part of await escposFromCanvas(cv)) await bleWrite(ch, part);
-    await bleWrite(ch, new Uint8Array([0x1b, 0x64, 3]));
-    await new Promise(r => setTimeout(r, 300));
+    const W = Math.ceil(cv.width / 8) * 8, H = cv.height, wb = W / 8;
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(cv, 0, 0);
+    const d = g.getImageData(0, 0, W, H).data;
+    for (let y0 = 0; y0 < H; y0 += 128) {
+      const h = Math.min(128, H - y0), row = new Uint8Array(wb * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < W; x++) { const i = ((y0 + y) * W + x) * 4; if (d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 < 170) row[y * wb + (x >> 3)] |= 0x80 >> (x & 7); }
+      await write(new Uint8Array([0x1d, 0x76, 0x30, 0, wb & 255, wb >> 8, h & 255, h >> 8])); await write(row);
+    }
+    await write(new Uint8Array([0x1b, 0x64, 3])); await new Promise(r => setTimeout(r, 300));
   }
 }
 
 function showSlips(blobs) {
-  const g = $('pv-grid');
-  g.className = 'slips' + (blobs.length === 2 ? ' two' : '');
+  const g = $('pv-grid'); g.className = 'slips';
   g.innerHTML = blobs.map(b => `<img src="${URL.createObjectURL(b)}" alt="ใบเสร็จ">`).join('');
-  $('pv-info').textContent = `ใบเสร็จ A4 (${blobs.length} ใบ): กด "พิมพ์" แล้วเลือกเครื่องพิมพ์ A4`;
+  $('pv-info').textContent = `ใบเสร็จน้ำมัน A4 (${blobs.length} ใบ)`;
   $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
-  const imgs = Array.from(g.querySelectorAll('img'));
-  Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null)).then(() => setTimeout(() => { try { window.print(); } catch (e) {} }, 150));
+  setTimeout(() => { try { window.print(); } catch (e) {} }, 200);
 }
-
 async function dispatchPrint(lineSets, baseName, forceA4) {
-  const canvases = [];
-  for (const lines of lineSets) canvases.push(await receiptCanvas(lines));
+  const canvases = []; for (const lines of lineSets) canvases.push(await receiptCanvas(lines));
   const blobs = await Promise.all(canvases.map(cv => new Promise(r => cv.toBlob(r, 'image/png'))));
-
   if (forceA4 || PRN.mode === 'a4' || PRN.paper === 'a4') { showSlips(blobs); return; }
   if (PRN.mode === 'wifi') {
     try { await wifiPrintCanvases(canvases); toast(`ส่งพิมพ์ ${canvases.length} ใบไปที่ D520BT แล้ว`); return; }
     catch (e) { toast('พิมพ์ WiFi ไม่สำเร็จ: ' + e.message + ' — เปิดหน้าพิมพ์ A4 แทน', true); showSlips(blobs); return; }
   }
-  if (PRN.mode === 'ble') {
-    try { await blePrintCanvases(canvases); toast(`ส่งพิมพ์ ${canvases.length} ใบผ่านบลูทูธแล้ว`); return; }
-    catch (e) { if (e.name === 'NotFoundError') return; BLE.ch = null; bleUi(); toast('พิมพ์บลูทูธไม่สำเร็จ ส่งภาพไปแอปแทน', true); }
-  }
-  const files = blobs.map((b, i) => new File([b], baseName + (blobs.length > 1 ? '-' + (i + 1) : '') + '.png', { type: 'image/png' }));
-  if (PRN.mode !== 'save' && navigator.canShare && navigator.canShare({ files })) {
-    try { await navigator.share({ files, title: 'ใบเสร็จ' }); return; } catch (e) { if (e.name === 'AbortError') return; }
-  }
+  if (PRN.mode === 'ble') { try { await blePrintCanvases(canvases); toast('ส่งพิมพ์ผ่านบลูทูธแล้ว'); return; } catch (e) {} }
+  const files = blobs.map((b, i) => new File([b], baseName + '-' + (i + 1) + '.png', { type: 'image/png' }));
+  if (PRN.mode !== 'save' && navigator.canShare && navigator.canShare({ files })) { try { await navigator.share({ files, title: 'ใบเสร็จน้ำมัน' }); return; } catch (e) {} }
   files.forEach((f, i) => setTimeout(() => saveBlob(f.name, f), i * 350));
   toast(`บันทึกภาพใบเสร็จแล้ว ${files.length} ไฟล์`);
 }
-
-// ---------- เทมเพลตใบเสร็จ (ใบแรกไม่มีคำว่าต้นฉบับ, ใบถัดไปมีคำว่า "สำเนา") ----------
-function bankReceiptLines(j, isCopy) {
-  const m = j.member || {}, L = [];
-  if (isCopy) L.push({ badge: 'สำเนา' });
-  L.push({ logo: 1 });
-  L.push({ t: 'องค์การบริหารส่วนตำบลเปลี่ยน', b: 1, c: 1, s: 22 });
-  L.push({ t: j.project_name || '', c: 1, s: 18 });
-  L.push({ line: 1 });
-  L.push({ t: j.withdrawn && !j.deposit ? 'ใบเสร็จถอนเงินธนาคารขยะ' : 'ใบเสร็จรับซื้อขยะ', b: 1, c: 1, s: 23 });
-  L.push({ t: 'เลขที่', r: j.txn, s: 16 });
-  L.push({ t: 'วันที่', r: thDate(j.date) + ' ' + String(j.time || '').slice(0, 5), s: 18 });
-  L.push({ t: 'เลขบัญชี', r: m.member_id, s: 18 });
-  L.push({ t: 'ชื่อ  ' + (m.name || ''), s: 18 });
-  L.push({ line: 1 });
-  (j.lines || []).forEach(l => {
-    L.push({ t: l.seq + '. ' + l.item, s: 19 });
-    L.push({ t: '    ' + fmt(l.weight_kg) + ' กก. × ' + fm(l.price), r: fm(l.amount), s: 18 });
-  });
-  if ((j.lines || []).length) L.push({ line: 1 });
-  if (j.kg) L.push({ t: 'น้ำหนักรวม', r: fmt(j.kg) + ' กก.', s: 18 });
-  if (j.deposit || j.raw_deposit) L.push({ t: 'ยอดรับซื้อสุทธิ', b: 1, r: fmt(j.deposit) + ' บาท', s: 21 });
-  if (j.withdrawn) L.push({ t: 'ถอนเงิน', b: 1, r: fm(j.withdrawn) + ' บาท', s: 21 });
-  if (j.closed) L.push({ t: '*** ปิดบัญชีแล้ว ***', b: 1, c: 1, s: 18 });
-  L.push({ t: 'ยอดสะสมคงเหลือ', b: 1, r: fm(j.balance) + ' บาท', s: 21 });
-  L.push({ line: 1 });
-  L.push({ t: 'เจ้าหน้าที่: ' + (S.staff || '-'), s: 16 });
-  L.push({ t: 'ขอบคุณที่ร่วมโครงการ', c: 1, s: 18 });
-  return L;
-}
-
 function oilReceiptLines(j, isCopy) {
   const L = [];
   if (isCopy) L.push({ badge: 'สำเนา' });
@@ -1093,74 +983,36 @@ function oilReceiptLines(j, isCopy) {
   L.push({ t: 'ขอบคุณที่ร่วมโครงการ', c: 1, s: 18 });
   return L;
 }
-
-function printBankReceipt(j, forceA4) {
-  run(async () => {
-    const n = PRN.copiesBank || 3;
-    const sets = Array.from({ length: n }, (_, i) => bankReceiptLines(j, i > 0));
-    await dispatchPrint(sets, 'receipt-' + (j.txn || 'bank'), forceA4);
-  });
-}
 function printOilReceipt(j, forceA4) {
   run(async () => {
     const n = PRN.copiesOil || 2;
-    const sets = Array.from({ length: n }, (_, i) => oilReceiptLines(j, i > 0));
-    await dispatchPrint(sets, 'oil-' + (j.txn || 'oil'), forceA4);
+    await dispatchPrint(Array.from({ length: n }, (_, i) => oilReceiptLines(j, i > 0)), 'oil-' + (j.txn || 'oil'), forceA4);
   });
 }
-function printLast(forceA4) {
-  if (!window._lastTxn) return;
-  if (window._lastTxn._kind === 'oil') printOilReceipt(window._lastTxn, forceA4);
-  else printBankReceipt(window._lastTxn, forceA4);
-}
-
-// ทดสอบพิมพ์
-const T_ITEMS = [['ขวด PET', 7, 3.1], ['กระดาษลัง', 3.7, 4.46], ['แก้วสีขาว', 1.2, 5], ['อลูมิเนียมกระป๋อง', 61, 0.5], ['เหล็กรวม', 8.4, 4]];
-function testPrint(kind) {
-  run(async () => {
-    savePrn();
-    const now = new Date();
-    if (kind === 'oil2') {
-      const sample = { txn: 'O' + todayStr().replace(/-/g, '') + '-TEST', date: todayStr(), time: p2(now.getHours()) + ':' + p2(now.getMinutes()),
-        name: 'นางสมศรี ใจดี', member_id: 'C0004', is_member: true, carry_before_kg: 0.8, old_kg: 3.5, total_old_kg: 4.3, bags: 2, new_kg: 2, carry_after_kg: 0.3 };
-      return printOilReceipt(sample);
-    }
-    const nItems = kind === 'short' ? 1 : kind === 'medium' ? 5 : 2;
-    const lines = T_ITEMS.slice(0, nItems).map((x, i) => ({ seq: i + 1, item: x[0], weight_kg: x[2], price: x[1], amount: Math.round(x[1] * x[2] * 100) / 100 }));
-    const raw = lines.reduce((a, l) => a + l.amount, 0);
-    const rb = roundBill(raw);
-    const sample = { member: { member_id: 'C0012', name: 'นายไกรกฤษฎา ใจดี' }, project_name: 'ธนาคารขยะชุมชนตำบลเปลี่ยน',
-      txn: 'R' + todayStr().replace(/-/g, '') + '-TEST', date: todayStr(), time: p2(now.getHours()) + ':' + p2(now.getMinutes()),
-      lines, kg: Math.round(lines.reduce((a, l) => a + l.weight_kg, 0) * 100) / 100,
-      raw_deposit: rb.raw, deposit: rb.net, round_diff: rb.diff, balance: 1245.5 + rb.net, withdrawn: 0 };
-    if (kind === 'bank3') return printBankReceipt(sample);
-    await dispatchPrint([bankReceiptLines(sample, false)], 'test-' + kind);
-  });
+function printLastOil(forceA4) { if (window._lastOil) printOilReceipt(window._lastOil, forceA4); }
+function testOilPrint() {
+  savePrn();
+  const now = new Date();
+  printOilReceipt({ txn: 'O' + todayStr().replace(/-/g, '') + '-TEST', date: todayStr(), time: p2(now.getHours()) + ':' + p2(now.getMinutes()),
+    name: 'นางสมศรี ใจดี', member_id: 'C0004', is_member: true, carry_before_kg: 0.8, old_kg: 3.5, total_old_kg: 4.3, bags: 2, new_kg: 2, carry_after_kg: 0.3 });
 }
 
 function openSet() { $('s-url').value = S.url; $('s-pin').value = S.pin; $('s-staff').value = S.staff; fillPrn(); $('m-set').classList.add('on'); }
 function saveSet() {
   S.url = $('s-url').value.trim(); S.pin = $('s-pin').value; S.staff = $('s-staff').value.trim();
   localStorage.setItem('url', S.url); localStorage.setItem('pin', S.pin); localStorage.setItem('staff', S.staff);
-  savePrn();
-  $('m-set').classList.remove('on');
-  init();
+  savePrn(); $('m-set').classList.remove('on'); init();
 }
 async function testConn() {
-  const out = $('s-test'), url = $('s-url').value.trim(), pin = $('s-pin').value, L = [];
-  const show = () => { out.innerHTML = L.map(x => '<div>' + x + '</div>').join(''); };
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(url)) {
-    L.push('❌ URL ไม่ถูกรูปแบบ ต้องลงท้ายด้วย /exec'); show(); return;
-  }
-  L.push('✅ รูปแบบ URL ถูกต้อง — กำลังทดสอบ...'); show();
+  const out = $('s-test'), url = $('s-url').value.trim(), pin = $('s-pin').value;
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^\/]+\/exec$/.test(url)) { out.innerHTML = '<div class="err">❌ URL ต้องลงท้ายด้วย /exec</div>'; return; }
+  out.textContent = 'กำลังทดสอบ...';
   try {
     const t = Date.now();
     const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ pin, action: 'ping' }) });
     const j = await r.json();
-    L.pop();
-    L.push(j.ok ? `✅ เชื่อมต่อสำเร็จ (${Date.now() - t} มิลลิวินาที) · สมาชิก ${(j.members_lite || []).length} คน · ราคา ${(j.price_list || []).length} รายการ` : `❌ เซิร์ฟเวอร์ตอบว่า: ${esc(j.error)}`);
-  } catch (e) { L.pop(); L.push('❌ เชื่อมต่อไม่ได้ ตรวจ URL และการ Deploy เป็น "ทุกคน"'); }
-  show();
+    out.innerHTML = j.ok ? `<div class="ok">✅ เชื่อมต่อสำเร็จ (${Date.now() - t} ms) · สมาชิก ${(j.members_lite || []).length} คน · ประเภทขยะ ${(j.waste_catalog || []).length} รายการ</div>` : `<div class="err">❌ ${esc(j.error)}</div>`;
+  } catch (e) { out.innerHTML = '<div class="err">❌ เชื่อมต่อไม่ได้ ตรวจ URL และการ Deploy</div>'; }
 }
 
 // ---------- สแกน QR & ค้นหาชื่อ ----------
@@ -1169,11 +1021,11 @@ function qrCancel() { qrStop = true; }
 async function qrRead() {
   let det = null;
   if ('BarcodeDetector' in window) { try { det = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
-  if (!det && !window.jsQR) throw new Error('ยังโหลดตัวสแกน QR ไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('เบราว์เซอร์นี้ใช้กล้องไม่ได้ (ต้องเปิดผ่าน https)');
+  if (!det && !window.jsQR) throw new Error('ยังโหลดตัวสแกน QR ไม่ได้');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('ใช้กล้องไม่ได้ (ต้องเปิดผ่าน https)');
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false }); }
-  catch (e) { throw new Error('เปิดกล้องไม่ได้ กรุณาอนุญาตการใช้กล้องให้เว็บนี้'); }
+  catch (e) { throw new Error('เปิดกล้องไม่ได้ กรุณาอนุญาตการใช้กล้อง'); }
   const v = $('qr-video'); qrStop = false; v.srcObject = stream;
   try { await v.play(); } catch (e) {}
   $('m-qr').classList.add('on');
@@ -1186,10 +1038,8 @@ async function qrRead() {
         if (qrStop) return rej(new Error('ยกเลิก'));
         try {
           if (v.readyState >= 2 && v.videoWidth) {
-            if (det) {
-              const r = await det.detect(v);
-              if (r.length && r[0].rawValue && r[0].rawValue.trim()) return res(found(r[0].rawValue));
-            } else {
+            if (det) { const r = await det.detect(v); if (r.length && r[0].rawValue && r[0].rawValue.trim()) return res(found(r[0].rawValue)); }
+            else {
               const w = Math.min(640, v.videoWidth), h = Math.round(v.videoHeight * w / v.videoWidth);
               c.width = w; c.height = h; x.drawImage(v, 0, 0, w, h);
               const code = window.jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' });
@@ -1203,7 +1053,6 @@ async function qrRead() {
     });
   } finally { stream.getTracks().forEach(t => t.stop()); v.srcObject = null; $('m-qr').classList.remove('on'); }
 }
-
 let pickRej = null;
 function pickCancel() { $('m-pick').classList.remove('on'); if (pickRej) pickRej(new Error('ยกเลิก')); pickRej = null; }
 function pickMember(list) {
@@ -1225,9 +1074,8 @@ async function resolveKey(k) {
 }
 const scanId = () => qrRead();
 
-// ---------- QR สร้าง / พิมพ์ ----------
 function qrImg(text) {
-  if (!window.qrcode) throw new Error('ยังโหลดตัวสร้าง QR ไม่ได้ ตรวจอินเทอร์เน็ตแล้วรีเฟรชหน้าเว็บ');
+  if (!window.qrcode) throw new Error('ยังโหลดตัวสร้าง QR ไม่ได้');
   const q = window.qrcode(0, 'M'); q.addData(String(text)); q.make();
   return q.createDataURL(8, 2);
 }
@@ -1236,16 +1084,10 @@ function qrCardHtml(m) {
   const logo = (document.querySelector('header .logo') || {}).src || '';
   return `<div class="qcard"><img class="qlogo" src="${logo}" alt=""><div class="qh">${esc(CARD_TITLE[m.project] || (PJ[m.project] || {}).name || '')}</div><img class="qr" src="${qrImg(m.member_id)}" alt="QR ${esc(m.member_id)}"><div><div class="qn">${esc(m.name)}</div><div class="qi">${esc(m.member_id)}</div></div></div>`;
 }
-function showPrint(list, info) {
-  $('pv-grid').className = 'qgrid';
-  $('pv-grid').innerHTML = list.map(qrCardHtml).join('');
-  $('pv-info').textContent = info;
-  $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
-}
+function showPrint(list, info) { $('pv-grid').className = 'qgrid'; $('pv-grid').innerHTML = list.map(qrCardHtml).join(''); $('pv-info').textContent = info; $('printview').classList.add('on'); document.body.style.overflow = 'hidden'; }
 function closePrint() { $('printview').classList.remove('on'); document.body.style.overflow = ''; }
 function normAccClient(s) {
-  s = String(s).trim().toUpperCase();
-  const p = PJ[proj].prefix;
+  s = String(s).trim().toUpperCase(); const p = PJ[proj].prefix;
   if (/^\d+$/.test(s)) return p + (s.length < 4 ? ('0000' + s).slice(-4) : s);
   const m = s.match(/^([A-Z])(\d+)$/);
   return m ? m[1] + (m[2].length < 4 ? ('0000' + m[2]).slice(-4) : m[2]) : s;
@@ -1260,7 +1102,6 @@ function printSheet() {
   });
 }
 
-// ---------- ผลลัพธ์เต็มจอ ----------
 let resTimer = null;
 function showRes(icon, name, html, auto, cb, photo) {
   $('res-ic').innerHTML = photo ? `<img class="avatar" src="${photo}">` : esc(icon);
@@ -1269,248 +1110,9 @@ function showRes(icon, name, html, auto, cb, photo) {
   clearTimeout(resTimer); resTimer = null; window._resCb = cb || null;
   if (auto) resTimer = setTimeout(closeRes, auto);
 }
-function closeRes() {
-  clearTimeout(resTimer); $('m-res').classList.remove('on');
-  const cb = window._resCb; window._resCb = null; if (cb) cb();
-}
+function closeRes() { clearTimeout(resTimer); $('m-res').classList.remove('on'); const cb = window._resCb; window._resCb = null; if (cb) cb(); }
 
-// ---------- ตารางราคา & ตะกร้ารับซื้อ ----------
-let PRICES = [], PBY = {}, PINFO = { count: 0, date: '' }, lastSeq = null, pickMode = false;
-const OFF = 'งดรับซื้อ';
-function setPrices(list) {
-  PRICES = list || []; PBY = {}; PRICES.forEach(p => { PBY[p.seq] = p; });
-  PINFO = { count: PRICES.length, date: PRICES.reduce((a, p) => p.price_date > a ? p.price_date : a, '') };
-  try { localStorage.setItem('cache_prices', JSON.stringify(PRICES)); } catch (e) {}
-  renderPriceBar(); renderBasketMode();
-  if ($('pview').classList.contains('on')) renderPriceList();
-  rowsRefresh();
-}
-async function loadPrices() { const j = await api('prices'); setPrices(j.prices); return j; }
-function renderPriceBar() {
-  const el = $('price-bar'); if (!el) return;
-  if (!PRICES.length) {
-    el.className = 'warnbox';
-    el.innerHTML = 'ยังไม่มีตารางราคารับซื้อ อัปโหลดราคาก่อน หรือกรอกยอดเงินเองด้านล่าง<br><button class="btn alt sm" style="margin-top:8px" onclick="openPrices(false)">⬆️ อัปโหลดราคา</button>';
-  } else {
-    const old = PINFO.date && PINFO.date !== todayStr();
-    el.className = old ? 'warnbox' : 'note';
-    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div>ราคารับซื้อวันที่ <b>${esc(thDate(PINFO.date))}</b> · ${PINFO.count} รายการ${old ? ' <span class="pill am">ไม่ใช่ราคาวันนี้</span>' : ''}</div>
-      <div style="display:flex;gap:6px"><button class="btn alt xs" onclick="openPrices(true)">📋 ค้นหารายการ</button><button class="btn ghost xs" onclick="openPrices(false)">⚙️ จัดการราคา</button></div>
-    </div>`;
-  }
-}
-function renderBasketMode() {
-  const has = PRICES.some(p => p.status !== OFF);
-  $('basket-wrap').hidden = !has;
-  $('legacy-wrap').open = !has;
-  $('legacy-sum').textContent = has ? 'กรอกยอดเงินเอง (ไม่ระบุประเภทขยะ)' : 'กรอกยอดเงินและน้ำหนัก';
-}
-const bRows = () => Array.from(document.querySelectorAll('#basket .brow'));
-function newRow() {
-  const d = document.createElement('div'); d.className = 'brow';
-  d.innerHTML = '<input class="bs" inputmode="numeric" placeholder="เลขที่" aria-label="เลขลำดับ"><input class="bk" inputmode="decimal" placeholder="กก." aria-label="น้ำหนัก กก."><div class="ba">-</div><button class="bx" type="button" aria-label="ลบแถว">✕</button><div class="bn"></div>';
-  const s = d.querySelector('.bs'), k = d.querySelector('.bk');
-  s.oninput = () => { s.value = s.value.replace(/\D/g, ''); rowSeq(d); };
-  k.oninput = () => rowCalc(d);
-  s.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); k.focus(); } };
-  k.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); nextRow(d); } };
-  s.onfocus = () => { lastSeq = s; s.select(); };
-  d.querySelector('.bx').onclick = () => { d.remove(); ensureEmpty(); totals(); };
-  $('basket').appendChild(d);
-  return d;
-}
-function rowSeq(d) {
-  const v = d.querySelector('.bs').value, n = d.querySelector('.bn');
-  const it = v ? PBY[+v] : null;
-  if (!v) { n.textContent = ''; n.className = 'bn'; }
-  else if (!it) { n.textContent = 'ไม่พบลำดับที่ ' + v; n.className = 'bn e'; }
-  else if (it.status === OFF) { n.innerHTML = `<b>${esc(it.item)}</b> · งดรับซื้อ`; n.className = 'bn e'; }
-  else { n.innerHTML = `<b>${esc(it.item)}</b> · ${fmt(it.price)} บาท/กก. <span class="mu">(${esc(it.category)})</span>`; n.className = 'bn'; }
-  rowCalc(d);
-}
-function rowCalc(d) {
-  const it = PBY[+d.querySelector('.bs').value] || null, kg = parseFloat(d.querySelector('.bk').value) || 0;
-  const ok = it && it.status !== OFF && it.price !== '';
-  d._amt = ok && kg > 0 ? Math.round(kg * it.price * 100) / 100 : 0;
-  d.querySelector('.ba').textContent = d._amt ? fm(d._amt) : '-';
-  d.classList.toggle('done', !!d._amt);
-  ensureEmpty(); totals();
-}
-function rowsRefresh() { bRows().forEach(d => { if (d.querySelector('.bs').value) rowSeq(d); }); }
-function ensureEmpty() { const r = bRows(); if (!r.length || r[r.length - 1].classList.contains('done')) newRow(); }
-function nextRow(d) { let nx = d.nextElementSibling; while (nx && !nx.classList.contains('brow')) nx = nx.nextElementSibling; if (!nx) nx = newRow(); nx.querySelector('.bs').focus(); }
-function basketReset() { $('basket').innerHTML = ''; newRow(); totals(); }
-
-function totals() {
-  const r = bRows().filter(d => d._amt > 0);
-  const kg = r.reduce((a, d) => a + (parseFloat(d.querySelector('.bk').value) || 0), 0);
-  const amt = r.reduce((a, d) => a + d._amt, 0);
-  const wd = parseFloat(($('bank-wd') || {}).value) || 0, el = $('btot');
-  const legacy = parseFloat($('bank-dep').value) || 0;
-  const rawDep = amt + (r.length ? 0 : legacy);
-  if (!cur.bank) { el.innerHTML = ''; return; }
-  const rb = rawDep > 0 ? roundBill(rawDep) : { raw: 0, net: 0, diff: 0 };
-  const after = (cur.bankBal || 0) + rb.net - wd;
-  el.innerHTML = `<div class="totbox">
-    <div class="trow"><span>${r.length} รายการ · รวมน้ำหนัก</span><b>${fmt(kg)} กก.</b></div>
-    <div class="trow big2"><span>ยอดรับซื้อสุทธิ</span><b>${fmt(rb.net)} บาท</b></div>
-    ${wd ? `<div class="trow"><span>ถอนเงิน (ไม่ปัดเศษ)</span><b class="warn">-${fm(wd)} บาท</b></div>` : ''}
-    <div class="trow"><span>ยอดสะสมหลังบันทึก</span><b class="${after < 0 ? 'err' : 'ok'}">${fm(after)} บาท</b></div>
-  </div>`;
-}
-function basketItems() {
-  const out = [];
-  bRows().forEach((d, i) => {
-    const sv = d.querySelector('.bs').value, kv = d.querySelector('.bk').value;
-    if (!sv && !kv) return;
-    const it = PBY[+sv];
-    if (!sv) throw new Error('แถวที่ ' + (i + 1) + ': ยังไม่ได้ใส่เลขลำดับ');
-    if (!it) throw new Error('แถวที่ ' + (i + 1) + ': ไม่พบลำดับที่ ' + sv);
-    if (it.status === OFF) throw new Error('แถวที่ ' + (i + 1) + ': ' + it.item + ' งดรับซื้อ');
-    if (!(parseFloat(kv) > 0)) throw new Error('แถวที่ ' + (i + 1) + ': ใส่น้ำหนัก (กก.) ของ ' + it.item);
-    out.push({ seq: it.seq, weight: parseFloat(kv) });
-  });
-  return out;
-}
-
-// ---------- หน้าจัดการราคา ----------
-function openPrices(pick) {
-  pickMode = !!pick && !!cur.bank && !$('bank-form').hidden;
-  $('pv-title').textContent = pick ? 'เลือกรายการ (แตะเพื่อใส่เลขลำดับ)' : 'ราคารับซื้อขยะ';
-  $('pv-up').open = !pick && !PRICES.length;
-  $('pview').classList.add('on'); $('pv-q').value = ''; renderPriceList(); $('pr-date').value = todayStr();
-}
-function closePrices() { $('pview').classList.remove('on'); }
-function renderPriceList() {
-  const q = $('pv-q').value.trim().toLowerCase(), box = $('pv-list');
-  if (!PRICES.length) { box.innerHTML = '<div class="mu" style="padding:12px 0">ยังไม่มีรายการ อัปโหลดตารางราคาด้านล่าง</div>'; return; }
-  let cat = '', h = '';
-  PRICES.forEach(p => {
-    if (q && !(String(p.seq) === q || (p.item + ' ' + p.category).toLowerCase().includes(q))) return;
-    if (p.category !== cat) { cat = p.category; h += `<div class="pcat">${esc(cat)}</div>`; }
-    const off = p.status === OFF;
-    h += `<div class="pr${off ? ' off' : ''}" onclick="pickPrice(${p.seq})"><b class="pn">${p.seq}</b><span>${esc(p.item)}</span><span class="pp">${off ? 'งด' : fmt(p.price)}</span><button class="pe" onclick="event.stopPropagation();editPrice(${p.seq})" aria-label="แก้ราคา">✏️</button></div>`;
-  });
-  box.innerHTML = h || '<div class="mu" style="padding:12px 0">ไม่พบรายการที่ค้นหา</div>';
-}
-function pickPrice(seq) {
-  if (!pickMode) return;
-  const p = PBY[seq]; if (p && p.status === OFF) { toast(p.item + ' งดรับซื้อ', true); return; }
-  closePrices();
-  let t = (lastSeq && lastSeq.isConnected && !lastSeq.closest('.brow').classList.contains('done')) ? lastSeq : null;
-  if (!t) { const free = bRows().filter(d => !d.classList.contains('done')); t = (free.length ? free[free.length - 1] : newRow()).querySelector('.bs'); }
-  t.value = seq; t.dispatchEvent(new Event('input')); t.closest('.brow').querySelector('.bk').focus();
-}
-function editPrice(seq) {
-  const p = PBY[seq]; if (!p) return;
-  const v = prompt(`ราคาใหม่ของ "${p.item}" (บาท/กก.)\nพิมพ์ "งด" ถ้าไม่รับซื้อ`, p.status === OFF ? 'งด' : p.price);
-  if (v === null) return;
-  run(async () => {
-    const off = /งด/.test(v);
-    const j = await api('updatePrice', off ? { seq, status: OFF } : { seq, price: v.replace(/,/g, '') });
-    setPrices(j.prices); toast('แก้ราคาแล้ว');
-  });
-}
-function exportPrices() {
-  run(async () => {
-    if (!PRICES.length) throw new Error('ยังไม่มีตารางราคา');
-    const aoa = [['ลำดับ', 'หมวด', 'ชื่อสินค้า', 'หน่วย', 'ราคา/กก. (บาท)', 'สถานะ']].concat(PRICES.map(p => [p.seq, p.category, p.item, p.unit, p.price === '' ? '' : p.price, p.status]));
-    const name = 'ตารางราคา-' + todayStr();
-    if (window.XLSX) downloadXlsx(name, { 'ราคา': aoa }); else downloadCsv(name, aoa);
-  });
-}
-let PRUP = null;
-function prPick(input) {
-  const f = input.files[0]; if (!f) return;
-  const out = $('pr-out'); out.innerHTML = '<div class="mu" style="margin-top:8px">กำลังตรวจสอบไฟล์...</div>';
-  run(async () => {
-    try {
-      const rows = mapRows(await readAoa(f), 'prices');
-      PRUP = { rows, filename: f.name };
-      const r = await api('importPrices', { rows, dry: true, price_date: $('pr-date').value });
-      renderPrPreview(r);
-    } catch (e) { out.innerHTML = `<div class="errbox">${esc(e.message)}</div>`; PRUP = null; if (e.message === 'ยกเลิก') throw e; }
-  });
-}
-let PR_LAST = null, PR_FILTER = 'all';
-function buildPrItems(r) {
-  if (Array.isArray(r.items) && r.items.length) return r.items;
-  // สำรองกรณี Code.gs ยังเป็นเวอร์ชันเดิมที่ยังไม่ส่ง r.items: เทียบจากตารางราคาปัจจุบันในเครื่องให้ครบทุกแถว
-  const cur = {};
-  PRICES.forEach(p => { cur[String(p.item || '').replace(/\s+/g, ' ').toLowerCase()] = p; });
-  return ((PRUP && PRUP.rows) || []).map((row, idx) => {
-    const item = String(row.item || '').trim(), seq = Number(row.seq) || (idx + 1);
-    const off = /งด/.test(String(row.status || '')), status = off ? OFF : 'รับซื้อ';
-    const price = off ? '' : Number(String(row.price || '').replace(/,/g, ''));
-    const o = cur[item.replace(/\s+/g, ' ').toLowerCase()];
-    if (!o) return { seq, item, old_price: '', price, old_status: '', status, diff: 0, kind: 'new' };
-    if (o.status !== status) return { seq, item, old_price: o.price, price, old_status: o.status, status, diff: 0, kind: 'status' };
-    const diff = Math.round(((Number(price) || 0) - (Number(o.price) || 0)) * 100) / 100;
-    const kind = diff > 0 ? 'up' : (diff < 0 ? 'down' : 'same');
-    return { seq, item, old_price: o.price, price, old_status: o.status, status, diff, kind };
-  }).sort((a, b) => a.seq - b.seq);
-}
-function renderPrPreview(r, keepFilter) {
-  PR_LAST = r;
-  if (!keepFilter) PR_FILTER = 'all';
-  const bad = r.errors.length > 0, out = $('pr-out');
-  const all = buildPrItems(r);
-  const cnt = { all: all.length, changed: 0, up: 0, down: 0, same: 0, new: 0, status: 0 };
-  all.forEach(x => { cnt[x.kind] = (cnt[x.kind] || 0) + 1; if (x.kind !== 'same') cnt.changed++; });
-  const list = all.filter(x => PR_FILTER === 'all' ? true : (PR_FILTER === 'changed' ? x.kind !== 'same' : x.kind === PR_FILTER));
-
-  const badge = x => {
-    if (x.kind === 'up') return `<span class="pill g">▲ +${fmt(x.diff)}</span>`;
-    if (x.kind === 'down') return `<span class="pill" style="background:var(--rd2);color:var(--rd)">▼ ${fmt(x.diff)}</span>`;
-    if (x.kind === 'new') return `<span class="pill">+ ใหม่</span>`;
-    if (x.kind === 'status') return `<span class="pill am">เปลี่ยนสถานะ</span>`;
-    return `<span class="mu">= เท่าเดิม</span>`;
-  };
-  const fbtn = (k, lbl) => `<button class="btn xs ${PR_FILTER === k ? '' : 'ghost'}" onclick="PR_FILTER='${k}';renderPrPreview(PR_LAST,true)">${lbl}</button>`;
-
-  let h = `<div class="note" style="margin-top:10px"><b>ผลตรวจสอบ (ยังไม่ได้บันทึก)</b><br>
-    ราคาวันที่ ${esc(thDate(r.price_date))} · ในไฟล์ ${r.total} แถว · ถูกต้อง <b>${r.ok}</b> · ผิดพลาด <b class="${bad ? 'err' : ''}">${r.errors.length}</b><br>
-    <span class="ok"><b>▲ เพิ่มขึ้น ${cnt.up}</b></span> · <span class="err"><b>▼ ลดลง ${cnt.down}</b></span> · <span class="mu"><b>= เท่าเดิม ${cnt.same}</b></span> · <b>+ ใหม่ ${cnt.new}</b>${cnt.status ? ` · เปลี่ยนสถานะ ${cnt.status}` : ''}${r.removed.length ? ` · หายไป ${r.removed.length}` : ''}
-  </div>`;
-  h += errList(r.errors, []);
-  if (r.removed.length) h += `<div class="warnbox">รายการเดิมที่ไม่อยู่ในไฟล์ใหม่ (${r.removed.length}): ${r.removed.slice(0, 20).map(x => esc(x.item)).join(', ')}${r.removed.length > 20 ? ' ...' : ''}</div>`;
-  if (all.length) {
-    h += `<div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px">
-      ${fbtn('all', 'ทั้งหมด (' + cnt.all + ')')}
-      ${fbtn('changed', 'เฉพาะที่เปลี่ยน (' + cnt.changed + ')')}
-      ${fbtn('up', '▲ เพิ่มขึ้น (' + cnt.up + ')')}
-      ${fbtn('down', '▼ ลดลง (' + cnt.down + ')')}
-      ${fbtn('same', '= เท่าเดิม (' + cnt.same + ')')}
-      ${cnt.new ? fbtn('new', '+ ใหม่ (' + cnt.new + ')') : ''}
-    </div>`;
-    h += `<div class="tw" style="max-height:46vh;overflow:auto;border:1px solid var(--bd);border-radius:12px"><table>
-      <tr><th style="width:44px">#</th><th>รายการ</th><th class="n">เดิม</th><th class="n">ใหม่</th><th class="n">เปรียบเทียบ</th></tr>` +
-      (list.length ? list.map(x => `<tr>
-        <td>${x.seq}</td>
-        <td>${esc(x.item)}</td>
-        <td class="n">${x.kind === 'new' ? '-' : (x.old_status === OFF ? 'งด' : fz(x.old_price))}</td>
-        <td class="n"><b>${x.status === OFF ? 'งด' : fz(x.price)}</b></td>
-        <td class="n">${badge(x)}</td>
-      </tr>`).join('') : `<tr><td colspan="5" class="mu" style="text-align:center;padding:12px">ไม่มีรายการในหมวดนี้</td></tr>`) +
-      `</table></div>`;
-  }
-  h += `<button class="btn" id="pr-go" ${bad || !r.ok ? 'disabled' : ''} onclick="prGo()">ใช้ตารางราคานี้ (${r.ok} รายการ)</button>`;
-  out.innerHTML = h;
-}
-function prGo() {
-  run(async () => {
-    if (!PRUP) throw new Error('กรุณาเลือกไฟล์ก่อน');
-    const b = $('pr-go'); b.disabled = true; b.textContent = 'กำลังบันทึก...';
-    try {
-      const r = await api('importPrices', { rows: PRUP.rows, price_date: $('pr-date').value });
-      $('pr-out').innerHTML = `<div class="note" style="margin-top:10px"><b class="ok">บันทึกตารางราคาแล้ว ${r.ok} รายการ</b> (ราคาวันที่ ${esc(thDate(r.price_date))})</div>`;
-      PRUP = null; $('pr-file').value = ''; await loadPrices(); toast('บันทึกตารางราคาแล้ว');
-    } catch (e) { b.disabled = false; b.textContent = 'ลองอีกครั้ง'; throw e; }
-  });
-}
-
-// ---------- ธนาคารขยะ ----------
+// ---------- 1A. ธนาคารขยะ (กรอกเฉพาะยอดเงิน ไม่ต้องออกใบเสร็จ) ----------
 function memBox(m, bal) {
   const c = PJ[m.project] || {};
   return `<div class="mem${m.project === 'kids' ? ' kid' : ''}">${m.photo ? `<img class="avatar" src="${m.photo}">` : ''}<span class="pill ${m.project === 'kids' ? '' : 'g'}">${esc(c.short || '')} · ${esc(m.member_id)}</span>
@@ -1525,99 +1127,224 @@ async function loadMember(key) {
   cur.bank = m; cur.bankBal = j.balance;
   $('bank-mem').innerHTML = memBox(m, j.balance);
   $('bank-form').hidden = false;
-  $('bank-date').textContent = thDate(todayStr());
-  ['bank-dep', 'bank-kg', 'bank-wd'].forEach(i => $(i).value = '');
-  basketReset();
+  if (!$('bank-day').value) $('bank-day').value = todayStr();
+  $('bank-dep').value = ''; $('bank-wd').value = '';
   const closed = m.status === 'closed';
   $('bank-closed').hidden = !closed; $('bank-fields').hidden = closed;
   $('bank-close').hidden = PJ[m.project].withdraw || !(j.balance > 0);
+  totals();
+  if (!closed) setTimeout(() => $('bank-dep').focus(), 50);
   return j;
 }
 function manual() { run(async () => { await loadMember(await resolveKey($('bank-key').value)); }); }
-
-function resultHtml(j) {
-  const rows = (j.lines || []).map(l => `<div class="lrow"><span>${esc(l.seq)}. ${esc(l.item)}<small>${fmt(l.weight_kg)} กก. × ${fm(l.price)}</small></span><b>${fm(l.amount)}</b></div>`).join('');
-  const nC = PRN.copiesBank || 3;
-  return `<div><b>${esc(j.member.name)}</b> <span class="pill g">${esc(j.member.member_id)}</span></div>
-    ${rows ? `<div class="lines">${rows}</div>` : ''}
-    ${j.deposit || j.raw_deposit ? `<div class="trow"><span>ยอดรับซื้อสุทธิ${j.kg ? ' · ' + fmt(j.kg) + ' กก.' : ''}</span><b class="ok">${fmt(j.deposit)} บาท</b></div>` : ''}
-    ${j.withdrawn ? `<div class="trow"><span>ถอนเงิน</span><b class="warn">${fm(j.withdrawn)} บาท</b></div>` : ''}
-    <div class="mu" style="margin-top:6px">ยอดสะสมคงเหลือ</div><div class="big ok">${fm(j.balance)} บาท</div>
-    ${PRN.on ? `<div class="btns2"><button class="btn" onclick="printLast(false)">🖨️ พิมพ์ (${nC} ใบ)</button><button class="btn alt" onclick="printLast(true)">📄 พิมพ์ A4</button></div>` : ''}
-    <button class="btn ghost" onclick="closeRes()">ปิดหน้าต่าง</button>`;
+function totals() {
+  const el = $('btot'); if (!cur.bank) { el.innerHTML = ''; return; }
+  const dep = parseFloat($('bank-dep').value) || 0;
+  const wd = PJ[cur.bank.project].withdraw ? (parseFloat($('bank-wd').value) || 0) : 0;
+  const after = (cur.bankBal || 0) + dep - wd;
+  el.innerHTML = `<div class="totbox">
+    ${dep ? `<div class="trow"><span>ยอดฝากครั้งนี้</span><b class="ok">+${fmt(dep)} บาท</b></div>` : ''}
+    ${wd ? `<div class="trow"><span>ยอดถอนครั้งนี้</span><b class="warn">-${fmt(wd)} บาท</b></div>` : ''}
+    <div class="trow big2"><span>ยอดสะสมหลังบันทึก</span><b class="${after < 0 ? 'err' : 'ok'}">${fm(after)} บาท</b></div>
+  </div>`;
 }
-
 function saveBank() {
   run(async () => {
     if (!cur.bank) throw new Error('กรุณาสแกน QR หรือค้นหาสมาชิกก่อน');
-    const hasBasket = !$('basket-wrap').hidden;
-    const items = hasBasket ? basketItems() : [];
-    const dep = parseFloat($('bank-dep').value) || 0, kg = parseFloat($('bank-kg').value) || 0;
-    if (items.length && (dep > 0 || kg > 0)) throw new Error('มีทั้งรายการขยะและช่องกรอกยอดเงินเอง ให้เลือกใช้อย่างใดอย่างหนึ่ง');
-    const payload = { member_id: cur.bank.member_id, project: cur.bank.project, withdraw: PJ[cur.bank.project].withdraw ? ($('bank-wd').value || 0) : 0 };
-    if (items.length) payload.items = items;
-    else { if (dep > 0 && kg <= 0) throw new Error('กรุณากรอกน้ำหนักขยะ (กก.)'); payload.deposit = dep; payload.weight = kg; }
+    const dep = parseFloat($('bank-dep').value) || 0;
+    const wd = PJ[cur.bank.project].withdraw ? (parseFloat($('bank-wd').value) || 0) : 0;
+    if (dep <= 0 && wd <= 0) throw new Error('กรุณากรอกยอดเงินฝากหรือยอดถอน');
     const b = $('bank-save'); b.disabled = true; b.textContent = 'กำลังบันทึก...';
     try {
-      const j = await api('bank', payload);
-      j._kind = 'bank'; cur.bankBal = j.balance; window._lastTxn = j; sumCache = null;
+      const j = await api('bank', { member_id: cur.bank.member_id, project: cur.bank.project, deposit: dep, withdraw: wd, date: $('bank-day').value || todayStr() });
+      cur.bankBal = j.balance; sumCache = null;
       $('bank-mem').innerHTML = memBox(j.member, j.balance);
       $('bank-close').hidden = PJ[cur.bank.project].withdraw || !(j.balance > 0);
-      ['bank-dep', 'bank-kg', 'bank-wd'].forEach(i => $(i).value = '');
-      basketReset();
-      showRes('✅', 'บันทึกเรียบร้อย', resultHtml(j), 0);
-    } finally { b.disabled = false; b.textContent = '💾 บันทึกรายการ'; }
+      $('bank-dep').value = ''; $('bank-wd').value = ''; totals();
+      showRes('✅', 'บันทึกเรียบร้อย', `<div><b>${esc(j.member.name)}</b> <span class="pill g">${esc(j.member.member_id)}</span></div>
+        ${j.deposit ? `<div class="trow" style="margin-top:8px"><span>ยอดฝาก</span><b class="ok">+${fmt(j.deposit)} บาท</b></div>` : ''}
+        ${j.withdrawn ? `<div class="trow"><span>ยอดถอน</span><b class="warn">-${fmt(j.withdrawn)} บาท</b></div>` : ''}
+        <div class="mu" style="margin-top:6px">ยอดสะสมคงเหลือ</div><div class="big ok">${fm(j.balance)} บาท</div>
+        <button class="btn" onclick="closeRes()">ตกลง</button>`, 2500);
+    } finally { b.disabled = false; b.textContent = '💾 บันทึกยอดเงิน'; }
   });
 }
 function closeAccount() {
   run(async () => {
     if (!cur.bank) throw new Error('กรุณาสแกน QR หรือค้นหาสมาชิกก่อน');
     const m = cur.bank;
-    if (!confirm(`ถอนยอดทั้งหมด ${fm(cur.bankBal)} บาท ของ ${m.name} และปิดบัญชี?\n(ไม่ปัดเศษ และทำแล้วย้อนกลับไม่ได้)`)) return;
-    const j = await api('bank', { member_id: m.member_id, project: m.project, close: true });
-    j._kind = 'bank'; window._lastTxn = j; sumCache = null;
-    await loadMember(m.member_id);
-    showRes('✅', 'ปิดบัญชีแล้ว', resultHtml(j), 0);
+    if (!confirm(`ถอนยอดทั้งหมด ${fm(cur.bankBal)} บาท ของ ${m.name} และปิดบัญชี?\n(ทำแล้วย้อนกลับไม่ได้)`)) return;
+    const j = await api('bank', { member_id: m.member_id, project: m.project, close: true, date: $('bank-day').value || todayStr() });
+    sumCache = null; await loadMember(m.member_id);
+    showRes('✅', 'ปิดบัญชีแล้ว', `<div><b>${esc(m.name)}</b></div><div class="trow" style="margin-top:8px"><span>ถอนยอดทั้งหมด</span><b class="warn">${fm(j.withdrawn)} บาท</b></div><div class="mu">ยอดคงเหลือ 0.00 บาท (ปิดบัญชีแล้ว)</div><button class="btn" onclick="closeRes()">ตกลง</button>`, 0);
   });
 }
 
-// ---------- น้ำมันเก่าแลกน้ำมันใหม่ (เชื่อมระบบถุง + ฝากเศษของ Code.gs) ----------
+// ---------- 1B. บันทึกน้ำหนักขยะประจำรอบ (แยกหมวด + เพิ่มประเภทขยะได้เอง) ----------
+let wProj = 'community', wCat = 'all', wVals = {};
+function setWProj(p) {
+  wProj = p;
+  $('w-proj-seg').classList.toggle('kid', p === 'kids');
+  $('w-proj-seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.wp === p));
+}
+function setWasteCatalog(list) {
+  WCATALOG = list || [];
+  try { localStorage.setItem('cache_wcat', JSON.stringify(WCATALOG)); } catch (e) {}
+  fillAddCatSelect();
+  renderWasteForm();
+}
+function fillAddCatSelect() {
+  const cats = [...new Set(WCATALOG.map(x => x.category).concat(['พลาสติก', 'กระดาษ', 'เศษแก้ว', 'เศษเหล็ก/โลหะ', 'อลูมิเนียม', 'หมวดอื่นๆ']))];
+  $('w-add-cat').innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('') + '<option value="__new__">+ พิมพ์ชื่อหมวดใหม่...</option>';
+}
+function toggleAddWaste() {
+  const b = $('w-add-box'); b.hidden = !b.hidden;
+  if (!b.hidden) { fillAddCatSelect(); $('w-add-item').focus(); }
+}
+function addWasteType() {
+  run(async () => {
+    const sel = $('w-add-cat').value;
+    const cat = sel === '__new__' ? $('w-add-cat-new').value.trim() : sel;
+    const item = $('w-add-item').value.trim();
+    if (!cat) throw new Error('กรุณาระบุชื่อหมวดหมู่');
+    if (!item) throw new Error('กรุณากรอกชื่อประเภทขยะใหม่');
+    const j = await api('addWasteType', { category: cat, item });
+    $('w-add-item').value = ''; $('w-add-cat-new').value = ''; $('w-add-cat-new').hidden = true; $('w-add-box').hidden = true;
+    wCat = cat; setWasteCatalog(j.catalog);
+    toast(`เพิ่ม "${item}" ในหมวด ${cat} แล้ว`);
+  });
+}
+function renderWasteForm() {
+  const q = ($('w-search') ? $('w-search').value : '').trim().toLowerCase();
+  const cats = [...new Set(WCATALOG.map(x => x.category))];
+  const pills = [['all', `ทั้งหมด (${WCATALOG.length})`]].concat(cats.map(c => [c, `${c} (${WCATALOG.filter(x => x.category === c).length})`]));
+  $('w-cat-pills').innerHTML = pills.map(([k, lbl]) => `<button class="cat-pill${wCat === k ? ' on' : ''}" onclick="wCat='${esc(k)}';renderWasteForm()">${esc(lbl)}</button>`).join('');
+
+  const list = WCATALOG.filter(x => (wCat === 'all' || x.category === wCat) && (!q || (x.item + ' ' + x.category).toLowerCase().includes(q)));
+  $('w-items').innerHTML = list.length ? list.map(x => {
+    const val = wVals[x.item] || '';
+    return `<div class="wrow${val > 0 ? ' filled' : ''}">
+      <div class="wi"><div class="wn">${esc(x.item)}</div><div class="wc">${esc(x.category)}</div></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <input class="wk" type="number" step="0.1" min="0" inputmode="decimal" placeholder="0" value="${val}" data-item="${esc(x.item)}" oninput="setWVal(this)">
+        <span class="mu">กก.</span>
+      </div>
+    </div>`;
+  }).join('') : '<div class="mu" style="padding:12px 0;text-align:center">ไม่พบประเภทขยะ กด "➕ เพิ่มประเภทขยะใหม่" ด้านบนได้เลย</div>';
+  updateWasteTotals();
+}
+function setWVal(inp) {
+  const k = inp.dataset.item, v = parseFloat(inp.value);
+  if (v > 0) { wVals[k] = v; inp.closest('.wrow').classList.add('filled'); }
+  else { delete wVals[k]; inp.closest('.wrow').classList.remove('filled'); }
+  updateWasteTotals();
+}
+function updateWasteTotals() {
+  const keys = Object.keys(wVals).filter(k => wVals[k] > 0);
+  const tot = Math.round(keys.reduce((a, k) => a + wVals[k], 0) * 100) / 100;
+  $('w-cnt').textContent = keys.length + ' รายการ';
+  $('w-tot').textContent = fmt(tot) + ' กก.';
+}
+function clearWasteWeights() { wVals = {}; renderWasteForm(); }
+
+function saveWasteLog() {
+  run(async () => {
+    const catByItem = {}; WCATALOG.forEach(x => { catByItem[x.item] = x.category; });
+    const items = Object.keys(wVals).filter(k => wVals[k] > 0).map(k => ({ category: catByItem[k] || 'หมวดอื่นๆ', item: k, weight_kg: wVals[k] }));
+    if (!items.length) throw new Error('กรุณากรอกน้ำหนักอย่างน้อย 1 รายการ');
+    const b = $('w-save'); b.disabled = true; b.textContent = 'กำลังบันทึก...';
+    try {
+      const j = await api('saveWasteLog', { date: $('w-date').value || todayStr(), project: wProj, note: $('w-note').value, items });
+      if (j.catalog) setWasteCatalog(j.catalog);
+      wVals = {}; $('w-note').value = ''; sumCache = null; renderWasteForm(); loadWasteLogs();
+      toast(`บันทึกน้ำหนักขยะรอบ${PJ[wProj].short} รวม ${fmt(j.total_kg)} กก. (${j.count} รายการ) แล้ว`);
+    } finally { b.disabled = false; b.textContent = '💾 บันทึกน้ำหนักรอบนี้'; }
+  });
+}
+function loadWasteLogs() {
+  run(async () => {
+    const j = await api('wasteLogs');
+    const list = j.logs || [];
+    $('w-logs').innerHTML = list.length ? list.map(g => `
+      <details class="cat">
+        <summary>
+          <span><span class="pill ${g.project === 'kids' ? '' : 'g'}">${esc((PJ[g.project] || {}).short || g.project)}</span> <b>${esc(thDate(g.date))}</b>${g.note ? ' · ' + esc(g.note) : ''}</span>
+          <span style="display:flex;align-items:center;gap:8px"><b class="ok">${fmt(g.total_kg)} กก.</b><button class="btn xs red" onclick="event.stopPropagation();delWasteLog('${esc(g.log_id)}')">ลบ</button></span>
+        </summary>
+        <div class="tw" style="margin-top:6px"><table><tr><th>หมวด</th><th>รายการ</th><th class="n">น้ำหนัก (กก.)</th></tr>
+          ${g.items.map(it => `<tr><td>${esc(it.category)}</td><td>${esc(it.item)}</td><td class="n"><b>${fmt(it.weight_kg)}</b></td></tr>`).join('')}
+        </table></div>
+      </details>`).join('') : '<div class="mu">ยังไม่มีการบันทึกน้ำหนักขยะประจำรอบ</div>';
+  });
+}
+function delWasteLog(id) {
+  run(async () => {
+    if (!confirm('ลบข้อมูลน้ำหนักขยะรอบนี้?')) return;
+    await api('deleteWasteLog', { log_id: id });
+    sumCache = null; loadWasteLogs(); toast('ลบข้อมูลรอบนี้แล้ว');
+  });
+}
+function importWasteExcel(input) {
+  const f = input.files[0]; if (!f) return;
+  run(async () => {
+    try {
+      const aoa = await readAoa(f);
+      let hi = -1, iCol = -1, wCol = -1;
+      for (let i = 0; i < Math.min(8, aoa.length); i++) {
+        (aoa[i] || []).forEach((h, j) => {
+          const s = normH(h);
+          if (['รายการ', 'ชื่อสินค้า', 'ชื่อรายการ', 'ประเภทขยะ', 'item'].includes(s)) iCol = j;
+          if (['น้ำหนัก', 'น้ำหนัก(กก.)', 'weight', 'weightkg', 'กก.'].includes(s)) wCol = j;
+        });
+        if (iCol >= 0 && wCol >= 0) { hi = i; break; }
+      }
+      if (hi < 0) throw new Error('ไม่พบคอลัมน์ "รายการ" และ "น้ำหนัก" ในไฟล์');
+      const byLow = {}; WCATALOG.forEach(x => { byLow[x.item.replace(/\s+/g, '').toLowerCase()] = x.item; });
+      let matched = 0, addedNew = 0;
+      for (let i = hi + 1; i < aoa.length; i++) {
+        const name = String((aoa[i] || [])[iCol] || '').trim();
+        const kg = parseFloat(String((aoa[i] || [])[wCol] || '').replace(/,/g, ''));
+        if (!name || /^รวม/i.test(name) || !(kg > 0)) continue;
+        const lk = name.replace(/\s+/g, '').toLowerCase();
+        const exact = byLow[lk] || name;
+        if (!byLow[lk]) { WCATALOG.push({ category: 'หมวดอื่นๆ', item: name }); byLow[lk] = name; addedNew++; }
+        wVals[exact] = Math.round(((wVals[exact] || 0) + kg) * 100) / 100;
+        matched++;
+      }
+      wCat = 'all'; renderWasteForm();
+      toast(`ดึงข้อมูลจาก Excel แล้ว ${matched} รายการ${addedNew ? ` (เพิ่มรายการใหม่ ${addedNew})` : ''} — ตรวจแล้วกดบันทึกได้เลย`);
+    } finally { input.value = ''; }
+  });
+}
+
+// ---------- 2. น้ำมันเก่าแลกน้ำมันใหม่ (คงเดิม + ใบเสร็จ 2 ใบ) ----------
 function clearOilMember() {
-  cur.oil = null; cur.oilCarry = 0;
-  $('oil-mem').innerHTML = ''; $('oil-walkin').hidden = false;
-  ['oil-key', 'oil-name', 'oil-addr', 'oil-tel'].forEach(i => $(i).value = '');
-  calcOil(false);
+  cur.oil = null; cur.oilCarry = 0; $('oil-mem').innerHTML = ''; $('oil-walkin').hidden = false;
+  ['oil-key', 'oil-name', 'oil-addr', 'oil-tel'].forEach(i => $(i).value = ''); calcOil(false);
 }
 async function loadOilMember(key) {
-  const j = await api('oilBalance', { key });
-  const m = j.member;
+  const j = await api('oilBalance', { key }); const m = j.member;
   cur.oil = m; cur.oilCarry = Number(j.carry_kg || 0);
   $('oil-mem').innerHTML = `<div class="mem oil">${m.photo ? `<img class="avatar" src="${m.photo}">` : ''}<span class="pill am">${esc(m.member_id)}</span>
     <div style="margin-top:4px"><b>${esc(m.name)}</b></div>
     <div class="mu" style="margin-top:6px">เศษน้ำมันเก่าฝากสะสมยกมา</div><div class="bal">${fm(cur.oilCarry)} กก.</div></div>`;
   $('oil-name').value = m.name; $('oil-addr').value = m.address || ''; $('oil-tel').value = m.phone || '';
-  $('oil-walkin').hidden = true; $('oil-key').value = '';
-  calcOil(false);
-  toast('ดึงข้อมูล ' + m.name + ' แล้ว');
+  $('oil-walkin').hidden = true; $('oil-key').value = ''; calcOil(false); toast('ดึงข้อมูล ' + m.name + ' แล้ว');
 }
 function calcOil(manualBags) {
-  const oldKg = Math.max(0, parseFloat($('oil-old').value) || 0);
-  const box = $('oil-calc');
+  const oldKg = Math.max(0, parseFloat($('oil-old').value) || 0), box = $('oil-calc');
   if (!oldKg && !cur.oilCarry) { box.hidden = true; if (!manualBags) $('oil-bags').value = ''; return; }
-  const perBagG = Math.round(ratio * bagKg * 1000);
-  const beforeG = cur.oil ? Math.round(cur.oilCarry * 1000) : 0;
-  const totalG = beforeG + Math.round(oldKg * 1000);
-  const maxBags = Math.floor(totalG / perBagG);
-  let bags = manualBags ? Math.max(0, Math.min(maxBags, parseInt($('oil-bags').value, 10) || 0)) : maxBags;
+  const perBagG = Math.round(ratio * bagKg * 1000), beforeG = cur.oil ? Math.round(cur.oilCarry * 1000) : 0;
+  const totalG = beforeG + Math.round(oldKg * 1000), maxBags = Math.floor(totalG / perBagG);
+  const bags = manualBags ? Math.max(0, Math.min(maxBags, parseInt($('oil-bags').value, 10) || 0)) : maxBags;
   if (!manualBags) $('oil-bags').value = bags;
-  const leftG = totalG - bags * perBagG;
-  const keepKg = cur.oil ? leftG / 1000 : 0;
+  const keepKg = cur.oil ? (totalG - bags * perBagG) / 1000 : 0;
   box.hidden = false;
   box.innerHTML = `${cur.oil ? `<div class="trow"><span>เศษยกมา</span><span>${fm(beforeG / 1000)} กก.</span></div>` : ''}
     <div class="trow"><span>น้ำมันเก่ารวม</span><b>${fm(totalG / 1000)} กก.</b></div>
     <div class="trow"><span>สิทธิ์แลกได้สูงสุด</span><b class="warn">${maxBags} ถุง (${fmt(maxBags * bagKg)} กก.)</b></div>
     <div class="trow big2"><span>รับน้ำมันใหม่</span><b>${bags} ถุง (${fmt(bags * bagKg)} กก.)</b></div>
-    ${cur.oil ? `<div class="trow"><span>เศษฝากสะสมคงเหลือ</span><b class="ok">${fm(keepKg)} กก.</b></div>` : `<div class="mu" style="margin-top:4px">บุคคลทั่วไปไม่ได้เป็นสมาชิก ระบบจะไม่ฝากเศษสะสม (${fm(leftG / 1000)} กก.)</div>`}`;
+    ${cur.oil ? `<div class="trow"><span>เศษฝากสะสมคงเหลือ</span><b class="ok">${fm(keepKg)} กก.</b></div>` : ''}`;
 }
 function saveOil() {
   run(async () => {
@@ -1625,18 +1352,14 @@ function saveOil() {
     if (oldKg <= 0) throw new Error('กรุณากรอกน้ำหนักน้ำมันเก่า (กก.)');
     const b = $('oil-save'); b.disabled = true; b.textContent = 'กำลังบันทึก...';
     try {
-      const j = await api('oil', {
-        member_id: cur.oil ? cur.oil.member_id : '',
-        name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value,
-        old_kg: oldKg, bags: $('oil-bags').value
-      });
-      j._kind = 'oil'; window._lastTxn = j; sumCache = null;
+      const j = await api('oil', { member_id: cur.oil ? cur.oil.member_id : '', name: $('oil-name').value, address: $('oil-addr').value, phone: $('oil-tel').value, old_kg: oldKg, bags: $('oil-bags').value });
+      window._lastOil = j; sumCache = null;
       const nC = PRN.copiesOil || 2;
       showRes('✅', 'บันทึกแลกน้ำมันแล้ว', `<div><b>${esc(j.name)}</b>${j.member_id ? ` <span class="pill am">${esc(j.member_id)}</span>` : ''}</div>
         <div class="trow" style="margin-top:8px"><span>น้ำมันเก่าวันนี้</span><b>${fm(j.old_kg)} กก.</b></div>
         <div class="trow"><span>รับน้ำมันใหม่</span><b class="ok">${j.bags} ถุง (${fmt(j.new_kg)} กก.)</b></div>
         ${j.is_member ? `<div class="trow"><span>เศษฝากคงเหลือ</span><b>${fm(j.carry_after_kg)} กก.</b></div>` : ''}
-        ${PRN.on ? `<div class="btns2"><button class="btn amber" onclick="printLast(false)">🖨️ พิมพ์ (${nC} ใบ)</button><button class="btn alt" onclick="printLast(true)">📄 พิมพ์ A4</button></div>` : ''}
+        ${PRN.on ? `<div class="btns2"><button class="btn amber" onclick="printLastOil(false)">🖨️ พิมพ์ (${nC} ใบ)</button><button class="btn alt" onclick="printLastOil(true)">📄 พิมพ์ A4</button></div>` : ''}
         <button class="btn ghost" onclick="closeRes()">ปิดหน้าต่าง</button>`, 0);
       ['oil-old', 'oil-bags'].forEach(i => $(i).value = '');
       if (cur.oil) { cur.oilCarry = Number(j.carry_after_kg || 0); $('oil-mem').querySelector('.bal').textContent = fm(cur.oilCarry) + ' กก.'; }
@@ -1662,28 +1385,19 @@ document.addEventListener('keydown', e => {
   else if (e.target.id === 'hs-key') { e.preventDefault(); loadMemHist(); }
 });
 
-// ---------- เข้าร่วมกิจกรรม ----------
+// ---------- 3. เข้าร่วมกิจกรรม ----------
 function fillActs(list) {
-  ACTS = list || [];
-  const sel = $('ev-sel'), keep = sel.value;
+  ACTS = list || []; const sel = $('ev-sel'), keep = sel.value;
   sel.innerHTML = ACTS.length ? ACTS.map(a => `<option>${esc(a)}</option>`).join('') : '<option value="">(ยังไม่มีกิจกรรม เพิ่มด้านล่าง)</option>';
-  if (ACTS.includes(keep)) sel.value = keep;
-  loadEvList();
+  if (ACTS.includes(keep)) sel.value = keep; loadEvList();
 }
 function addAct() {
-  run(async () => {
-    const j = await api('addActivity', { name: $('ev-new').value });
-    $('ev-new').value = ''; fillActs(j.activities); $('ev-sel').value = j.activities[j.activities.length - 1];
-    loadEvList(); toast('เพิ่มกิจกรรมแล้ว');
-  });
+  run(async () => { const j = await api('addActivity', { name: $('ev-new').value }); $('ev-new').value = ''; fillActs(j.activities); $('ev-sel').value = j.activities[j.activities.length - 1]; loadEvList(); toast('เพิ่มกิจกรรมแล้ว'); });
 }
 async function doCheckin(key) {
   const ev = $('ev-sel').value; if (!ev) throw new Error('กรุณาเลือกหรือเพิ่มกิจกรรมก่อน');
-  const j = await api('checkin', { event_name: ev, member_id: key });
-  sumCache = null;
-  const when = `${thDate(j.date)} เวลา ${j.time}`;
-  const cont = $('ev-cont').checked;
-  const cb = () => { if (cont) scanEvent(); };
+  const j = await api('checkin', { event_name: ev, member_id: key }); sumCache = null;
+  const when = `${thDate(j.date)} เวลา ${j.time}`, cont = $('ev-cont').checked, cb = () => { if (cont) scanEvent(); };
   const tag = `<div class="mu">${esc(j.member_id)} · ${esc((PJ[j.project] || {}).short || '')}</div>`;
   if (j.duplicate) showRes('⚠️', j.name, `${tag}<div class="warn" style="font-weight:700">เช็คอินไปแล้ววันนี้</div><div class="mu">${esc(j.event_name)}</div><div>${when}</div><button class="btn ghost" onclick="closeRes()">ปิด</button>`, cont ? 2200 : 0, cb, j.photo);
   else showRes('✅', j.name, `${tag}<div class="ok" style="font-weight:700">เข้าร่วมกิจกรรมสำเร็จ</div><div class="mu">${esc(j.event_name)}</div><div class="big">${when}</div><button class="btn ghost" onclick="closeRes()">ปิด</button>`, cont ? 2200 : 0, cb, j.photo);
@@ -1693,13 +1407,11 @@ function scanEvent() { run(async () => { await doCheckin(await scanId()); }); }
 function manualEvent() { run(async () => { const k = await resolveKey($('ev-key').value); await doCheckin(k); $('ev-key').value = ''; }); }
 async function loadEvList() {
   const ev = $('ev-sel').value; if (!ev || !S.url) { $('ev-list').textContent = 'เลือกกิจกรรมเพื่อดูรายชื่อ'; return; }
-  try {
-    const j = await api('history', { type: 'events', event_name: ev });
-    $('ev-list').innerHTML = (j.total ? `<div class="mu" style="margin-bottom:6px">ทั้งหมด ${j.total} ครั้ง</div>` : '') + table(j.headers, j.rows.slice(0, 20), ['date', 'time', 'member_id', 'name']);
-  } catch (e) { $('ev-list').textContent = e.message; }
+  try { const j = await api('history', { type: 'events', event_name: ev }); $('ev-list').innerHTML = (j.total ? `<div class="mu" style="margin-bottom:6px">ทั้งหมด ${j.total} ครั้ง</div>` : '') + table(j.headers, j.rows.slice(0, 20), ['date', 'time', 'member_id', 'name']); }
+  catch (e) { $('ev-list').textContent = e.message; }
 }
 
-// ---------- สมาชิก ----------
+// ---------- 4. สมาชิก ----------
 const photos = {};
 function pickPhoto(inp, prevId) {
   const f = inp.files[0]; if (!f) return;
@@ -1708,29 +1420,21 @@ function pickPhoto(inp, prevId) {
     const s = 400, k = Math.min(1, s / Math.max(img.width, img.height));
     const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    photos[prevId] = c.toDataURL('image/jpeg', 0.8);
-    const p = $(prevId); p.src = photos[prevId]; p.style.display = 'inline-block';
-    URL.revokeObjectURL(url);
+    photos[prevId] = c.toDataURL('image/jpeg', 0.8); const p = $(prevId); p.src = photos[prevId]; p.style.display = 'inline-block'; URL.revokeObjectURL(url);
   };
-  img.onerror = () => toast('เปิดรูปไม่ได้', true);
-  img.src = url; inp.value = '';
+  img.onerror = () => toast('เปิดรูปไม่ได้', true); img.src = url; inp.value = '';
 }
 function registerMember() {
   run(async () => {
     const kids = proj === 'kids';
-    const j = await api('register', {
-      project: proj, name: $('m-name').value, guardian: kids ? $('m-guard').value : '', address: kids ? '' : $('m-addr').value,
-      phone: $('m-tel').value, member_code: $('m-code').value, account_no: $('m-acc').value, photo: kids ? '' : (photos['m-prev'] || '')
-    });
+    const j = await api('register', { project: proj, name: $('m-name').value, guardian: kids ? $('m-guard').value : '', address: kids ? '' : $('m-addr').value, phone: $('m-tel').value, member_code: $('m-code').value, account_no: $('m-acc').value, photo: kids ? '' : (photos['m-prev'] || '') });
     const m = j.member, id = m.member_id;
     MEMBERS.push({ member_id: m.member_id, member_code: m.member_code, project: m.project, name: m.name, guardian: m.guardian, status: m.status });
     try { localStorage.setItem('cache_members', JSON.stringify(MEMBERS)); } catch (e) {}
-    sumCache = null;
-    ['m-name', 'm-guard', 'm-addr', 'm-tel', 'm-code', 'm-acc'].forEach(i => $(i).value = '');
+    sumCache = null; ['m-name', 'm-guard', 'm-addr', 'm-tel', 'm-code', 'm-acc'].forEach(i => $(i).value = '');
     delete photos['m-prev']; $('m-prev').style.display = 'none';
-    let qr = '';
-    try { qr = `<div class="qbox"><img src="${qrImg(id)}" alt="QR ${esc(id)}"></div>`; } catch (e) { qr = `<p class="warn">${esc(e.message)}</p>`; }
-    $('m-result').innerHTML = `<div class="mem"><b>${esc(m.name)}</b><div>เลขบัญชี <b>${esc(id)}</b></div>${m.guardian ? `<div class="mu">ผู้ปกครอง ${esc(m.guardian)}</div>` : ''}${qr}<button class="btn" id="m-printone">🖨️ พิมพ์ QR คนนี้</button></div>`;
+    let qr = ''; try { qr = `<div class="qbox"><img src="${qrImg(id)}" alt="QR ${esc(id)}"></div>`; } catch (e) {}
+    $('m-result').innerHTML = `<div class="mem"><b>${esc(m.name)}</b><div>เลขบัญชี <b>${esc(id)}</b></div>${qr}<button class="btn" id="m-printone">🖨️ พิมพ์ QR คนนี้</button></div>`;
     $('m-printone').onclick = () => run(async () => showPrint([m], 'QR ของ ' + m.name));
     toast('ลงทะเบียนแล้ว เลขบัญชี ' + id);
   });
@@ -1756,8 +1460,8 @@ function editSave() {
 }
 function editPrintQr() { run(async () => { if (!cur.edit) throw new Error('กรุณาค้นหาสมาชิกก่อน'); showPrint([cur.edit], 'QR ของ ' + cur.edit.name); }); }
 
-// ---------- ตาราง / กราฟ SVG / ดาวน์โหลด PNG & PDF ----------
-const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', round_diff: 'ปัดเศษ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', bags: 'ถุง', carry_after_kg: 'เศษคงเหลือ (กก.)', event_name: 'กิจกรรม', created_at: 'วันที่สมัคร', status: 'สถานะ', source: 'ที่มา', batch: 'ชุดนำเข้า' };
+// ---------- 5. กราฟ SVG / ดาวน์โหลด PNG & PDF / รายงาน ----------
+const HN = { timestamp: 'เวลาบันทึก', date: 'วันที่', month: 'เดือน', time: 'เวลา', project: 'โครงการ', member_id: 'เลขบัญชี', member_code: 'รหัสสมาชิก', name: 'ชื่อ', guardian: 'ผู้ปกครอง', address: 'ที่อยู่', phone: 'โทร', deposit_baht: 'ฝาก (บาท)', weight_kg: 'น้ำหนัก (กก.)', withdraw_baht: 'ถอน (บาท)', balance_after: 'คงเหลือ', staff: 'ผู้บันทึก', old_oil_kg: 'น้ำมันเก่า (กก.)', new_oil_kg: 'น้ำมันใหม่ (กก.)', bags: 'ถุง', carry_after_kg: 'เศษคงเหลือ', event_name: 'กิจกรรม', created_at: 'วันที่บันทึก', status: 'สถานะ', source: 'ที่มา', category: 'หมวด', item: 'รายการ', note: 'หมายเหตุ', log_id: 'รหัสรอบ' };
 function table(headers, rows, only) {
   if (!rows.length) return '<div class="mu">ยังไม่มีข้อมูล</div>';
   const idx = headers.map((h, i) => i).filter(i => !only || only.includes(headers[i]));
@@ -1765,19 +1469,15 @@ function table(headers, rows, only) {
     rows.map(r => '<tr>' + idx.map(i => `<td>${esc(headers[i] === 'project' ? ((PJ[r[i]] || {}).short || r[i]) : r[i])}</td>`).join('') + '</tr>').join('') + '</table>';
 }
 function csvCell(v) { v = String(v == null ? '' : v); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-function saveBlob(name, blob) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
+function saveBlob(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 function downloadCsv(name, aoa) { saveBlob(name + '.csv', new Blob(['\uFEFF' + aoa.map(r => r.map(csvCell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' })); }
 function downloadXlsx(name, sheets) {
-  if (!window.XLSX) throw new Error('ยังโหลดตัวสร้างไฟล์ Excel ไม่ได้ ลองดาวน์โหลดเป็น CSV แทน');
+  if (!window.XLSX) throw new Error('ยังโหลดตัวสร้างไฟล์ Excel ไม่ได้');
   const wb = XLSX.utils.book_new();
   Object.keys(sheets).forEach(n => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheets[n]), n.slice(0, 31)));
   XLSX.writeFile(wb, name + '.xlsx');
 }
 
-// สร้างกราฟแท่งคู่ SVG (ใช้ได้ทั้งธนาคารขยะ และ น้ำมัน)
 function svgBarChart(items, c1, c2, l1, l2) {
   if (!items.length) return '<div class="mu" style="padding:16px 0;text-align:center">ยังไม่มีข้อมูลรายเดือน</div>';
   const max = Math.max(10, ...items.map(x => Math.max(x.v1 || 0, x.v2 || 0)));
@@ -1791,8 +1491,7 @@ function svgBarChart(items, c1, c2, l1, l2) {
             <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">${lbl}</text>`;
   }
   items.forEach((d, i) => {
-    const cx = padL + step * i + step / 2;
-    const h1 = (d.v1 / max) * pH, h2 = (d.v2 / max) * pH;
+    const cx = padL + step * i + step / 2, h1 = (d.v1 / max) * pH, h2 = (d.v2 / max) * pH;
     out += `<g>
       <rect x="${cx - bw - 1.5}" y="${padT + pH - h1}" width="${bw}" height="${Math.max(1, h1)}" rx="4" fill="${c1}"><title>${esc(d.label)}: ${esc(l1)} ${fmt(d.v1)}</title></rect>
       <rect x="${cx + 1.5}" y="${padT + pH - h2}" width="${bw}" height="${Math.max(0, h2)}" rx="4" fill="${c2}"><title>${esc(d.label)}: ${esc(l2)} ${fmt(d.v2)}</title></rect>
@@ -1802,97 +1501,79 @@ function svgBarChart(items, c1, c2, l1, l2) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:${W}px;height:auto;display:block">${out}</svg>`;
 }
 
-const CAT_COLORS = ['#16a34a', '#2563eb', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#64748b'];
-function svgDonutChart(cats) {
-  if (!cats || !cats.length) return '<div class="mu" style="padding:16px 0;text-align:center">ยังไม่มีข้อมูลการรับซื้อแบบแยกประเภทขยะ</div>';
-  const top = cats.slice(0, 6);
-  const rest = cats.slice(6);
-  if (rest.length) top.push({ category: 'หมวดอื่นๆ', kg: rest.reduce((a, x) => a + x.kg, 0), baht: rest.reduce((a, x) => a + x.baht, 0) });
-  const total = Math.max(1, top.reduce((a, x) => a + x.baht, 0));
-  const R = 58, C = 2 * Math.PI * R;
-  let off = 0, segs = '';
+const CAT_COLORS = ['#16a34a', '#0891b2', '#d97706', '#2563eb', '#7c3aed', '#db2777', '#64748b'];
+function svgWasteDonut(cats) {
+  if (!cats || !cats.length) return '<div class="mu" style="padding:16px 0;text-align:center">ยังไม่มีข้อมูลน้ำหนักขยะประจำรอบ (บันทึกได้ที่แท็บ ขยะ &gt; น้ำหนักขยะประจำรอบ)</div>';
+  const top = cats.slice(0, 7);
+  const total = Math.max(0.01, top.reduce((a, x) => a + x.kg, 0));
+  const R = 58, C = 2 * Math.PI * R; let off = 0, segs = '';
   top.forEach((c, i) => {
-    const col = CAT_COLORS[i % CAT_COLORS.length], len = (c.baht / total) * C;
-    segs += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${esc(c.category)}: ${fmt(c.baht)} บาท (${fmt(c.kg)} กก.)</title></circle>`;
+    const col = CAT_COLORS[i % CAT_COLORS.length], len = (c.kg / total) * C;
+    segs += `<circle cx="80" cy="80" r="${R}" fill="none" stroke="${col}" stroke-width="22" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"><title>${esc(c.category)}: ${fmt(c.kg)} กก.</title></circle>`;
     off += len;
   });
   const leg = top.map((c, i) => {
-    const col = CAT_COLORS[i % CAT_COLORS.length], pct = Math.round(c.baht * 100 / total);
-    return `<div><div style="display:flex;justify-content:space-between;font-size:13px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px"></i><b>${esc(c.category)}</b></span><span class="mu">${fmt(c.kg)} กก. · <b style="color:var(--tx)">${pct}%</b></span></div>
+    const col = CAT_COLORS[i % CAT_COLORS.length], pct = Math.round(c.kg * 100 / total);
+    return `<div><div style="display:flex;justify-content:space-between;font-size:13px"><span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:6px"></i><b>${esc(c.category)}</b></span><span><b>${fmt(c.kg)} กก.</b> <span class="mu">(${pct}%)</span></span></div>
       <div class="cat-bar-bg"><div class="cat-bar-fg" style="width:${pct}%;background:${col}"></div></div></div>`;
   }).join('');
-  // สร้าง SVG รวมทั้งโดนัทและคำอธิบายไว้ในภาพเดียวสำหรับดาวน์โหลด PNG
-  const W = 480, H = Math.max(180, top.length * 26 + 24);
-  let svgLeg = '';
+  const W = 480, H = Math.max(180, top.length * 26 + 24); let svgLeg = '';
   top.forEach((c, i) => {
-    const col = CAT_COLORS[i % CAT_COLORS.length], pct = Math.round(c.baht * 100 / total), y = 26 + i * 26;
+    const col = CAT_COLORS[i % CAT_COLORS.length], pct = Math.round(c.kg * 100 / total), y = 26 + i * 26;
     svgLeg += `<rect x="180" y="${y - 10}" width="12" height="12" rx="3" fill="${col}"/>
-      <text x="198" y="${y}" font-size="13" fill="#0f172a" font-family="Noto Sans Thai,sans-serif">${esc(c.category)} — ${fmt(c.baht)} ฿ (${fmt(c.kg)} กก. / ${pct}%)</text>`;
+      <text x="198" y="${y}" font-size="13" fill="#0f172a" font-family="Noto Sans Thai,sans-serif">${esc(c.category)} — ${fmt(c.kg)} กก. (${pct}%)</text>`;
   });
   const fullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="display:none">${segs}
     <text x="80" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Noto Sans Thai,sans-serif">${fmt(total)}</text>
-    <text x="80" y="94" text-anchor="middle" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">บาท</text>${svgLeg}</svg>`;
+    <text x="80" y="94" text-anchor="middle" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">กก.</text>${svgLeg}</svg>`;
   return `<div class="donut-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" style="flex:none">${segs}
     <text x="80" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a" font-family="Noto Sans Thai,sans-serif">${fmt(total)}</text>
-    <text x="80" y="94" text-anchor="middle" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">บาท</text></svg><div class="cat-leg">${leg}</div></div>${fullSvg}`;
+    <text x="80" y="94" text-anchor="middle" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">กก.</text></svg><div class="cat-leg">${leg}</div></div>${fullSvg}`;
 }
 
 function svgEventsChart(evObj) {
   const keys = Object.keys(evObj || {}).sort((a, b) => evObj[b] - evObj[a]);
   if (!keys.length) return '<div class="mu" style="padding:12px 0;text-align:center">ยังไม่มีข้อมูลผู้เข้าร่วมกิจกรรม</div>';
-  const max = Math.max(1, ...keys.map(k => evObj[k]));
-  const W = 500, rowH = 38, H = keys.length * rowH + 16;
+  const max = Math.max(1, ...keys.map(k => evObj[k])), W = 500, rowH = 38, H = keys.length * rowH + 16;
   let out = '';
   keys.forEach((k, i) => {
     const v = evObj[k], y = 14 + i * rowH, col = CAT_COLORS[i % CAT_COLORS.length], bw = Math.max(8, (v / max) * (W - 30));
     out += `<text x="6" y="${y + 10}" font-size="13" font-weight="600" fill="#0f172a" font-family="Noto Sans Thai,sans-serif">${esc(k)}</text>
       <text x="${W - 6}" y="${y + 10}" text-anchor="end" font-size="13" font-weight="700" fill="${col}" font-family="Noto Sans Thai,sans-serif">${fmt(v)} ครั้ง</text>
-      <rect x="6" y="${y + 16}" width="${W - 12}" height="10" rx="5" fill="#e2e8f0"/>
-      <rect x="6" y="${y + 16}" width="${bw}" height="10" rx="5" fill="${col}"/>`;
+      <rect x="6" y="${y + 16}" width="${W - 12}" height="10" rx="5" fill="#e2e8f0"/><rect x="6" y="${y + 16}" width="${bw}" height="10" rx="5" fill="${col}"/>`;
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:${W}px;height:auto;display:block">${out}</svg>`;
 }
 
-// ดาวน์โหลดกราฟใดก็ได้เป็นไฟล์รูป PNG พื้นหลังสีขาว ความละเอียด 2x พร้อมหัวข้อ
 function downloadChartPng(containerId, title, subtitle) {
   run(async () => {
     const wrap = $(containerId); if (!wrap) throw new Error('ไม่พบกราฟ');
     const svgs = wrap.querySelectorAll('svg');
     const svg = svgs.length > 1 ? svgs[svgs.length - 1] : svgs[0];
     if (!svg) throw new Error('ยังไม่มีข้อมูลกราฟให้บันทึก');
-    const clone = svg.cloneNode(true);
-    clone.style.display = 'block';
+    const clone = svg.cloneNode(true); clone.style.display = 'block';
     const vb = (clone.getAttribute('viewBox') || '0 0 500 200').split(/\s+/).map(Number);
     const sw = vb[2] || 500, sh = vb[3] || 200;
     clone.setAttribute('width', sw); clone.setAttribute('height', sh);
-    const xml = new XMLSerializer().serializeToString(clone);
-    const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' }));
     const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
     const scale = 2, pad = 28, headH = 62;
-    const cv = document.createElement('canvas');
-    cv.width = (sw + pad * 2) * scale; cv.height = (sh + headH + pad * 2) * scale;
+    const cv = document.createElement('canvas'); cv.width = (sw + pad * 2) * scale; cv.height = (sh + headH + pad * 2) * scale;
     const g = cv.getContext('2d'); g.scale(scale, scale);
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, sw + pad * 2, sh + headH + pad * 2);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, sw + pad * 2, sh + headH + pad * 2);
     g.fillStyle = '#15803d'; g.fillRect(0, 0, sw + pad * 2, 6);
     g.fillStyle = '#0f172a'; g.font = 'bold 18px ' + FONT; g.fillText('อบต.เปลี่ยน — ' + title, pad, 34);
     g.fillStyle = '#64748b'; g.font = '13px ' + FONT; g.fillText(subtitle || ('ข้อมูล ณ วันที่ ' + thDate(todayStr())), pad, 56);
-    g.drawImage(img, pad, headH + pad / 2, sw, sh);
-    URL.revokeObjectURL(url);
-    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-    saveBlob('กราฟ-' + title.replace(/[\\/:*?"<>|\s]+/g, '-') + '-' + todayStr() + '.png', blob);
+    g.drawImage(img, pad, headH + pad / 2, sw, sh); URL.revokeObjectURL(url);
+    saveBlob('กราฟ-' + title.replace(/[\\/:*?"<>|\s]+/g, '-') + '-' + todayStr() + '.png', await new Promise(r => cv.toBlob(r, 'image/png')));
     toast('บันทึกรูปกราฟ PNG แล้ว');
   });
 }
 
-// ---------- ภาพรวม & กราฟ ----------
-let sumBankFilter = 'all';
+let sumBankFilter = 'all', sumWasteFilter = 'all';
 function loadSummary(force) {
   if (sumCache && !force) { renderSummary(sumCache); return; }
-  run(async () => {
-    const s = await api('summary');
-    sumCache = s;
-    renderSummary(s);
-  });
+  run(async () => { sumCache = await api('summary'); renderSummary(sumCache); });
 }
 function mergeBankMonths(s, filter) {
   const m = {};
@@ -1901,8 +1582,7 @@ function mergeBankMonths(s, filter) {
     const bm = (s.bank[k] || {}).months || {};
     Object.keys(bm).forEach(mk => {
       if (!m[mk]) m[mk] = { deposit: 0, withdraw: 0 };
-      m[mk].deposit += Number(bm[mk].deposit || 0);
-      m[mk].withdraw += Number(bm[mk].withdraw || 0);
+      m[mk].deposit += Number(bm[mk].deposit || 0); m[mk].withdraw += Number(bm[mk].withdraw || 0);
     });
   });
   return Object.keys(m).sort().slice(-12).map(mk => ({ label: thMonth(mk), v1: Math.round(m[mk].deposit * 100) / 100, v2: Math.round(m[mk].withdraw * 100) / 100 }));
@@ -1911,31 +1591,34 @@ function renderSummary(s) {
   const totMem = Object.keys(PJ).reduce((a, k) => a + (s.members[k] || 0), 0);
   const totBal = Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).balance || 0), 0);
   const totEv = Object.values(s.events || {}).reduce((a, v) => a + v, 0);
+  const wAll = (s.waste && s.waste.all) || { total_kg: 0, categories: [] };
+  const wView = (s.waste && s.waste[sumWasteFilter]) || wAll;
   const bankItems = mergeBankMonths(s, sumBankFilter);
   const oilM = (s.oil || {}).months || {};
-  const oilItems = Object.keys(oilM).sort().slice(-12).map(mk => {
-    const v = oilM[mk];
-    return typeof v === 'object' ? { label: thMonth(mk), v1: v.old_kg || 0, v2: v.bags || v.new_kg || 0 } : { label: thMonth(mk), v1: v || 0, v2: 0 };
-  });
+  const oilItems = Object.keys(oilM).sort().slice(-12).map(mk => { const v = oilM[mk]; return typeof v === 'object' ? { label: thMonth(mk), v1: v.old_kg || 0, v2: v.bags || v.new_kg || 0 } : { label: thMonth(mk), v1: v || 0, v2: 0 }; });
 
   const pjCards = Object.keys(PJ).map(k => {
-    const b = s.bank[k] || { deposit: 0, withdraw: 0, balance: 0, kg: 0 };
+    const b = s.bank[k] || { deposit: 0, withdraw: 0, balance: 0 };
+    const wk = (s.waste && s.waste[k] && s.waste[k].total_kg) || 0;
     return `<div class="card" style="margin-bottom:0">
       <h2 style="font-size:15px">${esc(PJ[k].name)} <span class="pill ${k === 'kids' ? '' : 'g'}">${s.members[k] || 0} คน</span></h2>
       <div class="grid">
         <div class="stat"><div class="v">${fmt(b.deposit)}</div><div class="l">ฝากรวม (บาท)</div></div>
         <div class="stat"><div class="v am">${fmt(b.withdraw)}</div><div class="l">ถอนรวม (บาท)</div></div>
-        <div class="stat"><div class="v">${fmt(b.kg)}</div><div class="l">ขยะรวม (กก.) *</div></div>
+        <div class="stat"><div class="v">${fmt(wk)}</div><div class="l">น้ำหนักขยะ (กก.)</div></div>
         <div class="stat"><div class="v">${fmt(b.balance)}</div><div class="l">คงเหลือ (บาท)</div></div>
       </div>
     </div>`;
   }).join('');
 
+  const catDetails = (wView.categories || []).map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b> (${(c.items || []).length} รายการ)</span><b class="ok">${fmt(c.kg)} กก.</b></summary>
+    <div style="margin-top:6px">${(c.items || []).map(it => `<div class="trow"><span>${esc(it.item)}</span><b>${fmt(it.kg)} กก.</b></div>`).join('')}</div></details>`).join('');
+
   $('sum').innerHTML = `
     <div class="grid4" style="margin-bottom:14px">
       <div class="stat"><div class="v">${fmt(totMem)}</div><div class="l">สมาชิกทั้งหมด (คน)</div></div>
       <div class="stat"><div class="v">${fmt(totBal)}</div><div class="l">ยอดสะสมคงเหลือ (฿)</div></div>
-      <div class="stat"><div class="v am">${fmt((s.oil || {}).old_kg)}</div><div class="l">น้ำมันเก่าสะสม (กก.)</div></div>
+      <div class="stat"><div class="v">${fmt(wAll.total_kg)}</div><div class="l">น้ำหนักขยะรวม (กก.)</div></div>
       <div class="stat"><div class="v bl">${fmt(totEv)}</div><div class="l">เช็คอินกิจกรรม (ครั้ง)</div></div>
     </div>
     <div class="charts2" style="margin-bottom:14px">${pjCards}</div>
@@ -1947,7 +1630,7 @@ function renderSummary(s) {
           <div class="legend" style="margin-top:4px"><span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span></div>
         </div>
         <div style="display:flex;gap:6px;align-items:center">
-          <select id="sum-bf" style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumBankFilter=this.value;renderSummary(sumCache)">
+          <select style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumBankFilter=this.value;renderSummary(sumCache)">
             <option value="all"${sumBankFilter === 'all' ? ' selected' : ''}>ทุกโครงการ</option>
             <option value="community"${sumBankFilter === 'community' ? ' selected' : ''}>เฉพาะชุมชน</option>
             <option value="kids"${sumBankFilter === 'kids' ? ' selected' : ''}>เฉพาะหนูน้อย</option>
@@ -1958,15 +1641,23 @@ function renderSummary(s) {
       <div id="c-bank" class="chart-box">${svgBarChart(bankItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')}</div>
     </div>
 
-    <div class="charts2">
-      <div class="card">
-        <div class="chart-head">
-          <h2 style="margin:0">2. สัดส่วนขยะแยกตามประเภท</h2>
-          <button class="btn alt xs" onclick="downloadChartPng('c-cat','สัดส่วนประเภทขยะ')">🖼️ รูป PNG</button>
+    <div class="card">
+      <div class="chart-head">
+        <div><h2 style="margin:0">2. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2></div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumWasteFilter=this.value;renderSummary(sumCache)">
+            <option value="all"${sumWasteFilter === 'all' ? ' selected' : ''}>ทุกโครงการ</option>
+            <option value="community"${sumWasteFilter === 'community' ? ' selected' : ''}>เฉพาะชุมชน</option>
+            <option value="kids"${sumWasteFilter === 'kids' ? ' selected' : ''}>เฉพาะหนูน้อย</option>
+          </select>
+          <button class="btn alt xs" onclick="downloadChartPng('c-cat','น้ำหนักขยะแยกตามหมวดหมู่')">🖼️ รูป PNG</button>
         </div>
-        <div id="c-cat">${svgDonutChart(s.categories)}</div>
       </div>
+      <div id="c-cat">${svgWasteDonut(wView.categories)}</div>
+      ${catDetails ? `<div style="margin-top:10px">${catDetails}</div>` : ''}
+    </div>
 
+    <div class="charts2">
       <div class="card">
         <div class="chart-head">
           <div>
@@ -1977,29 +1668,23 @@ function renderSummary(s) {
         </div>
         <div id="c-oil" class="chart-box">${svgBarChart(oilItems, '#d97706', '#16a34a', 'น้ำมันเก่า กก.', 'น้ำมันใหม่ ถุง')}</div>
       </div>
-    </div>
-
-    <div class="card">
-      <div class="chart-head">
-        <h2 style="margin:0">4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>
-        <button class="btn alt xs" onclick="downloadChartPng('c-ev','ผู้เข้าร่วมกิจกรรม')">🖼️ รูป PNG</button>
+      <div class="card">
+        <div class="chart-head">
+          <h2 style="margin:0">4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('c-ev','ผู้เข้าร่วมกิจกรรม')">🖼️ รูป PNG</button>
+        </div>
+        <div id="c-ev" class="chart-box">${svgEventsChart(s.events)}</div>
       </div>
-      <div id="c-ev" class="chart-box">${svgEventsChart(s.events)}</div>
     </div>`;
 }
 
 function printSummaryPdf() {
   run(async () => {
     if (!sumCache) await loadSummary(true);
-    if (!sumCache) throw new Error('ยังไม่มีข้อมูลสรุป');
-    const s = sumCache;
-    const totMem = Object.keys(PJ).reduce((a, k) => a + (s.members[k] || 0), 0);
+    const s = sumCache, totMem = Object.keys(PJ).reduce((a, k) => a + (s.members[k] || 0), 0);
     const totBal = Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).balance || 0), 0);
     const totEv = Object.values(s.events || {}).reduce((a, v) => a + v, 0);
-    const bankSvg = $('c-bank') ? $('c-bank').innerHTML : '';
-    const catSvg = $('c-cat') ? $('c-cat').innerHTML : '';
-    const oilSvg = $('c-oil') ? $('c-oil').innerHTML : '';
-    const evSvg = $('c-ev') ? $('c-ev').innerHTML : '';
+    const wAll = (s.waste && s.waste.all) || { total_kg: 0 };
     $('pv-grid').className = 'pdf-rep';
     $('pv-grid').innerHTML = `
       <div style="text-align:center;margin-bottom:14px">
@@ -2009,13 +1694,13 @@ function printSummaryPdf() {
       <div class="pdf-grid">
         <div class="stat"><div class="v">${fmt(totMem)} คน</div><div class="l">สมาชิกทั้งหมด (ชุมชน ${s.members.community || 0} / หนูน้อย ${s.members.kids || 0})</div></div>
         <div class="stat"><div class="v">${fm(totBal)} บาท</div><div class="l">ยอดสะสมคงเหลือรวม</div></div>
-        <div class="stat"><div class="v am">${fmt((s.oil || {}).old_kg)} กก.</div><div class="l">น้ำมันเก่าสะสม (แลกใหม่ ${fmt((s.oil || {}).new_kg)} กก.)</div></div>
+        <div class="stat"><div class="v">${fmt(wAll.total_kg)} กก.</div><div class="l">น้ำหนักขยะรวมทั้งหมด</div></div>
         <div class="stat"><div class="v bl">${fmt(totEv)} ครั้ง</div><div class="l">ผู้เข้าร่วมกิจกรรมทั้งหมด</div></div>
       </div>
-      <div class="pdf-card"><h2>1. ธนาคารขยะรายเดือน (เขียว = ฝาก / แดง = ถอน)</h2>${bankSvg}</div>
-      <div class="pdf-card"><h2>2. สัดส่วนขยะแยกตามประเภท</h2>${catSvg}</div>
-      <div class="pdf-card"><h2>3. น้ำมันเก่าแลกน้ำมันใหม่รายเดือน</h2>${oilSvg}</div>
-      <div class="pdf-card"><h2>4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>${evSvg}</div>`;
+      <div class="pdf-card"><h2>1. ธนาคารขยะรายเดือน</h2>${$('c-bank') ? $('c-bank').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>2. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2>${$('c-cat') ? $('c-cat').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>3. น้ำมันเก่าแลกน้ำมันใหม่</h2>${$('c-oil') ? $('c-oil').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>${$('c-ev') ? $('c-ev').innerHTML : ''}</div>`;
     $('pv-info').textContent = 'รายงานสรุปพร้อมกราฟ (A4) — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"';
     $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
   });
@@ -2024,7 +1709,7 @@ function printSummaryPdf() {
 function loadHist() {
   run(async () => {
     const j = await api('history', { type: $('h-type').value, member_id: $('h-key').value.trim() });
-    $('hist').innerHTML = `<div class="mu" style="margin-bottom:6px">พบ ${j.total} รายการ (แสดงล่าสุด 200 ดูทั้งหมดใน Google Sheets)</div>` + table(j.headers, j.rows);
+    $('hist').innerHTML = `<div class="mu" style="margin-bottom:6px">พบ ${j.total} รายการ (แสดงล่าสุด 200)</div>` + table(j.headers, j.rows);
   });
 }
 
@@ -2032,20 +1717,22 @@ function loadHist() {
 let lastReport = null;
 function fillReportWhat() {
   const sel = $('r-what'), keep = sel.value;
-  const opts = [['items:community', 'สรุปตามประเภทขยะ: ' + PJ.community.short], ['items:kids', 'สรุปตามประเภทขยะ: ' + PJ.kids.short], ['items:all', 'สรุปตามประเภทขยะ: รวมทั้งสองโครงการ'], ['bank:community', 'ยอดเงิน: ' + PJ.community.name], ['bank:kids', 'ยอดเงิน: ' + PJ.kids.name], ['bank:all', 'ยอดเงิน: รวมทั้งสองโครงการ'], ['oil:', 'น้ำมันเก่าแลกน้ำมันใหม่']]
+  const opts = [['waste:all', 'น้ำหนักขยะแยกหมวด: รวมทุกโครงการ'], ['waste:community', 'น้ำหนักขยะแยกหมวด: ' + PJ.community.short], ['waste:kids', 'น้ำหนักขยะแยกหมวด: ' + PJ.kids.short],
+    ['bank:community', 'ยอดเงิน: ' + PJ.community.name], ['bank:kids', 'ยอดเงิน: ' + PJ.kids.name], ['bank:all', 'ยอดเงิน: รวมทั้งสองโครงการ'], ['oil:', 'น้ำมันเก่าแลกน้ำมันใหม่']]
     .concat(ACTS.map(a => ['event:' + a, 'กิจกรรม: ' + a]));
   sel.innerHTML = opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
   if (keep && opts.some(o => o[0] === keep)) sel.value = keep;
+  $('r-monthwrap').hidden = sel.value.split(':')[0] !== 'waste';
   if (!$('r-year').options.length) fillYears([String(new Date().getFullYear())], String(new Date().getFullYear()));
 }
 function fillYears(years, sel) { $('r-year').innerHTML = years.map(y => `<option value="${y}">${thYear(y)}</option>`).join(''); $('r-year').value = sel; }
 const RCOLS = {
-  bank: [['sellers', 'ผู้ขาย'], ['tx', 'ครั้ง'], ['kg', 'กก.'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)'], ['net', 'สุทธิ (฿)'], ['balance_end', 'คงเหลือสิ้นงวด']],
+  bank: [['sellers', 'ผู้ขาย'], ['tx', 'ครั้ง'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)'], ['net', 'สุทธิ (฿)'], ['balance_end', 'คงเหลือสิ้นงวด']],
   oil: [['count', 'ครั้ง'], ['people', 'คน'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
   event: [['checkins', 'เช็คอิน'], ['people', 'คน'], ['days', 'วัน']]
 };
 const PCOLS = {
-  bank: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['tx', 'ครั้ง'], ['kg', 'กก.'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)']],
+  bank: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['tx', 'ครั้ง'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)']],
   oil: [['name', 'ชื่อ'], ['count', 'ครั้ง'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
   event: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['count', 'ครั้ง']]
 };
@@ -2053,15 +1740,15 @@ function loadReport() {
   run(async () => {
     const [kind, arg] = $('r-what').value.split(':');
     const q = { kind, year: $('r-year').value };
-    if (kind === 'bank' || kind === 'items') q.project = arg === 'all' ? '' : arg;
-    if (kind === 'items') q.month = $('r-month').value;
+    if (kind === 'bank' || kind === 'waste') q.project = arg === 'all' ? '' : arg;
+    if (kind === 'waste') q.month = $('r-month').value;
     if (kind === 'event') q.event_name = arg;
     const r = await api('report', q);
     lastReport = r; fillYears(r.years, r.year); renderReport(r);
   });
 }
 function renderReport(r) {
-  if (r.kind === 'items') return renderItemsReport(r);
+  if (r.kind === 'waste') return renderWasteReport(r);
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const head = first => '<tr><th>' + first + '</th>' + cols.map(c => `<th class="n">${c[1]}</th>`).join('') + '</tr>';
   const rowHtml = (label, o, cls) => `<tr class="${cls || ''}"><td>${label}</td>` + cols.map(c => `<td class="n">${fz(o[c[0]])}</td>`).join('') + '</tr>';
@@ -2070,15 +1757,13 @@ function renderReport(r) {
   const peopleT = r.people.length ? '<table><tr><th>#</th>' + pcols.map(c => `<th${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[1]}</th>`).join('') + '</tr>' +
     r.people.map((p, i) => `<tr><td>${i + 1}</td>` + pcols.map(c => `<td${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[0] === 'name' || c[0] === 'member_id' ? esc(p[c[0]]) : fz(p[c[0]])}</td>`).join('') + '</tr>').join('') + '</table>' : '<div class="mu">ยังไม่มีข้อมูลในปีนี้</div>';
   const tot = r.total;
-  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝากทั้งปี (฿)'], [tot.withdraw, 'ยอดถอนทั้งปี (฿)'], [tot.kg, 'น้ำหนักขยะ (กก.)'], [tot.sellers, 'ผู้ขาย (คน)']]
+  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝากทั้งปี (฿)'], [tot.withdraw, 'ยอดถอนทั้งปี (฿)'], [tot.sellers, 'ผู้ขาย (คน)'], [tot.tx, 'จำนวนครั้ง']]
     : r.kind === 'oil' ? [[tot.count, 'จำนวนครั้ง'], [tot.people, 'จำนวนคน'], [tot.old_kg, 'น้ำมันเก่า (กก.)'], [tot.new_kg, 'น้ำมันใหม่ (กก.)']]
     : [[tot.checkins, 'เช็คอิน (ครั้ง)'], [tot.people, 'จำนวนคน'], [tot.days, 'จำนวนวันที่จัด']];
   const chartItems = r.months.map(m => r.kind === 'bank' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.deposit, v2: m.withdraw }
-    : r.kind === 'oil' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.old_kg, v2: m.new_kg }
-    : { label: TH_M[+m.month.slice(5) - 1], v1: m.checkins, v2: m.people });
+    : r.kind === 'oil' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.old_kg, v2: m.new_kg } : { label: TH_M[+m.month.slice(5) - 1], v1: m.checkins, v2: m.people });
   const chartSvg = r.kind === 'bank' ? svgBarChart(chartItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')
-    : r.kind === 'oil' ? svgBarChart(chartItems, '#d97706', '#16a34a', 'น้ำมันเก่า', 'น้ำมันใหม่')
-    : svgBarChart(chartItems, '#2563eb', '#16a34a', 'เช็คอิน', 'จำนวนคน');
+    : r.kind === 'oil' ? svgBarChart(chartItems, '#d97706', '#16a34a', 'น้ำมันเก่า', 'น้ำมันใหม่') : svgBarChart(chartItems, '#2563eb', '#16a34a', 'เช็คอิน', 'คน');
 
   $('r-out').innerHTML = `
     <div class="card"><h2>${esc(r.title)}</h2><div class="mu">ปี ${thYear(r.year)}</div>
@@ -2094,39 +1779,35 @@ function renderReport(r) {
     <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>
     <div class="card"><h2>สรุปรายคน ปี ${+r.year + 543}</h2><div class="tw">${peopleT}</div></div>`;
 }
-function renderItemsReport(r) {
-  const t = r.total, scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
-  const tiles = [[t.sellers, 'ผู้มาขาย (คน)'], [t.tx, 'จำนวนครั้ง'], [t.kg, 'น้ำหนักรวม (กก.)'], [t.baht, 'ยอดซื้อรวม (฿)']];
-  const catRows = r.categories.map(c => `<details class="cat"><summary><span>${esc(c.category)}</span><span class="n">${fmt(c.kg)} กก.</span><span class="n">${fmt(c.baht)} ฿</span></summary>
-    <table><tr><th>รายการ</th><th class="n">กก.</th><th class="n">บาท</th><th class="n">ครั้ง</th></tr>${c.items.map(i => `<tr><td>${esc(i.seq ? i.seq + '. ' : '')}${esc(i.item)}</td><td class="n">${fmt(i.kg)}</td><td class="n">${fmt(i.baht)}</td><td class="n">${i.count}</td></tr>`).join('')}</table></details>`).join('');
-  const u = r.unspecified;
-  const unspec = (u.tx || u.baht) ? `<div class="trow" style="margin-top:8px"><span>ไม่ระบุประเภท (${u.tx} ครั้ง)</span><b>${u.kg ? fmt(u.kg) + ' กก. · ' : ''}${fmt(u.baht)} บาท</b></div>` : '';
-  const mHead = '<tr><th>เดือน</th><th class="n">ผู้ขาย</th><th class="n">ครั้ง</th><th class="n">กก.</th><th class="n">ยอดซื้อ (฿)</th></tr>';
-  const mRows = r.months.map(m => `<tr><td>${thMonth(m.month)}</td><td class="n">${fz(m.sellers)}</td><td class="n">${fz(m.tx)}</td><td class="n">${fz(m.kg)}</td><td class="n">${fz(m.baht)}</td></tr>`).join('');
+function renderWasteReport(r) {
+  const scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+  const catRows = r.categories.map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b></span><b class="ok">${fmt(c.kg)} กก.</b></summary>
+    <table><tr><th>รายการ</th><th class="n">น้ำหนัก (กก.)</th><th class="n">รอบ</th></tr>${c.items.map(i => `<tr><td>${esc(i.item)}</td><td class="n"><b>${fmt(i.kg)}</b></td><td class="n">${i.count}</td></tr>`).join('')}</table></details>`).join('');
+  const mRows = r.months.map(m => `<tr><td>${thMonth(m.month)}</td><td class="n">${fz(m.rounds)}</td><td class="n"><b>${fz(m.kg)}</b></td></tr>`).join('');
   $('r-out').innerHTML = `
-    <div class="card"><h2>${esc(r.title)}</h2><div class="mu">สรุปตามประเภทขยะ · ${esc(scopeTxt)}</div>
-      <div class="grid4" style="margin-top:10px">${tiles.map(x => `<div class="stat"><div class="v">${fmt(x[0])}</div><div class="l">${x[1]}</div></div>`).join('')}</div>
+    <div class="card"><h2>${esc(r.title)}</h2><div class="mu">${esc(scopeTxt)}</div>
+      <div class="grid" style="margin-top:10px">
+        <div class="stat"><div class="v">${fmt(r.total.kg)}</div><div class="l">น้ำหนักขยะรวม (กก.)</div></div>
+        <div class="stat"><div class="v bl">${fmt(r.total.rounds)}</div><div class="l">จำนวนรอบที่บันทึก</div></div>
+      </div>
       <div class="btns3" style="margin-top:8px">
         <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
         <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
-        <button class="btn alt xs" onclick="downloadChartPng('r-chart','ประเภทขยะ-${esc(r.title)}','${esc(scopeTxt)}')">🖼️ กราฟ PNG</button>
+        <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','${esc(scopeTxt)}')">🖼️ กราฟ PNG</button>
       </div>
     </div>
-    <div class="card"><h2>กราฟสัดส่วนตามประเภท (${esc(scopeTxt)})</h2><div id="r-chart">${svgDonutChart(r.categories)}</div></div>
-    <div class="card"><h2>รายละเอียดแต่ละประเภท</h2>${catRows || '<div class="mu">ยังไม่มีรายการ</div>'}${unspec}</div>
-    <div class="card"><h2>รายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table>${mHead}${mRows}</table></div></div>`;
-}
-function itemsArrays(r) {
-  const scope = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
-  const cat = [[r.title + ' · ' + scope], ['หมวด', 'ลำดับ', 'รายการ', 'น้ำหนัก (กก.)', 'ยอด (บาท)', 'ครั้ง']];
-  r.categories.forEach(c => { c.items.forEach(i => cat.push([c.category, i.seq || '', i.item, i.kg, i.baht, i.count])); cat.push([c.category + ' รวม', '', '', c.kg, c.baht, '']); });
-  if (r.unspecified.tx || r.unspecified.baht) cat.push(['ไม่ระบุประเภท', '', '', r.unspecified.kg, r.unspecified.baht, r.unspecified.tx]);
-  cat.push(['รวมทั้งหมด', '', '', r.total.kg, r.total.baht, r.total.tx]);
-  const head = ['ช่วง', 'ผู้ขาย (คน)', 'ครั้ง', 'น้ำหนัก (กก.)', 'ยอดซื้อ (บาท)'];
-  return { 'ตามประเภท': cat, 'รายเดือน': [head].concat(r.months.map(m => [thMonth(m.month), m.sellers, m.tx, m.kg, m.baht])), 'รายปี': [head].concat(r.yearly.map(y => [+y.year + 543, y.sellers, y.tx, y.kg, y.baht])) };
+    <div class="card"><h2>กราฟสัดส่วนน้ำหนักขยะ (${esc(scopeTxt)})</h2><div id="r-chart">${svgWasteDonut(r.categories)}</div></div>
+    <div class="card"><h2>รายละเอียดแต่ละหมวด</h2>${catRows || '<div class="mu">ยังไม่มีข้อมูลในช่วงนี้</div>'}</div>
+    <div class="card"><h2>น้ำหนักขยะรายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table><tr><th>เดือน</th><th class="n">รอบ</th><th class="n">น้ำหนัก (กก.)</th></tr>${mRows}</table></div></div>`;
 }
 function reportArrays(r) {
-  if (r.kind === 'items') return itemsArrays(r);
+  if (r.kind === 'waste') {
+    const scope = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+    const cat = [[r.title + ' · ' + scope], ['หมวด', 'รายการ', 'น้ำหนัก (กก.)', 'จำนวนรอบ']];
+    r.categories.forEach(c => { c.items.forEach(i => cat.push([c.category, i.item, i.kg, i.count])); cat.push([c.category + ' รวม', '', c.kg, '']); });
+    cat.push(['รวมทั้งหมด', '', r.total.kg, r.total.rounds]);
+    return { 'แยกตามหมวด': cat, 'รายเดือน': [['เดือน', 'จำนวนรอบ', 'น้ำหนัก (กก.)']].concat(r.months.map(m => [thMonth(m.month), m.rounds, m.kg])) };
+  }
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const hd = first => [first].concat(cols.map(c => c[1])), row = (l, o) => [l].concat(cols.map(c => o[c[0]]));
   return {
@@ -2140,8 +1821,7 @@ function exportReport(type) {
     if (!lastReport) throw new Error('ยังไม่มีรายงาน');
     const a = reportArrays(lastReport), name = 'รายงาน-' + lastReport.title.replace(/[\\/:*?"<>|]/g, '') + '-' + (+lastReport.year + 543);
     if (type === 'xlsx') downloadXlsx(name, a);
-    else if (lastReport.kind === 'items') downloadCsv(name, a['ตามประเภท'].concat([[], ['รายเดือน']], a['รายเดือน'], [[], ['รายปี']], a['รายปี']));
-    else downloadCsv(name, a['รายเดือน'].concat([[], ['รายปี']], a['รายปี'], [[], ['รายคน']], a['รายคน']));
+    else downloadCsv(name, Object.keys(a).reduce((acc, k) => acc.concat([[k]], a[k], [[]]), []));
   });
 }
 
@@ -2150,31 +1830,25 @@ let lastHist = null;
 function histScan() { run(async () => { $('hs-key').value = await scanId(); await loadMemHist(); }); }
 function loadMemHist() {
   return run(async () => {
-    const k = await resolveKey($('hs-key').value);
-    const j = await api('memberHistory', { key: k, project: proj });
+    const k = await resolveKey($('hs-key').value), j = await api('memberHistory', { key: k, project: proj });
     lastHist = j; const t = j.total;
     $('hs-out').innerHTML = `
       <div class="card">${memBox(j.member, j.balance)}
-        <div class="grid4" style="margin-top:10px">
+        <div class="grid" style="margin-top:10px">
           <div class="stat"><div class="v">${fmt(t.deposit)}</div><div class="l">ฝากรวม (฿)</div></div>
           <div class="stat"><div class="v am">${fmt(t.withdraw)}</div><div class="l">ถอนรวม (฿)</div></div>
-          <div class="stat"><div class="v">${fmt(t.kg)}</div><div class="l">น้ำหนัก (กก.)</div></div>
-          <div class="stat"><div class="v bl">${t.count}</div><div class="l">จำนวนรายการ</div></div>
         </div>
         <div class="btns2"><button class="btn alt" onclick="exportHist('xlsx')">⬇️ Excel</button><button class="btn alt" onclick="exportHist('csv')">⬇️ CSV</button></div>
       </div>
-      <div class="card"><h2>สรุปรายปี</h2><div class="tw">${j.years.length ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ครั้ง</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th><th class="n">กก.</th></tr>' + j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td><td class="n">${fz(y.kg)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
-      <div class="card"><h2>รายการทั้งหมด (${j.shown}/${t.count})</h2><div class="tw">${j.rows.length ? '<table><tr><th>วันที่</th><th class="n">ฝาก</th><th class="n">กก.</th><th class="n">ถอน</th><th>ที่มา</th></tr>' + j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.kg)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? '<span class="pill">ย้อนหลัง</span>' : ''}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>`;
+      <div class="card"><h2>สรุปรายปี</h2><div class="tw">${j.years.length ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ครั้ง</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th></tr>' + j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
+      <div class="card"><h2>รายการทั้งหมด (${j.shown}/${t.count})</h2><div class="tw">${j.rows.length ? '<table><tr><th>วันที่</th><th class="n">ฝาก</th><th class="n">ถอน</th><th>ที่มา</th></tr>' + j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? '<span class="pill">ย้อนหลัง</span>' : ''}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>`;
   });
 }
 function exportHist(type) {
   run(async () => {
     if (!lastHist) throw new Error('ยังไม่มีข้อมูล');
     const j = lastHist, m = j.member;
-    const a = {
-      'สรุปรายปี': [['ปี (พ.ศ.)', 'ครั้ง', 'ฝาก (บาท)', 'ถอน (บาท)', 'น้ำหนัก (กก.)']].concat(j.years.map(y => [+y.year + 543, y.count, y.deposit, y.withdraw, y.kg])),
-      'รายการ': [['วันที่', 'ฝาก (บาท)', 'น้ำหนัก (กก.)', 'ถอน (บาท)', 'ที่มา']].concat(j.rows.map(r => [r.date, r.deposit, r.kg, r.withdraw, r.source === 'import' ? 'ย้อนหลัง' : 'ระบบ']))
-    };
+    const a = { 'สรุปรายปี': [['ปี (พ.ศ.)', 'ครั้ง', 'ฝาก (บาท)', 'ถอน (บาท)']].concat(j.years.map(y => [+y.year + 543, y.count, y.deposit, y.withdraw])), 'รายการ': [['วันที่', 'ฝาก (บาท)', 'ถอน (บาท)', 'ที่มา']].concat(j.rows.map(r => [r.date, r.deposit, r.withdraw, r.source === 'import' ? 'ย้อนหลัง' : 'ระบบ'])) };
     const name = 'ประวัติ-' + m.member_id + '-' + m.name;
     if (type === 'xlsx') downloadXlsx(name, a); else downloadCsv(name, [[m.name, m.member_id]].concat([[]], a['สรุปรายปี'], [[]], a['รายการ']));
   });
@@ -2187,18 +1861,14 @@ const SYN = {
   name: ['ชื่อ-นามสกุล', 'ชื่อนามสกุล', 'ชื่อ', 'name'], guardian: ['ชื่อผู้ปกครอง(เด็ก)', 'ชื่อผู้ปกครอง', 'ผู้ปกครอง', 'guardian'],
   address: ['ที่อยู่', 'address'], phone: ['เบอร์โทร', 'โทร', 'เบอร์โทรศัพท์', 'phone', 'tel'],
   date: ['วันที่ขาย', 'วันที่', 'date'], deposit: ['ยอดฝาก(บาท)', 'ยอดฝาก', 'ยอดขาย(บาท)', 'ยอดขาย', 'จำนวนเงิน', 'deposit', 'depositbaht'],
-  weight: ['น้ำหนัก(กก.)', 'น้ำหนัก', 'weight', 'weightkg'], withdraw: ['ยอดถอน(บาท)', 'ยอดถอน', 'withdraw', 'withdrawbaht'],
-  seq: ['ลำดับ', 'เลขลำดับ', 'ลำดับที่', 'no', 'seq'], category: ['หมวด', 'หมวดหมู่', 'หมวดสินค้า', 'category'],
-  item: ['ชื่อสินค้า', 'รายการ', 'ชื่อรายการ', 'สินค้า', 'item'], unit: ['หน่วย', 'unit'],
-  price: ['ราคา/กก.(บาท)', 'ราคา/กก.', 'ราคาต่อกก.', 'ราคา(บาท)', 'ราคา', 'price'], status: ['สถานะ', 'status']
+  weight: ['น้ำหนัก(กก.)', 'น้ำหนัก', 'weight', 'weightkg'], withdraw: ['ยอดถอน(บาท)', 'ยอดถอน', 'withdraw', 'withdrawbaht']
 };
 const normH = s => String(s || '').toLowerCase().replace(/[\s_\-\.]/g, '').replace(/\(กก\)/g, '(กก.)');
 const NSYN = {}; Object.keys(SYN).forEach(k => SYN[k].forEach(s => { NSYN[normH(s)] = k; }));
-const KIND_FIELDS = { members: ['account_no', 'member_code', 'name', 'guardian', 'address', 'phone'], sales: ['account_no', 'member_code', 'date', 'deposit', 'weight', 'withdraw'], prices: ['seq', 'category', 'item', 'unit', 'price', 'status'] };
+const KIND_FIELDS = { members: ['account_no', 'member_code', 'name', 'guardian', 'address', 'phone'], sales: ['account_no', 'member_code', 'date', 'deposit', 'weight', 'withdraw'] };
 
 function parseCsv(text) {
-  const first = text.split(/\r?\n/)[0] || '';
-  const delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const first = text.split(/\r?\n/)[0] || '', delim = [',', ';', '\t'].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const c = text[i];
@@ -2239,7 +1909,6 @@ function mapRows(aoa, kind) {
   }
   if (hi < 0) throw new Error('ไม่พบแถวหัวคอลัมน์ ให้ใช้แม่แบบที่ดาวน์โหลดจากหน้านี้');
   if (kind === 'members' && !('name' in map)) throw new Error('ไม่พบคอลัมน์ "ชื่อ-นามสกุล"');
-  if (kind === 'prices') ['item', 'category', 'price'].forEach(k => { if (!(k in map)) throw new Error('ไม่พบคอลัมน์ที่จำเป็นในไฟล์ราคา'); });
   if (kind === 'sales') {
     if (!('date' in map)) throw new Error('ไม่พบคอลัมน์ "วันที่ขาย"');
     if (!('deposit' in map) && !('withdraw' in map)) throw new Error('ไม่พบคอลัมน์ "ยอดฝาก (บาท)"');
@@ -2264,8 +1933,7 @@ function impPick(kind, input) {
     try {
       const rows = mapRows(await readAoa(f), kind), project = $('im-proj').value;
       IMP[kind] = { rows, project, filename: f.name, fingerprint: fp(project + '|' + kind + '|' + JSON.stringify(rows)) };
-      const r = await api(kind === 'members' ? 'importMembers' : 'importSales', { project, rows, dry: true, filename: f.name });
-      renderImp(kind, r);
+      renderImp(kind, await api(kind === 'members' ? 'importMembers' : 'importSales', { project, rows, dry: true, filename: f.name }));
     } catch (e) { out.innerHTML = `<div class="errbox">${esc(e.message)}</div>`; IMP[kind] = null; if (e.message === 'ยกเลิก') throw e; }
   });
 }
@@ -2273,15 +1941,13 @@ function errList(errors, skipped) {
   const all = (errors || []).map(e => ({ row: e.row, msg: e.msg })).concat((skipped || []).map(e => ({ row: e.row, msg: e.msg })));
   if (!all.length) return '';
   return `<div class="errbox"><b>${errors.length ? `ผิดพลาด ${errors.length} แถว` : ''}${errors.length && skipped && skipped.length ? ' · ' : ''}${skipped && skipped.length ? `ข้าม ${skipped.length} แถว` : ''}</b><br>` +
-    all.slice(0, 60).map(e => `แถว ${e.row}: ${esc(e.msg)}`).join('<br>') + (all.length > 60 ? `<br>... และอีก ${all.length - 60} แถว` : '') + '</div>';
+    all.slice(0, 60).map(e => `แถว ${e.row}: ${esc(e.msg)}`).join('<br>') + '</div>';
 }
 function renderImp(kind, r) {
   const out = $(kind === 'members' ? 'im-mout' : 'im-sout'), hasErr = r.errors.length > 0;
   let html = `<div class="note" style="margin-top:10px"><b>ผลตรวจสอบ (ยังไม่ได้บันทึก)</b><br>แถวในไฟล์ ${r.total} · ถูกต้อง <b>${r.ok}</b> · ผิดพลาด <b class="${hasErr ? 'err' : ''}">${r.errors.length}</b>${r.skipped ? ` · ข้าม ${r.skipped.length}` : ''}`;
-  if (kind === 'sales' && r.ok) html += `<br>ฝากรวม ${fmt(r.deposit)} ฿ · ถอนรวม ${fmt(r.withdraw)} ฿ · ${r.people} คน (${esc(r.first_date)} ถึง ${esc(r.last_date)})`;
-  html += '</div>';
-  if (r.negative && r.negative.length) html += `<div class="warnbox">ยอดคงเหลือติดลบหลังนำเข้า: ${r.negative.map(esc).join(', ')}</div>`;
-  html += errList(r.errors, r.skipped);
+  if (kind === 'sales' && r.ok) html += `<br>ฝากรวม ${fmt(r.deposit)} ฿ · ถอนรวม ${fmt(r.withdraw)} ฿ · ${r.people} คน`;
+  html += '</div>' + errList(r.errors, r.skipped);
   if (hasErr) html += `<label class="chk"><input type="checkbox" id="im-skip-${kind}"> นำเข้าเฉพาะแถวที่ถูกต้อง</label>`;
   html += `<button class="btn" id="im-go-${kind}" ${r.ok ? '' : 'disabled'} onclick="impGo('${kind}')">นำเข้า ${r.ok} รายการ</button>`;
   out.innerHTML = html;
@@ -2293,8 +1959,7 @@ function impGo(kind) {
     try {
       const r = await api(kind === 'members' ? 'importMembers' : 'importSales', { project: d.project, rows: d.rows, filename: d.filename, fingerprint: d.fingerprint, skipErrors: !!(sk && sk.checked) });
       $(kind === 'members' ? 'im-mout' : 'im-sout').innerHTML = `<div class="note" style="margin-top:10px"><b class="ok">นำเข้าสำเร็จ ${r.ok} รายการ</b></div>`;
-      IMP[kind] = null; $(kind === 'members' ? 'im-mfile' : 'im-sfile').value = ''; sumCache = null;
-      toast('นำเข้าสำเร็จ ' + r.ok + ' รายการ'); loadImports();
+      IMP[kind] = null; $(kind === 'members' ? 'im-mfile' : 'im-sfile').value = ''; sumCache = null; toast('นำเข้าสำเร็จ ' + r.ok + ' รายการ'); loadImports();
     } catch (e) { btn.disabled = false; btn.textContent = 'ลองนำเข้าอีกครั้ง'; throw e; }
   });
 }
@@ -2306,29 +1971,23 @@ function loadImports() {
   });
 }
 function undoImp(batch) {
-  run(async () => {
-    if (!confirm('ยกเลิกการนำเข้ารายการขายชุดนี้?')) return;
-    const j = await api('undoImport', { batch }); sumCache = null;
-    toast('ลบแล้ว ' + j.removed + ' รายการ'); loadImports();
-  });
+  run(async () => { if (!confirm('ยกเลิกการนำเข้ารายการขายชุดนี้?')) return; const j = await api('undoImport', { batch }); sumCache = null; toast('ลบแล้ว ' + j.removed + ' รายการ'); loadImports(); });
 }
 function downloadTemplate(kind) {
   run(async () => {
-    const heads = kind === 'members' ? ['เลขบัญชี', 'รหัสสมาชิก', 'ชื่อ-นามสกุล', 'ชื่อผู้ปกครอง (เด็ก)', 'ที่อยู่', 'เบอร์โทร'] : ['เลขบัญชี', 'รหัสสมาชิก', 'วันที่ขาย', 'ยอดฝาก (บาท)', 'น้ำหนัก (กก.)', 'ยอดถอน (บาท)'];
-    const name = kind === 'members' ? 'แม่แบบ-รายชื่อสมาชิก' : 'แม่แบบ-รายการขายย้อนหลัง';
+    const heads = kind === 'members' ? ['เลขบัญชี', 'รหัสสมาชิก', 'ชื่อ-นามสกุล', 'ชื่อผู้ปกครอง (เด็ก)', 'ที่อยู่', 'เบอร์โทร'] : ['เลขบัญชี', 'รหัสสมาชิก', 'วันที่ขาย', 'ยอดฝาก (บาท)', 'ยอดถอน (บาท)'];
+    const name = kind === 'members' ? 'แม่แบบ-รายชื่อสมาชิก' : 'แม่แบบ-รายการขาย';
     if (window.XLSX) downloadXlsx(name, { [kind === 'members' ? 'สมาชิก' : 'รายการขาย']: [heads] }); else downloadCsv(name, [heads]);
   });
 }
 
-// ---------- เริ่มต้น (โหลดแคชทันที + ping รอบเดียว) ----------
+// ---------- เริ่มต้น ----------
 function init() {
-  updateHeaderStatus();
-  setProj(proj, true);
+  updateHeaderStatus(); setProj(proj, true);
+  $('bank-day').value = todayStr(); $('w-date').value = todayStr();
   try {
-    const cp = JSON.parse(localStorage.getItem('cache_prices') || '[]');
-    if (cp.length) setPrices(cp);
-    const cm = JSON.parse(localStorage.getItem('cache_members') || '[]');
-    if (cm.length) MEMBERS = cm;
+    const cm = JSON.parse(localStorage.getItem('cache_members') || '[]'); if (cm.length) MEMBERS = cm;
+    const cw = JSON.parse(localStorage.getItem('cache_wcat') || '[]'); if (cw.length) setWasteCatalog(cw);
   } catch (e) {}
   if (!S.url) { openSet(); return; }
   run(async () => {
@@ -2337,13 +1996,11 @@ function init() {
     ratio = j.oil_ratio || 2; bagKg = j.oil_bag_kg || 1;
     $('ratio').textContent = ratio; $('bagkg').textContent = bagKg;
     fillActs(j.activities);
-    if (Array.isArray(j.price_list)) setPrices(j.price_list); else await loadPrices();
     if (Array.isArray(j.members_lite)) { MEMBERS = j.members_lite; try { localStorage.setItem('cache_members', JSON.stringify(MEMBERS)); } catch (e) {} }
+    if (Array.isArray(j.waste_catalog)) setWasteCatalog(j.waste_catalog);
   });
 }
-buildSeg(); setProj(proj, true);
-$('bank-date').textContent = thDate(todayStr());
-init();
+buildSeg(); setProj(proj, true); init();
 </script>
 </body>
 </html>
