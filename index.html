@@ -192,20 +192,35 @@ details.cat summary{display:flex;justify-content:space-between;gap:10px;align-it
 .qcard .qi{font-size:12pt;font-weight:700;letter-spacing:.06em}
 .slips{padding:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:960px;margin:0 auto;align-items:start}
 .slips img{width:100%;max-width:82mm;display:block;margin:0 auto;border:1px dashed #94a3b8;background:#fff}
-.pdf-rep{max-width:190mm;margin:0 auto;padding:12mm 8mm;color:#0f172a;background:#fff}
-.pdf-rep h2{font-size:16px;border-bottom:2px solid #15803d;padding-bottom:6px;margin-bottom:10px}
-.pdf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.pdf-card{border:1px solid #cbd5e1;border-radius:10px;padding:10px;break-inside:avoid;margin-bottom:12px}
+.pdf-rep{max-width:190mm;margin:0 auto;padding:10mm 6mm;color:#0f172a;background:#fff;box-sizing:border-box}
+.pdf-rep h2{font-size:14px;border-bottom:1.5px solid #15803d;padding-bottom:4px;margin:0 0 8px}
+.pdf-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.pdf-card{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;break-inside:avoid;margin-bottom:10px;overflow:hidden}
+.pdf-card.tbl-card{break-inside:auto;overflow:visible}
+.pdf-rep svg{max-width:100%!important;height:auto!important}
+.pdf-rep .donut-wrap{flex-direction:row!important;align-items:center!important;gap:12px!important}
+.pdf-rep .donut-wrap svg{width:130px!important;height:130px!important;flex:none!important}
+.pdf-rep table{white-space:normal!important;font-size:11px!important;width:100%!important}
+.pdf-rep th,.pdf-rep td{padding:4px 5px!important;word-break:break-word}
+.pdf-rep tr{break-inside:avoid}
+.pdf-rep .stat{padding:8px 10px;box-shadow:none}
+.pdf-rep .stat .v{font-size:16px}
+.pdf-rep .stat .l{font-size:11px}
 @media (max-width:640px){.qgrid{grid-template-columns:repeat(auto-fill,50mm);padding:12px}}
 @media print{
-  @page{size:A4;margin:8mm}
+  @page{size:A4 portrait;margin:10mm}
+  body{padding-bottom:0!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body>*:not(#printview){display:none!important}
   #printview{position:static;display:block!important;overflow:visible}
   #printview .pbar{display:none}
   .qgrid{padding:0;grid-template-columns:repeat(3,50mm);gap:4mm}
   .slips{padding:0;grid-template-columns:repeat(2,1fr);gap:4mm}
   .slips img{border:0.2mm dashed #cbd5e1;max-width:100%;break-inside:avoid}
-  .pdf-rep{padding:0;max-width:none}
+  .pdf-rep{padding:0;margin:0;width:100%;max-width:100%}
+  .pdf-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .pdf-rep svg{max-width:100%!important;width:100%!important;max-height:58mm!important}
+  .pdf-rep .donut-wrap svg{width:34mm!important;height:34mm!important}
+  .pdf-rep table{font-size:9.5pt!important}
 }
 </style>
 </head>
@@ -582,13 +597,21 @@ details.cat summary{display:flex;justify-content:space-between;gap:10px;align-it
 <div class="modal" id="m-pick"><div class="mbox"><div class="big" style="font-size:19px;margin-top:0">เลือกสมาชิก</div><div id="pick-list" style="max-height:50vh;overflow:auto"></div><button class="btn alt" onclick="pickCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-qr"><div class="mbox"><div class="big" style="font-size:19px;margin-top:0">เล็งกล้องไปที่ QR</div><video id="qr-video" muted playsinline></video><button class="btn alt" onclick="qrCancel()">ยกเลิก</button></div></div>
 <div class="modal" id="m-res" onclick="closeRes()"><div class="mbox" onclick="event.stopPropagation()"><div class="ic" id="res-ic">✅</div><div class="big" id="res-name"></div><div id="res-body"></div></div></div>
+<div class="modal" id="m-pdf" onclick="$('m-pdf').classList.remove('on')"><div class="mbox" onclick="event.stopPropagation()">
+  <div class="big" style="font-size:19px;margin-top:0">📄 เลือกรูปแบบการพิมพ์ / PDF</div>
+  <div class="mu" style="margin-bottom:10px">เลือกว่าต้องการพิมพ์ส่วนไหนของรายงานนี้</div>
+  <button class="btn" onclick="$('m-pdf').classList.remove('on');printReportPdf('summary')">📊 เฉพาะสรุปและกราฟด้านบน</button>
+  <button class="btn alt" onclick="$('m-pdf').classList.remove('on');printReportPdf('both')">📋 สรุปและกราฟ + รายชื่อทั้งหมด</button>
+  <button class="btn alt" onclick="$('m-pdf').classList.remove('on');printReportPdf('list')">👥 เฉพาะรายชื่ออย่างเดียว</button>
+  <button class="btn ghost" onclick="$('m-pdf').classList.remove('on')">ยกเลิก</button>
+</div></div>
 
 <div class="modal" id="m-set"><div class="mbox" style="text-align:left">
   <div class="row" style="align-items:center;margin-bottom:6px">
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-29-V2.2 (รายงานเลือกเดือนได้ทุกหมวด + สรุปรวมทุกคน + ประวัติรายคนครบทุกกิจกรรม)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-29-V2.3 (รายงานประจำเดือนครบ 4 กราฟ: ผู้เข้าร่วม · ประเภทขยะ · น้ำมัน · กิจกรรม)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -1828,16 +1851,24 @@ function loadReport() {
 function renderAllActivityReport(r) {
   const s = r.summary, scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
   const list = allActOnlyActive ? r.people.filter(p => p.total_count > 0) : r.people;
-  const chartSvg = svgSingleBarChart([
+  const chartPart = svgSingleBarChart([
     { label: 'ขายขยะ', v: s.bank_sellers },
     { label: 'แลกน้ำมัน', v: s.oil_people },
     { label: 'กิจกรรมอื่น', v: s.event_people },
     { label: 'ร่วมทั้งหมด', v: s.active_people }
   ], '#16a34a', 'คน');
-  const evT = (r.events_summary && r.events_summary.length) ? `<div class="card"><h2>✅ สรุปแยกตามกิจกรรม (${esc(scopeTxt)})</h2><div class="tw"><table>
-    <tr><th>ชื่อกิจกรรม</th><th class="n">ผู้เข้าร่วม (คน)</th><th class="n">เช็คอิน (ครั้ง)</th></tr>
-    ${r.events_summary.map(e => `<tr><td>${esc(e.event_name)}</td><td class="n"><b>${fmt(e.people)}</b></td><td class="n">${fmt(e.checkins)}</td></tr>`).join('')}
-  </table></div></div>` : '';
+  const chartOil = svgSingleBarChart([
+    { label: 'ผู้มาแลก (คน)', v: s.oil_people },
+    { label: 'จำนวนครั้ง', v: s.oil_tx },
+    { label: 'น้ำมันเก่า (กก.)', v: s.oil_old_kg },
+    { label: 'น้ำมันใหม่ (กก.)', v: s.oil_new_kg }
+  ], '#d97706', '');
+  const evObj = {};
+  (r.events_summary || []).forEach(e => { evObj[e.event_name] = e.people; });
+  const chartEv = svgEventsChart(evObj);
+  const wCats = r.waste_categories || [];
+  const catDetails = wCats.map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b> (${(c.items || []).length} รายการ)</span><b class="ok">${fmt(c.kg)} กก.</b></summary>
+    <div style="margin-top:6px">${(c.items || []).map(it => `<div class="trow"><span>${esc(it.item)}</span><b>${fmt(it.kg)} กก.</b></div>`).join('')}</div></details>`).join('');
   const peopleT = list.length ? `<table><tr><th>#</th><th>เลขบัญชี</th><th>ชื่อ-นามสกุล</th><th>โครงการ</th><th class="n">ขายขยะ (ครั้ง)</th><th class="n">ยอดขาย (฿)</th><th class="n">แลกน้ำมัน (ครั้ง)</th><th class="n">กิจกรรมอื่น (ครั้ง)</th><th class="n">รวม (ครั้ง)</th></tr>` +
     list.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.member_id)}</td><td>${esc(p.name)}</td><td>${esc((PJ[p.project] || {}).short || p.project)}</td><td class="n">${fz(p.bank_count)}</td><td class="n">${fz(p.bank_deposit)}</td><td class="n">${fz(p.oil_count)}</td><td class="n">${fz(p.event_count)}</td><td class="n"><b class="ok">${fz(p.total_count)}</b></td></tr>`).join('') + `</table>` : '<div class="mu">ไม่มีข้อมูลตามเงื่อนไข</div>';
 
@@ -1851,22 +1882,50 @@ function renderAllActivityReport(r) {
           <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
         </div>
       </div>
-      <div class="grid4" style="margin-top:12px">
+      <div id="r-kpi" class="grid4" style="margin-top:12px">
         <div class="stat"><div class="v">${fmt(s.bank_sellers)} <span style="font-size:13px">คน</span></div><div class="l">มาขายขยะ (${fmt(s.bank_tx)} ครั้ง · ${fmt(s.bank_deposit)} ฿)</div></div>
-        <div class="stat"><div class="v am">${fmt(s.oil_people)} <span style="font-size:13px">คน</span></div><div class="l">มาแลกน้ำมัน (${fmt(s.oil_tx)} ครั้ง · ${fmt(s.oil_old_kg)} กก.)</div></div>
-        <div class="stat"><div class="v bl">${fmt(s.event_people)} <span style="font-size:13px">คน</span></div><div class="l">เข้าร่วมกิจกรรมอื่น (${fmt(s.event_tx)} ครั้ง)</div></div>
-        <div class="stat"><div class="v">${fmt(s.active_people)} / ${fmt(s.total_members)}</div><div class="l">สมาชิกที่มีส่วนร่วม (คน)</div></div>
+        <div class="stat"><div class="v">${fmt(s.waste_kg || 0)} <span style="font-size:13px">กก.</span></div><div class="l">น้ำหนักขยะรวม (${wCats.length} หมวด)</div></div>
+        <div class="stat"><div class="v am">${fmt(s.oil_people)} <span style="font-size:13px">คน</span></div><div class="l">แลกน้ำมัน (${fmt(s.oil_old_kg)} กก. → ${fmt(s.oil_new_kg)} กก.)</div></div>
+        <div class="stat"><div class="v bl">${fmt(s.event_people)} <span style="font-size:13px">คน</span></div><div class="l">กิจกรรมอื่น (${fmt(s.event_tx)} ครั้ง)</div></div>
       </div>
     </div>
-    <div class="card">
-      <div class="chart-head">
-        <h2 style="margin:0">กราฟเปรียบเทียบจำนวนผู้เข้าร่วมแต่ละกิจกรรม (${esc(scopeTxt)})</h2>
-        <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','${esc(scopeTxt)}')">🖼️ PNG</button>
+
+    <div class="charts2" style="margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">1. จำนวนผู้เข้าร่วมแต่ละกิจกรรม (${esc(scopeTxt)})</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart','ผู้เข้าร่วมภาพรวม','${esc(scopeTxt)}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart" class="chart-box">${chartPart}</div>
       </div>
-      <div id="r-chart" class="chart-box">${chartSvg}</div>
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">2. สัดส่วนประเภทขยะ (${esc(scopeTxt)})</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart2','ประเภทขยะ','${esc(scopeTxt)}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart2">${svgWasteDonut(wCats)}</div>
+        ${catDetails ? `<div style="margin-top:8px">${catDetails}</div>` : ''}
+      </div>
     </div>
-    ${evT}
-    <div class="card">
+
+    <div class="charts2" style="margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">3. สรุปแลกน้ำมันเก่า-ใหม่ (${esc(scopeTxt)})</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart3','แลกน้ำมัน','${esc(scopeTxt)}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart3" class="chart-box">${chartOil}</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">4. ผู้เข้าร่วมแยกตามกิจกรรม (${esc(scopeTxt)})</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart4','เข้าร่วมกิจกรรม','${esc(scopeTxt)}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart4" class="chart-box">${chartEv}</div>
+      </div>
+    </div>
+
+    <div class="card" data-print-list="1" data-print-title="ตารางสรุปรวมรายคน (${list.length} คน)">
       <div class="row" style="align-items:center;flex-wrap:wrap;margin-bottom:8px">
         <h2 style="margin:0;flex:1">ตารางสรุปรวมรายคน (${list.length} คน)</h2>
         <button class="btn xs ${allActOnlyActive ? '' : 'ghost'}" onclick="allActOnlyActive=!allActOnlyActive;renderAllActivityReport(lastReport)">${allActOnlyActive ? '✓ เฉพาะคนที่มีส่วนร่วม' : 'แสดงเฉพาะคนที่มีส่วนร่วม'}</button>
@@ -1904,7 +1963,7 @@ function renderReport(r) {
     <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: r.kind === 'bank' ? m.sellers : m.people })), r.kind === 'oil' ? '#d97706' : '#2563eb', 'คน')}</div>
   </div>` : '';
 
-  const attendeesCard = (r.kind === 'event' && r.attendees) ? `<div class="card"><h2>📋 รายชื่อผู้เช็คอินเข้าร่วม (${esc(scopeTxt)} · ${r.attendees.length} รายการ)</h2><div class="tw">${r.attendees.length ? '<table><tr><th>#</th><th>วันที่</th><th>เวลา</th><th>กิจกรรม</th><th>เลขบัญชี</th><th>ชื่อ-นามสกุล</th></tr>' +
+  const attendeesCard = (r.kind === 'event' && r.attendees) ? `<div class="card" data-print-list="1" data-print-title="รายชื่อผู้เช็คอินเข้าร่วม (${esc(scopeTxt)} · ${r.attendees.length} รายการ)"><h2>📋 รายชื่อผู้เช็คอินเข้าร่วม (${esc(scopeTxt)} · ${r.attendees.length} รายการ)</h2><div class="tw">${r.attendees.length ? '<table><tr><th>#</th><th>วันที่</th><th>เวลา</th><th>กิจกรรม</th><th>เลขบัญชี</th><th>ชื่อ-นามสกุล</th></tr>' +
     r.attendees.map((a, i) => `<tr><td>${i + 1}</td><td>${esc(thDate(a.date))}</td><td>${esc(a.time)}</td><td>${esc(a.event_name)}</td><td>${esc(a.member_id)}</td><td>${esc(a.name)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีผู้เช็คอินในช่วงเวลานี้</div>'}</div></div>` : '';
 
   $('r-out').innerHTML = `
@@ -1917,7 +1976,7 @@ function renderReport(r) {
           <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
         </div>
       </div>
-      <div class="grid4" style="margin-top:12px">${tiles.map(t => `<div class="stat"><div class="v ${t[2]}">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
+      <div id="r-kpi" class="grid4" style="margin-top:12px">${tiles.map(t => `<div class="stat"><div class="v ${t[2]}">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
     </div>
     <div class="charts2" style="margin-bottom:14px">
       <div class="card" style="margin-bottom:0">
@@ -1929,7 +1988,7 @@ function renderReport(r) {
       </div>
       ${sellerChartHtml}
     </div>
-    <div class="card"><h2>รายชื่อผู้มีรายการ (${esc(scopeTxt)} · ${r.people.length} คน)</h2><div class="tw">${peopleT}</div></div>
+    <div class="card" data-print-list="1" data-print-title="รายชื่อผู้มีรายการ (${esc(scopeTxt)} · ${r.people.length} คน)"><h2>รายชื่อผู้มีรายการ (${esc(scopeTxt)} · ${r.people.length} คน)</h2><div class="tw">${peopleT}</div></div>
     ${attendeesCard}
     <div class="card"><h2>ตารางรายเดือน ปี ${+r.year + 543}</h2><div class="tw">${monthsT}</div></div>
     <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>`;
@@ -1950,7 +2009,7 @@ function renderWasteReport(r) {
           <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
         </div>
       </div>
-      <div class="grid" style="margin-top:12px">
+      <div id="r-kpi" class="grid" style="margin-top:12px">
         <div class="stat"><div class="v">${fmt(r.total.kg)}</div><div class="l">น้ำหนักขยะรวม (กก.)</div></div>
         <div class="stat"><div class="v bl">${fmt(r.total.rounds)}</div><div class="l">จำนวนรอบที่บันทึก</div></div>
       </div>
@@ -1974,25 +2033,61 @@ function renderWasteReport(r) {
     <div class="card"><h2>รายละเอียดแต่ละหมวด</h2>${catRows || '<div class="mu">ยังไม่มีข้อมูลในช่วงนี้</div>'}</div>
     <div class="card"><h2>ตารางรายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table><tr><th>เดือน</th><th class="n">รอบ</th><th class="n">น้ำหนัก (กก.)</th></tr>${mRows}</table></div></div>`;
 }
-function printReportPdf() {
+function printReportPdf(mode) {
   run(async () => {
     if (!lastReport) throw new Error('ยังไม่มีรายงาน');
+    if (!mode) { $('m-pdf').classList.add('on'); return; }
     const r = lastReport;
     const scope = r.month ? thMonth(r.month) : 'ปี ' + thYear(r.year);
-    const c1 = $('r-chart') ? $('r-chart').innerHTML : '';
-    const c2 = $('r-chart2') ? $('r-chart2').innerHTML : '';
-    const tHtml = $('r-out').querySelector('table') ? $('r-out').querySelectorAll('table')[0].outerHTML : '';
+    const modeLabel = mode === 'summary' ? 'สรุปและกราฟ' : mode === 'list' ? 'รายชื่อ' : 'สรุป กราฟ และรายชื่อ';
+    const wantSummary = mode === 'summary' || mode === 'both';
+    const wantList = mode === 'list' || mode === 'both';
+
+    let summaryHtml = '';
+    if (wantSummary) {
+      const kpiEl = $('r-kpi');
+      if (kpiEl) summaryHtml += `<div class="pdf-grid">${kpiEl.innerHTML}</div>`;
+      const c1 = $('r-chart') ? $('r-chart').innerHTML : '';
+      const c2 = $('r-chart2') ? $('r-chart2').innerHTML : '';
+      const c3 = $('r-chart3') ? $('r-chart3').innerHTML : '';
+      const c4 = $('r-chart4') ? $('r-chart4').innerHTML : '';
+      if (c1) summaryHtml += `<div class="pdf-card"><h2>${r.kind === 'all_activity' ? '1. จำนวนผู้เข้าร่วมแต่ละกิจกรรม' : 'กราฟสรุปผลหลัก'}</h2>${c1}</div>`;
+      if (c2) summaryHtml += `<div class="pdf-card"><h2>${r.kind === 'all_activity' ? '2. สัดส่วนประเภทขยะ (กก.)' : r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : r.kind === 'oil' ? 'จำนวนผู้มาแลกน้ำมันรายเดือน (คน)' : r.kind === 'event' ? 'จำนวนผู้เข้าร่วมกิจกรรมรายเดือน (คน)' : 'น้ำหนักขยะรายเดือน (กก.)'}</h2>${c2}</div>`;
+      if (c3) summaryHtml += `<div class="pdf-card"><h2>3. สรุปแลกน้ำมันเก่า-ใหม่</h2>${c3}</div>`;
+      if (c4) summaryHtml += `<div class="pdf-card"><h2>4. ผู้เข้าร่วมแยกตามกิจกรรม</h2>${c4}</div>`;
+    }
+
+    let listHtml = '';
+    if (wantList) {
+      if (r.kind === 'waste') {
+        const rows = [];
+        (r.categories || []).forEach(c => {
+          (c.items || []).forEach(i => rows.push(`<tr><td>${esc(c.category)}</td><td>${esc(i.item)}</td><td class="n"><b>${fmt(i.kg)}</b></td><td class="n">${i.count}</td></tr>`));
+          rows.push(`<tr class="tot"><td colspan="2">รวม ${esc(c.category)}</td><td class="n">${fmt(c.kg)}</td><td></td></tr>`);
+        });
+        listHtml = rows.length
+          ? `<div class="pdf-card tbl-card"><h2>รายการน้ำหนักขยะแยกตามหมวด (${esc(scope)})</h2><table><tr><th>หมวด</th><th>รายการ</th><th class="n">น้ำหนัก (กก.)</th><th class="n">รอบ</th></tr>${rows.join('')}<tr class="tot"><td colspan="2">รวมทั้งหมด</td><td class="n">${fmt(r.total.kg)}</td><td class="n">${r.total.rounds}</td></tr></table></div>`
+          : '<div class="pdf-card"><div class="mu">ยังไม่มีรายการในช่วงเวลานี้</div></div>';
+      } else {
+        const listCards = $('r-out').querySelectorAll('[data-print-list="1"]');
+        listCards.forEach(card => {
+          const title = card.getAttribute('data-print-title') || 'ตารางรายชื่อ';
+          const tbl = card.querySelector('table');
+          listHtml += `<div class="pdf-card tbl-card"><h2>${esc(title)}</h2>${tbl ? tbl.outerHTML : '<div class="mu">ไม่มีรายการ</div>'}</div>`;
+        });
+      }
+    }
+
     $('pv-grid').className = 'pdf-rep';
     $('pv-grid').innerHTML = `
-      <div style="text-align:center;margin-bottom:14px">
-        <h2 style="justify-content:center;border:0;margin:0;font-size:20px">องค์การบริหารส่วนตำบลเปลี่ยน</h2>
-        <div style="font-weight:700;margin-top:4px">${esc(r.title)} · ${esc(scope)}</div>
+      <div style="text-align:center;margin-bottom:12px">
+        <h2 style="justify-content:center;border:0;margin:0;font-size:18px">องค์การบริหารส่วนตำบลเปลี่ยน</h2>
+        <div style="font-weight:700;margin-top:3px">${esc(r.title)} · ${esc(scope)}</div>
         <div class="mu">พิมพ์เมื่อวันที่ ${esc(thDate(todayStr()))}</div>
       </div>
-      ${c1 ? `<div class="pdf-card"><h2>กราฟสรุปผลหลัก</h2>${c1}</div>` : ''}
-      ${c2 ? `<div class="pdf-card"><h2>${r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : 'น้ำหนักขยะรายเดือน (กก.)'}</h2>${c2}</div>` : ''}
-      ${tHtml ? `<div class="pdf-card"><h2>ตารางสรุปข้อมูล</h2>${tHtml}</div>` : ''}`;
-    $('pv-info').textContent = 'รายงานพร้อมกราฟ (A4) — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"';
+      ${summaryHtml}
+      ${listHtml}`;
+    $('pv-info').textContent = `รายงาน (${modeLabel}) A4 — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"`;
     $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
   });
 }
@@ -2057,7 +2152,7 @@ function loadMemHist() {
           <div class="stat"><div class="v bl">${fmt(ev.count)} <span style="font-size:13px">ครั้ง</span></div><div class="l">กิจกรรมอื่น (${fmt(ev.unique_events)} กิจกรรม)</div></div>
           <div class="stat"><div class="v">${fmt(t.withdraw)}</div><div class="l">ถอนรวม (฿)</div></div>
         </div>
-        <div class="btns2"><button class="btn alt" onclick="exportHist('xlsx')">⬇️ Excel (ครบทุกกิจกรรม)</button><button class="btn alt" onclick="exportHist('csv')">⬇️ CSV</button></div>
+        <div class="btns3"><button class="btn alt" onclick="exportHist('xlsx')">⬇️ Excel</button><button class="btn alt" onclick="exportHist('csv')">⬇️ CSV</button><button class="btn" onclick="printHistPdf()">📄 พิมพ์ / PDF</button></div>
       </div>
       <div class="card"><h2>♻️ ธนาคารขยะรายปี</h2><div class="tw">${j.years.length ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ขาย (ครั้ง)</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th></tr>' + j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
       <div class="card"><h2>♻️ รายการขาย/ถอนขยะ (${j.shown}/${t.count})</h2><div class="tw">${j.rows.length ? '<table><tr><th>วันที่</th><th class="n">ฝาก</th><th class="n">ถอน</th><th>ที่มา</th></tr>' + j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? '<span class="pill">ย้อนหลัง</span>' : ''}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
@@ -2078,6 +2173,65 @@ function exportHist(type) {
     const name = 'ประวัติ-' + m.member_id + '-' + m.name;
     if (type === 'xlsx') downloadXlsx(name, a);
     else downloadCsv(name, [[m.name, m.member_id]].concat([[]], a['สรุปธนาคารขยะรายปี'], [[]], a['รายการธนาคารขยะ'], [[]], a['ประวัติแลกน้ำมัน'], [[]], a['เข้าร่วมกิจกรรม']));
+  });
+}
+function printHistPdf() {
+  run(async () => {
+    if (!lastHist) throw new Error('ยังไม่มีข้อมูล');
+    const j = lastHist, m = j.member, t = j.total;
+    const oil = j.oil || { count: 0, old_kg: 0, new_kg: 0, bags: 0, rows: [] };
+    const ev = j.events || { count: 0, unique_events: 0, rows: [] };
+    const sellCnt = t.sell_count != null ? t.sell_count : t.count;
+    const pName = (PJ[m.project] || {}).name || m.project || '';
+    const yrHtml = j.years.length
+      ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ขาย (ครั้ง)</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th></tr>' +
+        j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td></tr>`).join('') + '</table>'
+      : '<div class="mu">ยังไม่มีรายการ</div>';
+    const bankHtml = j.rows.length
+      ? '<table><tr><th>วันที่</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th><th>ที่มา</th></tr>' +
+        j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? 'ย้อนหลัง' : 'ระบบ'}</td></tr>`).join('') + '</table>'
+      : '<div class="mu">ยังไม่มีรายการ</div>';
+    const oilHtml = oil.rows.length
+      ? '<table><tr><th>วันที่</th><th class="n">น้ำมันเก่า (กก.)</th><th class="n">รับใหม่ (ถุง)</th><th class="n">เศษคงเหลือ (กก.)</th></tr>' +
+        oil.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fmt(r.old_kg)}</td><td class="n"><b>${fmt(r.bags)}</b></td><td class="n">${fmt(r.carry_after_kg)}</td></tr>`).join('') + '</table>'
+      : '<div class="mu">ยังไม่เคยเข้าร่วมแลกน้ำมัน</div>';
+    const evHtml = ev.rows.length
+      ? '<table><tr><th>วันที่</th><th>เวลา</th><th>ชื่อกิจกรรม</th></tr>' +
+        ev.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td>${esc(r.time)}</td><td>${esc(r.event_name)}</td></tr>`).join('') + '</table>'
+      : '<div class="mu">ยังไม่เคยเข้าร่วมกิจกรรมอื่น</div>';
+    const body = $('pv-grid'); body.className = 'pdf-rep';
+    body.innerHTML = `
+      <div style="text-align:center;margin-bottom:10px">
+        <h2 style="justify-content:center;border:0;margin:0;font-size:18px">องค์การบริหารส่วนตำบลเปลี่ยน</h2>
+        <div style="font-weight:700;margin-top:3px">รายงานประวัติการเข้าร่วมกิจกรรมรายบุคคล</div>
+        <div class="mu">พิมพ์เมื่อวันที่ ${esc(thDate(todayStr()))}</div>
+      </div>
+      <div class="pdf-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:15px;font-weight:800">${esc(m.name)}</div>
+            <div class="mu">รหัสสมาชิก: <b>${esc(m.member_id)}</b>${m.account_no ? ` · เลขบัญชี: <b>${esc(m.account_no)}</b>` : ''} · ${esc(pName)}</div>
+            ${m.guardian ? `<div class="mu">ผู้ปกครอง: ${esc(m.guardian)}</div>` : ''}
+            ${m.phone || m.address ? `<div class="mu">${m.phone ? 'โทร ' + esc(m.phone) : ''}${m.phone && m.address ? ' · ' : ''}${esc(m.address || '')}</div>` : ''}
+          </div>
+          <div style="text-align:right">
+            <div class="mu">ยอดเงินคงเหลือ</div>
+            <div style="font-size:20px;font-weight:800;color:#15803d">${fmt(j.balance)} บาท</div>
+          </div>
+        </div>
+      </div>
+      <div class="pdf-grid">
+        <div class="stat"><div class="v">${fmt(sellCnt)} ครั้ง</div><div class="l">ขายขยะ (${fmt(t.deposit)} ฿)</div></div>
+        <div class="stat"><div class="v am">${fmt(oil.count)} ครั้ง</div><div class="l">แลกน้ำมัน (${fmt(oil.old_kg)} กก. / ${fmt(oil.bags)} ถุง)</div></div>
+        <div class="stat"><div class="v bl">${fmt(ev.count)} ครั้ง</div><div class="l">กิจกรรมอื่น (${fmt(ev.unique_events)} กิจกรรม)</div></div>
+        <div class="stat"><div class="v">${fmt(t.withdraw)} ฿</div><div class="l">ถอนรวมทั้งหมด</div></div>
+      </div>
+      <div class="pdf-card tbl-card"><h2>♻️ สรุปธนาคารขยะรายปี</h2>${yrHtml}</div>
+      <div class="pdf-card tbl-card"><h2>♻️ รายการขาย/ถอนขยะ (${j.shown}/${t.count})</h2>${bankHtml}</div>
+      <div class="pdf-card tbl-card"><h2>🛢️ ประวัติแลกน้ำมันเก่า-ใหม่ (${oil.count} ครั้ง)</h2>${oilHtml}</div>
+      <div class="pdf-card tbl-card"><h2>✅ ประวัติเข้าร่วมกิจกรรมอื่น (${ev.count} ครั้ง)</h2>${evHtml}</div>`;
+    $('pv-info').textContent = 'ประวัติรายคน (A4) — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"';
+    $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
   });
 }
 
