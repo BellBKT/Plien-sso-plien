@@ -1805,7 +1805,7 @@ function loadHist() {
 }
 
 // ---------- รายงานรายเดือน/ปี ----------
-let lastReport = null, allActOnlyActive = false;
+let lastReport = null, allActOnlyActive = true;
 function fillReportWhat() {
   const sel = $('r-what'), keep = sel.value;
   const opts = [
@@ -1845,6 +1845,13 @@ function loadReport() {
     if (kind === 'bank' || kind === 'waste' || kind === 'all_activity') q.project = arg === 'all' ? '' : arg;
     if (kind === 'event') q.event_name = arg;
     const r = await api('report', q);
+    if (r.kind === 'all_activity' && r.waste_categories === undefined) {
+      try {
+        const wr = await api('report', { kind: 'waste', year: q.year, month: q.month, project: q.project || '' });
+        r.waste_categories = wr.categories || [];
+        if (r.summary) r.summary.waste_kg = (wr.total && wr.total.kg) || 0;
+      } catch (e) {}
+    }
     lastReport = r; fillYears(r.years, r.year); renderReport(r);
   });
 }
@@ -2100,8 +2107,9 @@ function reportArrays(r) {
       ['แลกน้ำมันเก่า-ใหม่', s.oil_people, s.oil_tx, s.oil_old_kg + ' กก.'],
       ['เข้าร่วมกิจกรรมอื่น', s.event_people, s.event_tx, ''],
       ['สมาชิกที่มีส่วนร่วมทั้งหมด', s.active_people, '', 'จากทั้งหมด ' + s.total_members + ' คน']];
+    const pList = allActOnlyActive ? r.people.filter(p => p.total_count > 0) : r.people;
     const pSheet = [['เลขบัญชี', 'ชื่อ-นามสกุล', 'โครงการ', 'ขายขยะ (ครั้ง)', 'ยอดขาย (บาท)', 'แลกน้ำมัน (ครั้ง)', 'น้ำมันเก่า (กก.)', 'กิจกรรมอื่น (ครั้ง)', 'รวมทั้งหมด (ครั้ง)']]
-      .concat(r.people.map(p => [p.member_id, p.name, (PJ[p.project] || {}).short || p.project, p.bank_count, p.bank_deposit, p.oil_count, p.oil_old_kg, p.event_count, p.total_count]));
+      .concat(pList.map(p => [p.member_id, p.name, (PJ[p.project] || {}).short || p.project, p.bank_count, p.bank_deposit, p.oil_count, p.oil_old_kg, p.event_count, p.total_count]));
     const out = { 'สรุปภาพรวม': sumSheet, 'สรุปรายคนทั้งหมด': pSheet };
     if (r.events_summary && r.events_summary.length) {
       out['แยกตามกิจกรรม'] = [['ชื่อกิจกรรม', 'ผู้เข้าร่วม (คน)', 'เช็คอิน (ครั้ง)']].concat(r.events_summary.map(e => [e.event_name, e.people, e.checkins]));
