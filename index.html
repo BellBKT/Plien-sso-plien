@@ -511,11 +511,11 @@ details.cat summary{display:flex;justify-content:space-between;gap:10px;align-it
   <div class="sub" id="s-rp">
     <div class="card">
       <h2>📑 รายงานรายเดือน / รายปี</h2>
-      <label>เลือกโครงการหรือกิจกรรม</label>
-      <select id="r-what" onchange="$('r-monthwrap').hidden = this.value.split(':')[0] !== 'waste'"></select>
+      <label>เลือกประเภทรายงาน / โครงการ / กิจกรรม</label>
+      <select id="r-what"></select>
       <div class="btns2">
         <div><label>ปี (พ.ศ.)</label><select id="r-year"></select></div>
-        <div id="r-monthwrap" hidden><label>เดือน (น้ำหนักขยะ)</label>
+        <div id="r-monthwrap"><label>เดือน (เลือกเฉพาะเดือน หรือ ทั้งปี)</label>
           <select id="r-month"><option value="">ทั้งปี</option><option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option><option value="3">มีนาคม</option><option value="4">เมษายน</option><option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option><option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option><option value="9">กันยายน</option><option value="10">ตุลาคม</option><option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option></select>
         </div>
       </div>
@@ -588,7 +588,7 @@ details.cat summary{display:flex;justify-content:space-between;gap:10px;align-it
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-29-V2.1 (เพิ่มจำนวนผู้มาขายรายเดือน + รายงานแบบเดียวกับภาพรวม + PDF)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-29-V2.2 (รายงานเลือกเดือนได้ทุกหมวด + สรุปรวมทุกคน + ประวัติรายคนครบทุกกิจกรรม)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -1782,52 +1782,113 @@ function loadHist() {
 }
 
 // ---------- รายงานรายเดือน/ปี ----------
-let lastReport = null;
+let lastReport = null, allActOnlyActive = false;
 function fillReportWhat() {
   const sel = $('r-what'), keep = sel.value;
-  const opts = [['waste:all', 'น้ำหนักขยะแยกหมวด: รวมทุกโครงการ'], ['waste:community', 'น้ำหนักขยะแยกหมวด: ' + PJ.community.short], ['waste:kids', 'น้ำหนักขยะแยกหมวด: ' + PJ.kids.short],
-    ['bank:community', 'ยอดเงิน: ' + PJ.community.name], ['bank:kids', 'ยอดเงิน: ' + PJ.kids.name], ['bank:all', 'ยอดเงิน: รวมทั้งสองโครงการ'], ['oil:', 'น้ำมันเก่าแลกน้ำมันใหม่']]
-    .concat(ACTS.map(a => ['event:' + a, 'กิจกรรม: ' + a]));
+  const opts = [
+    ['all_activity:all', '📋 สรุปรวมทุกคน (ขายขยะ+น้ำมัน+กิจกรรม): ทุกโครงการ'],
+    ['all_activity:community', '📋 สรุปรวมทุกคน: ' + PJ.community.short],
+    ['all_activity:kids', '📋 สรุปรวมทุกคน: ' + PJ.kids.short],
+    ['bank:all', '💰 ธนาคารขยะ (ยอดเงิน+ผู้ขาย): รวมทั้งสองโครงการ'],
+    ['bank:community', '💰 ธนาคารขยะ: ' + PJ.community.name],
+    ['bank:kids', '💰 ธนาคารขยะ: ' + PJ.kids.name],
+    ['waste:all', '⚖️ น้ำหนักขยะแยกหมวด: รวมทุกโครงการ'],
+    ['waste:community', '⚖️ น้ำหนักขยะแยกหมวด: ' + PJ.community.short],
+    ['waste:kids', '⚖️ น้ำหนักขยะแยกหมวด: ' + PJ.kids.short],
+    ['oil:', '🛢️ น้ำมันเก่าแลกน้ำมันใหม่'],
+    ['event:', '✅ เข้าร่วมกิจกรรม: รวมทุกกิจกรรม']
+  ].concat(ACTS.map(a => ['event:' + a, '✅ กิจกรรม: ' + a]));
   sel.innerHTML = opts.map(o => `<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');
   if (keep && opts.some(o => o[0] === keep)) sel.value = keep;
-  $('r-monthwrap').hidden = sel.value.split(':')[0] !== 'waste';
   if (!$('r-year').options.length) fillYears([String(new Date().getFullYear())], String(new Date().getFullYear()));
 }
 function fillYears(years, sel) { $('r-year').innerHTML = years.map(y => `<option value="${y}">${thYear(y)}</option>`).join(''); $('r-year').value = sel; }
 const RCOLS = {
-  bank: [['sellers', 'ผู้ขาย'], ['tx', 'ครั้ง'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)'], ['net', 'สุทธิ (฿)'], ['balance_end', 'คงเหลือสิ้นงวด']],
-  oil: [['count', 'ครั้ง'], ['people', 'คน'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
-  event: [['checkins', 'เช็คอิน'], ['people', 'คน'], ['days', 'วัน']]
+  bank: [['sellers', 'ผู้ขาย (คน)'], ['tx', 'ครั้ง'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)'], ['net', 'สุทธิ (฿)'], ['balance_end', 'คงเหลือสิ้นงวด']],
+  oil: [['people', 'คน'], ['count', 'ครั้ง'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
+  event: [['people', 'คน'], ['checkins', 'เช็คอิน'], ['days', 'วัน']]
 };
 const PCOLS = {
   bank: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['tx', 'ครั้ง'], ['deposit', 'ฝาก (฿)'], ['withdraw', 'ถอน (฿)']],
-  oil: [['name', 'ชื่อ'], ['count', 'ครั้ง'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
-  event: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['count', 'ครั้ง']]
+  oil: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['count', 'ครั้ง'], ['old_kg', 'เก่า (กก.)'], ['new_kg', 'ใหม่ (กก.)']],
+  event: [['member_id', 'เลขบัญชี'], ['name', 'ชื่อ'], ['count', 'เข้าร่วม (ครั้ง)']]
 };
 function loadReport() {
   run(async () => {
-    const [kind, arg] = $('r-what').value.split(':');
-    const q = { kind, year: $('r-year').value };
-    if (kind === 'bank' || kind === 'waste') q.project = arg === 'all' ? '' : arg;
-    if (kind === 'waste') q.month = $('r-month').value;
+    const val = $('r-what').value;
+    const sep = val.indexOf(':');
+    const kind = val.slice(0, sep), arg = val.slice(sep + 1);
+    const q = { kind, year: $('r-year').value, month: $('r-month').value };
+    if (kind === 'bank' || kind === 'waste' || kind === 'all_activity') q.project = arg === 'all' ? '' : arg;
     if (kind === 'event') q.event_name = arg;
     const r = await api('report', q);
     lastReport = r; fillYears(r.years, r.year); renderReport(r);
   });
 }
+function renderAllActivityReport(r) {
+  const s = r.summary, scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+  const list = allActOnlyActive ? r.people.filter(p => p.total_count > 0) : r.people;
+  const chartSvg = svgSingleBarChart([
+    { label: 'ขายขยะ', v: s.bank_sellers },
+    { label: 'แลกน้ำมัน', v: s.oil_people },
+    { label: 'กิจกรรมอื่น', v: s.event_people },
+    { label: 'ร่วมทั้งหมด', v: s.active_people }
+  ], '#16a34a', 'คน');
+  const evT = (r.events_summary && r.events_summary.length) ? `<div class="card"><h2>✅ สรุปแยกตามกิจกรรม (${esc(scopeTxt)})</h2><div class="tw"><table>
+    <tr><th>ชื่อกิจกรรม</th><th class="n">ผู้เข้าร่วม (คน)</th><th class="n">เช็คอิน (ครั้ง)</th></tr>
+    ${r.events_summary.map(e => `<tr><td>${esc(e.event_name)}</td><td class="n"><b>${fmt(e.people)}</b></td><td class="n">${fmt(e.checkins)}</td></tr>`).join('')}
+  </table></div></div>` : '';
+  const peopleT = list.length ? `<table><tr><th>#</th><th>เลขบัญชี</th><th>ชื่อ-นามสกุล</th><th>โครงการ</th><th class="n">ขายขยะ (ครั้ง)</th><th class="n">ยอดขาย (฿)</th><th class="n">แลกน้ำมัน (ครั้ง)</th><th class="n">กิจกรรมอื่น (ครั้ง)</th><th class="n">รวม (ครั้ง)</th></tr>` +
+    list.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.member_id)}</td><td>${esc(p.name)}</td><td>${esc((PJ[p.project] || {}).short || p.project)}</td><td class="n">${fz(p.bank_count)}</td><td class="n">${fz(p.bank_deposit)}</td><td class="n">${fz(p.oil_count)}</td><td class="n">${fz(p.event_count)}</td><td class="n"><b class="ok">${fz(p.total_count)}</b></td></tr>`).join('') + `</table>` : '<div class="mu">ไม่มีข้อมูลตามเงื่อนไข</div>';
+
+  $('r-out').innerHTML = `
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap">
+        <div style="flex:1"><h2 style="margin:0">${esc(r.title)}</h2><div class="mu">ช่วงเวลา: ${esc(scopeTxt)}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
+          <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
+          <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
+        </div>
+      </div>
+      <div class="grid4" style="margin-top:12px">
+        <div class="stat"><div class="v">${fmt(s.bank_sellers)} <span style="font-size:13px">คน</span></div><div class="l">มาขายขยะ (${fmt(s.bank_tx)} ครั้ง · ${fmt(s.bank_deposit)} ฿)</div></div>
+        <div class="stat"><div class="v am">${fmt(s.oil_people)} <span style="font-size:13px">คน</span></div><div class="l">มาแลกน้ำมัน (${fmt(s.oil_tx)} ครั้ง · ${fmt(s.oil_old_kg)} กก.)</div></div>
+        <div class="stat"><div class="v bl">${fmt(s.event_people)} <span style="font-size:13px">คน</span></div><div class="l">เข้าร่วมกิจกรรมอื่น (${fmt(s.event_tx)} ครั้ง)</div></div>
+        <div class="stat"><div class="v">${fmt(s.active_people)} / ${fmt(s.total_members)}</div><div class="l">สมาชิกที่มีส่วนร่วม (คน)</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="chart-head">
+        <h2 style="margin:0">กราฟเปรียบเทียบจำนวนผู้เข้าร่วมแต่ละกิจกรรม (${esc(scopeTxt)})</h2>
+        <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','${esc(scopeTxt)}')">🖼️ PNG</button>
+      </div>
+      <div id="r-chart" class="chart-box">${chartSvg}</div>
+    </div>
+    ${evT}
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap;margin-bottom:8px">
+        <h2 style="margin:0;flex:1">ตารางสรุปรวมรายคน (${list.length} คน)</h2>
+        <button class="btn xs ${allActOnlyActive ? '' : 'ghost'}" onclick="allActOnlyActive=!allActOnlyActive;renderAllActivityReport(lastReport)">${allActOnlyActive ? '✓ เฉพาะคนที่มีส่วนร่วม' : 'แสดงเฉพาะคนที่มีส่วนร่วม'}</button>
+      </div>
+      <div class="tw">${peopleT}</div>
+    </div>`;
+}
 function renderReport(r) {
+  if (r.kind === 'all_activity') return renderAllActivityReport(r);
   if (r.kind === 'waste') return renderWasteReport(r);
+  const scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const head = first => '<tr><th>' + first + '</th>' + cols.map(c => `<th class="n">${c[1]}</th>`).join('') + '</tr>';
   const rowHtml = (label, o, cls) => `<tr class="${cls || ''}"><td>${label}</td>` + cols.map(c => `<td class="n">${fz(o[c[0]])}</td>`).join('') + '</tr>';
-  const monthsT = '<table>' + head('เดือน') + r.months.map(m => rowHtml(thMonth(m.month), m)).join('') + rowHtml('รวมทั้งปี ' + (+r.year + 543), r.total, 'tot') + '</table>';
+  const monthsT = '<table>' + head('เดือน') + r.months.map(m => rowHtml(thMonth(m.month), m, r.month && m.month === r.month ? 'tot' : '')).join('') + '</table>';
   const yearlyT = r.yearly.length ? '<table>' + head('ปี (พ.ศ.)') + r.yearly.map(y => rowHtml(thYear(y.year), y)).join('') + '</table>' : '<div class="mu">ยังไม่มีข้อมูล</div>';
   const peopleT = r.people.length ? '<table><tr><th>#</th>' + pcols.map(c => `<th${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[1]}</th>`).join('') + '</tr>' +
-    r.people.map((p, i) => `<tr><td>${i + 1}</td>` + pcols.map(c => `<td${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[0] === 'name' || c[0] === 'member_id' ? esc(p[c[0]]) : fz(p[c[0]])}</td>`).join('') + '</tr>').join('') + '</table>' : '<div class="mu">ยังไม่มีข้อมูลในปีนี้</div>';
+    r.people.map((p, i) => `<tr><td>${i + 1}</td>` + pcols.map(c => `<td${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[0] === 'name' || c[0] === 'member_id' ? esc(p[c[0]]) : fz(p[c[0]])}</td>`).join('') + '</tr>').join('') + '</table>' : `<div class="mu">ยังไม่มีข้อมูลใน${esc(scopeTxt)}</div>`;
   const tot = r.total;
-  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝากทั้งปี (฿)', ''], [tot.withdraw, 'ยอดถอนทั้งปี (฿)', 'am'], [tot.sellers, 'ผู้มาขายทั้งปี (คน)', 'bl'], [tot.tx, 'จำนวนครั้งที่ขาย', '']]
-    : r.kind === 'oil' ? [[tot.count, 'จำนวนครั้ง', ''], [tot.people, 'จำนวนผู้มาแลก (คน)', 'bl'], [tot.old_kg, 'น้ำมันเก่า (กก.)', 'am'], [tot.new_kg, 'น้ำมันใหม่ (กก.)', '']]
-    : [[tot.checkins, 'เช็คอิน (ครั้ง)', ''], [tot.people, 'จำนวนคน', 'bl'], [tot.days, 'จำนวนวันที่จัด', 'am']];
+  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝาก (' + scopeTxt + ') ฿', ''], [tot.withdraw, 'ยอดถอน ฿', 'am'], [tot.sellers, 'ผู้มาขาย (คน)', 'bl'], [tot.tx, 'จำนวนครั้งที่ขาย', '']]
+    : r.kind === 'oil' ? [[tot.people, 'ผู้มาแลก (คน)', 'bl'], [tot.count, 'จำนวนครั้ง', ''], [tot.old_kg, 'น้ำมันเก่า (กก.)', 'am'], [tot.new_kg, 'น้ำมันใหม่ (กก.)', '']]
+    : [[tot.people, 'ผู้เข้าร่วม (คน)', 'bl'], [tot.checkins, 'เช็คอิน (ครั้ง)', ''], [tot.days, 'จำนวนวันที่จัด', 'am']];
   const chartItems = r.months.map(m => r.kind === 'bank' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.deposit, v2: m.withdraw }
     : r.kind === 'oil' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.old_kg, v2: m.new_kg } : { label: TH_M[+m.month.slice(5) - 1], v1: m.checkins, v2: m.people });
   const chartSvg = r.kind === 'bank' ? svgBarChart(chartItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')
@@ -1835,18 +1896,21 @@ function renderReport(r) {
   const legendHtml = r.kind === 'bank' ? '<span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span>'
     : r.kind === 'oil' ? '<span><i style="background:#d97706"></i>น้ำมันเก่า (กก.)</span><span><i style="background:#16a34a"></i>น้ำมันใหม่ (กก.)</span>'
     : '<span><i style="background:#2563eb"></i>เช็คอิน (ครั้ง)</span><span><i style="background:#16a34a"></i>จำนวนคน</span>';
-  const sellerChartHtml = (r.kind === 'bank' || r.kind === 'oil') ? `<div class="card" style="margin-bottom:0">
+  const sellerChartHtml = (r.kind === 'bank' || r.kind === 'oil' || r.kind === 'event') ? `<div class="card" style="margin-bottom:0">
     <div class="chart-head">
-      <div><h2 style="margin:0">${r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : 'จำนวนผู้มาแลกน้ำมันรายเดือน (คน)'}</h2><div class="legend" style="margin-top:4px"><span><i style="background:${r.kind === 'bank' ? '#2563eb' : '#d97706'}"></i>จำนวนคน/เดือน</span></div></div>
-      <button class="btn alt xs" onclick="downloadChartPng('r-chart2','${r.kind === 'bank' ? 'ผู้มาขาย' : 'ผู้มาแลกน้ำมัน'}-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
+      <div><h2 style="margin:0">${r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : r.kind === 'oil' ? 'จำนวนผู้มาแลกน้ำมันรายเดือน (คน)' : 'จำนวนผู้เข้าร่วมกิจกรรมรายเดือน (คน)'}</h2><div class="legend" style="margin-top:4px"><span><i style="background:${r.kind === 'oil' ? '#d97706' : '#2563eb'}"></i>จำนวนคน/เดือน</span></div></div>
+      <button class="btn alt xs" onclick="downloadChartPng('r-chart2','จำนวนคน-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
     </div>
-    <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: r.kind === 'bank' ? m.sellers : m.people })), r.kind === 'bank' ? '#2563eb' : '#d97706', 'คน')}</div>
+    <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: r.kind === 'bank' ? m.sellers : m.people })), r.kind === 'oil' ? '#d97706' : '#2563eb', 'คน')}</div>
   </div>` : '';
+
+  const attendeesCard = (r.kind === 'event' && r.attendees) ? `<div class="card"><h2>📋 รายชื่อผู้เช็คอินเข้าร่วม (${esc(scopeTxt)} · ${r.attendees.length} รายการ)</h2><div class="tw">${r.attendees.length ? '<table><tr><th>#</th><th>วันที่</th><th>เวลา</th><th>กิจกรรม</th><th>เลขบัญชี</th><th>ชื่อ-นามสกุล</th></tr>' +
+    r.attendees.map((a, i) => `<tr><td>${i + 1}</td><td>${esc(thDate(a.date))}</td><td>${esc(a.time)}</td><td>${esc(a.event_name)}</td><td>${esc(a.member_id)}</td><td>${esc(a.name)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีผู้เช็คอินในช่วงเวลานี้</div>'}</div></div>` : '';
 
   $('r-out').innerHTML = `
     <div class="card">
       <div class="row" style="align-items:center;flex-wrap:wrap">
-        <div style="flex:1"><h2 style="margin:0">${esc(r.title)}</h2><div class="mu">ปี ${thYear(r.year)}</div></div>
+        <div style="flex:1"><h2 style="margin:0">${esc(r.title)}</h2><div class="mu">ช่วงเวลา: ${esc(scopeTxt)}</div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
           <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
@@ -1855,7 +1919,7 @@ function renderReport(r) {
       </div>
       <div class="grid4" style="margin-top:12px">${tiles.map(t => `<div class="stat"><div class="v ${t[2]}">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
     </div>
-    <div class="${(r.kind === 'bank' || r.kind === 'oil') ? 'charts2' : ''}" style="margin-bottom:14px">
+    <div class="charts2" style="margin-bottom:14px">
       <div class="card" style="margin-bottom:0">
         <div class="chart-head">
           <div><h2 style="margin:0">${r.kind === 'bank' ? 'ยอดฝาก/ถอนรายเดือน (บาท)' : 'กราฟรายเดือน ปี ' + (+r.year + 543)}</h2><div class="legend" style="margin-top:4px">${legendHtml}</div></div>
@@ -1865,9 +1929,10 @@ function renderReport(r) {
       </div>
       ${sellerChartHtml}
     </div>
+    <div class="card"><h2>รายชื่อผู้มีรายการ (${esc(scopeTxt)} · ${r.people.length} คน)</h2><div class="tw">${peopleT}</div></div>
+    ${attendeesCard}
     <div class="card"><h2>ตารางรายเดือน ปี ${+r.year + 543}</h2><div class="tw">${monthsT}</div></div>
-    <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>
-    <div class="card"><h2>สรุปรายคน ปี ${+r.year + 543}</h2><div class="tw">${peopleT}</div></div>`;
+    <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>`;
 }
 function renderWasteReport(r) {
   const scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
@@ -1932,6 +1997,22 @@ function printReportPdf() {
   });
 }
 function reportArrays(r) {
+  if (r.kind === 'all_activity') {
+    const scope = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
+    const s = r.summary;
+    const sumSheet = [[r.title + ' · ' + scope], ['รายการ', 'จำนวนคน', 'จำนวนครั้ง', 'ยอดรวม'],
+      ['ขายขยะ (ธนาคารขยะ)', s.bank_sellers, s.bank_tx, s.bank_deposit + ' บาท'],
+      ['แลกน้ำมันเก่า-ใหม่', s.oil_people, s.oil_tx, s.oil_old_kg + ' กก.'],
+      ['เข้าร่วมกิจกรรมอื่น', s.event_people, s.event_tx, ''],
+      ['สมาชิกที่มีส่วนร่วมทั้งหมด', s.active_people, '', 'จากทั้งหมด ' + s.total_members + ' คน']];
+    const pSheet = [['เลขบัญชี', 'ชื่อ-นามสกุล', 'โครงการ', 'ขายขยะ (ครั้ง)', 'ยอดขาย (บาท)', 'แลกน้ำมัน (ครั้ง)', 'น้ำมันเก่า (กก.)', 'กิจกรรมอื่น (ครั้ง)', 'รวมทั้งหมด (ครั้ง)']]
+      .concat(r.people.map(p => [p.member_id, p.name, (PJ[p.project] || {}).short || p.project, p.bank_count, p.bank_deposit, p.oil_count, p.oil_old_kg, p.event_count, p.total_count]));
+    const out = { 'สรุปภาพรวม': sumSheet, 'สรุปรายคนทั้งหมด': pSheet };
+    if (r.events_summary && r.events_summary.length) {
+      out['แยกตามกิจกรรม'] = [['ชื่อกิจกรรม', 'ผู้เข้าร่วม (คน)', 'เช็คอิน (ครั้ง)']].concat(r.events_summary.map(e => [e.event_name, e.people, e.checkins]));
+    }
+    return out;
+  }
   if (r.kind === 'waste') {
     const scope = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
     const cat = [[r.title + ' · ' + scope], ['หมวด', 'รายการ', 'น้ำหนัก (กก.)', 'จำนวนรอบ']];
@@ -1941,11 +2022,15 @@ function reportArrays(r) {
   }
   const cols = RCOLS[r.kind], pcols = PCOLS[r.kind];
   const hd = first => [first].concat(cols.map(c => c[1])), row = (l, o) => [l].concat(cols.map(c => o[c[0]]));
-  return {
-    'รายเดือน': [[r.title + ' ปี ' + (+r.year + 543)], hd('เดือน')].concat(r.months.map(m => row(thMonth(m.month), m))).concat([row('รวมทั้งปี', r.total)]),
-    'รายปี': [hd('ปี (พ.ศ.)')].concat(r.yearly.map(y => row(+y.year + 543, y))),
-    'รายคน': [pcols.map(c => c[1])].concat(r.people.map(p => pcols.map(c => p[c[0]])))
+  const out = {
+    'รายคน': [pcols.map(c => c[1])].concat(r.people.map(p => pcols.map(c => p[c[0]]))),
+    'รายเดือน': [[r.title + ' ปี ' + (+r.year + 543)], hd('เดือน')].concat(r.months.map(m => row(thMonth(m.month), m))),
+    'รายปี': [hd('ปี (พ.ศ.)')].concat(r.yearly.map(y => row(+y.year + 543, y)))
   };
+  if (r.kind === 'event' && r.attendees) {
+    out['รายชื่อเช็คอิน'] = [['วันที่', 'เวลา', 'กิจกรรม', 'เลขบัญชี', 'ชื่อ-นามสกุล']].concat(r.attendees.map(a => [a.date, a.time, a.event_name, a.member_id, a.name]));
+  }
+  return out;
 }
 function exportReport(type) {
   run(async () => {
@@ -1962,26 +2047,37 @@ function histScan() { run(async () => { $('hs-key').value = await scanId(); awai
 function loadMemHist() {
   return run(async () => {
     const k = await resolveKey($('hs-key').value), j = await api('memberHistory', { key: k, project: proj });
-    lastHist = j; const t = j.total;
+    lastHist = j; const t = j.total, oil = j.oil || { count: 0, old_kg: 0, new_kg: 0, bags: 0, rows: [] }, ev = j.events || { count: 0, unique_events: 0, rows: [] };
+    const sellCnt = t.sell_count != null ? t.sell_count : t.count;
     $('hs-out').innerHTML = `
       <div class="card">${memBox(j.member, j.balance)}
-        <div class="grid" style="margin-top:10px">
-          <div class="stat"><div class="v">${fmt(t.deposit)}</div><div class="l">ฝากรวม (฿)</div></div>
-          <div class="stat"><div class="v am">${fmt(t.withdraw)}</div><div class="l">ถอนรวม (฿)</div></div>
+        <div class="grid4" style="margin-top:10px">
+          <div class="stat"><div class="v">${fmt(sellCnt)} <span style="font-size:13px">ครั้ง</span></div><div class="l">ขายขยะ (${fmt(t.deposit)} ฿)</div></div>
+          <div class="stat"><div class="v am">${fmt(oil.count)} <span style="font-size:13px">ครั้ง</span></div><div class="l">แลกน้ำมัน (${fmt(oil.old_kg)} กก.)</div></div>
+          <div class="stat"><div class="v bl">${fmt(ev.count)} <span style="font-size:13px">ครั้ง</span></div><div class="l">กิจกรรมอื่น (${fmt(ev.unique_events)} กิจกรรม)</div></div>
+          <div class="stat"><div class="v">${fmt(t.withdraw)}</div><div class="l">ถอนรวม (฿)</div></div>
         </div>
-        <div class="btns2"><button class="btn alt" onclick="exportHist('xlsx')">⬇️ Excel</button><button class="btn alt" onclick="exportHist('csv')">⬇️ CSV</button></div>
+        <div class="btns2"><button class="btn alt" onclick="exportHist('xlsx')">⬇️ Excel (ครบทุกกิจกรรม)</button><button class="btn alt" onclick="exportHist('csv')">⬇️ CSV</button></div>
       </div>
-      <div class="card"><h2>สรุปรายปี</h2><div class="tw">${j.years.length ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ครั้ง</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th></tr>' + j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
-      <div class="card"><h2>รายการทั้งหมด (${j.shown}/${t.count})</h2><div class="tw">${j.rows.length ? '<table><tr><th>วันที่</th><th class="n">ฝาก</th><th class="n">ถอน</th><th>ที่มา</th></tr>' + j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? '<span class="pill">ย้อนหลัง</span>' : ''}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>`;
+      <div class="card"><h2>♻️ ธนาคารขยะรายปี</h2><div class="tw">${j.years.length ? '<table><tr><th>ปี (พ.ศ.)</th><th class="n">ขาย (ครั้ง)</th><th class="n">ฝาก (฿)</th><th class="n">ถอน (฿)</th></tr>' + j.years.map(y => `<tr><td>${thYear(y.year)}</td><td class="n">${y.count}</td><td class="n">${fz(y.deposit)}</td><td class="n">${fz(y.withdraw)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
+      <div class="card"><h2>♻️ รายการขาย/ถอนขยะ (${j.shown}/${t.count})</h2><div class="tw">${j.rows.length ? '<table><tr><th>วันที่</th><th class="n">ฝาก</th><th class="n">ถอน</th><th>ที่มา</th></tr>' + j.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fz(r.deposit)}</td><td class="n">${fz(r.withdraw)}</td><td>${r.source === 'import' ? '<span class="pill">ย้อนหลัง</span>' : ''}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่มีรายการ</div>'}</div></div>
+      <div class="card"><h2>🛢️ ประวัติแลกน้ำมันเก่า-ใหม่ (${oil.count} ครั้ง)</h2><div class="tw">${oil.rows.length ? '<table><tr><th>วันที่</th><th class="n">น้ำมันเก่า (กก.)</th><th class="n">รับใหม่ (ถุง)</th><th class="n">เศษคงเหลือ (กก.)</th></tr>' + oil.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td class="n">${fmt(r.old_kg)}</td><td class="n"><b>${fmt(r.bags)}</b></td><td class="n">${fmt(r.carry_after_kg)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่เคยเข้าร่วมแลกน้ำมัน</div>'}</div></div>
+      <div class="card"><h2>✅ ประวัติเข้าร่วมกิจกรรมอื่น (${ev.count} ครั้ง)</h2><div class="tw">${ev.rows.length ? '<table><tr><th>วันที่</th><th>เวลา</th><th>ชื่อกิจกรรม</th></tr>' + ev.rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td>${esc(r.time)}</td><td>${esc(r.event_name)}</td></tr>`).join('') + '</table>' : '<div class="mu">ยังไม่เคยเข้าร่วมกิจกรรมอื่น</div>'}</div></div>`;
   });
 }
 function exportHist(type) {
   run(async () => {
     if (!lastHist) throw new Error('ยังไม่มีข้อมูล');
-    const j = lastHist, m = j.member;
-    const a = { 'สรุปรายปี': [['ปี (พ.ศ.)', 'ครั้ง', 'ฝาก (บาท)', 'ถอน (บาท)']].concat(j.years.map(y => [+y.year + 543, y.count, y.deposit, y.withdraw])), 'รายการ': [['วันที่', 'ฝาก (บาท)', 'ถอน (บาท)', 'ที่มา']].concat(j.rows.map(r => [r.date, r.deposit, r.withdraw, r.source === 'import' ? 'ย้อนหลัง' : 'ระบบ'])) };
+    const j = lastHist, m = j.member, oil = j.oil || { rows: [] }, ev = j.events || { rows: [] };
+    const a = {
+      'สรุปธนาคารขยะรายปี': [['ปี (พ.ศ.)', 'ขาย (ครั้ง)', 'ฝาก (บาท)', 'ถอน (บาท)']].concat(j.years.map(y => [+y.year + 543, y.count, y.deposit, y.withdraw])),
+      'รายการธนาคารขยะ': [['วันที่', 'ฝาก (บาท)', 'ถอน (บาท)', 'ที่มา']].concat(j.rows.map(r => [r.date, r.deposit, r.withdraw, r.source === 'import' ? 'ย้อนหลัง' : 'ระบบ'])),
+      'ประวัติแลกน้ำมัน': [['วันที่', 'น้ำมันเก่า (กก.)', 'รับใหม่ (ถุง)', 'เศษคงเหลือ (กก.)']].concat(oil.rows.map(r => [r.date, r.old_kg, r.bags, r.carry_after_kg])),
+      'เข้าร่วมกิจกรรม': [['วันที่', 'เวลา', 'ชื่อกิจกรรม']].concat(ev.rows.map(r => [r.date, r.time, r.event_name]))
+    };
     const name = 'ประวัติ-' + m.member_id + '-' + m.name;
-    if (type === 'xlsx') downloadXlsx(name, a); else downloadCsv(name, [[m.name, m.member_id]].concat([[]], a['สรุปรายปี'], [[]], a['รายการ']));
+    if (type === 'xlsx') downloadXlsx(name, a);
+    else downloadCsv(name, [[m.name, m.member_id]].concat([[]], a['สรุปธนาคารขยะรายปี'], [[]], a['รายการธนาคารขยะ'], [[]], a['ประวัติแลกน้ำมัน'], [[]], a['เข้าร่วมกิจกรรม']));
   });
 }
 
