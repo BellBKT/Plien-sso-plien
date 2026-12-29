@@ -1629,7 +1629,12 @@ function renderSummary(s) {
   const bankItems = mergeBankMonths(s, sumBankFilter);
   const sellerItems = bankItems.map(x => ({ label: x.label, v: x.sellers }));
   const oilM = (s.oil || {}).months || {};
-  const oilItems = Object.keys(oilM).sort().slice(-12).map(mk => { const v = oilM[mk]; return typeof v === 'object' ? { label: thMonth(mk), v1: v.old_kg || 0, v2: v.bags || v.new_kg || 0 } : { label: thMonth(mk), v1: v || 0, v2: 0 }; });
+  const oilItems = Object.keys(oilM).sort().slice(-12).map(mk => {
+    const v = oilM[mk];
+    return typeof v === 'object' ? { label: thMonth(mk), v1: v.old_kg || 0, v2: v.bags || v.new_kg || 0, people: v.people || 0, count: v.count || 0 } : { label: thMonth(mk), v1: v || 0, v2: 0, people: 0, count: 0 };
+  });
+  const oilTable = oilItems.length ? `<div class="tw" style="margin-top:8px"><table><tr><th>เดือน</th><th class="n">ผู้มาแลก (คน)</th><th class="n">น้ำมันเก่า (กก.)</th><th class="n">น้ำมันใหม่ (ถุง)</th></tr>` +
+    oilItems.map(x => `<tr><td>${esc(x.label)}</td><td class="n"><b style="color:var(--am)">${fz(x.people)}</b></td><td class="n">${fz(x.v1)}</td><td class="n">${fz(x.v2)}</td></tr>`).join('') + `</table></div>` : '';
 
   const pjCards = Object.keys(PJ).map(k => {
     const b = s.bank[k] || { deposit: 0, withdraw: 0, balance: 0, sellers_total: 0 };
@@ -1720,12 +1725,13 @@ function renderSummary(s) {
       <div class="card">
         <div class="chart-head">
           <div>
-            <h2 style="margin:0">4. น้ำมันเก่าแลกน้ำมันใหม่</h2>
+            <h2 style="margin:0">4. น้ำมันเก่าแลกน้ำมันใหม่ <span class="pill am">ผู้มาแลก ${fmt((s.oil || {}).people_total || 0)} คน</span></h2>
             <div class="legend" style="margin-top:4px"><span><i style="background:#d97706"></i>น้ำมันเก่า (กก.)</span><span><i style="background:#16a34a"></i>น้ำมันใหม่ (ถุง)</span></div>
           </div>
           <button class="btn alt xs" onclick="downloadChartPng('c-oil','น้ำมันเก่าแลกน้ำมันใหม่')">🖼️ PNG</button>
         </div>
         <div id="c-oil" class="chart-box">${svgBarChart(oilItems, '#d97706', '#16a34a', 'น้ำมันเก่า กก.', 'น้ำมันใหม่ ถุง')}</div>
+        ${oilTable}
       </div>
       <div class="card">
         <div class="chart-head">
@@ -1829,12 +1835,12 @@ function renderReport(r) {
   const legendHtml = r.kind === 'bank' ? '<span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span>'
     : r.kind === 'oil' ? '<span><i style="background:#d97706"></i>น้ำมันเก่า (กก.)</span><span><i style="background:#16a34a"></i>น้ำมันใหม่ (กก.)</span>'
     : '<span><i style="background:#2563eb"></i>เช็คอิน (ครั้ง)</span><span><i style="background:#16a34a"></i>จำนวนคน</span>';
-  const sellerChartHtml = r.kind === 'bank' ? `<div class="card" style="margin-bottom:0">
+  const sellerChartHtml = (r.kind === 'bank' || r.kind === 'oil') ? `<div class="card" style="margin-bottom:0">
     <div class="chart-head">
-      <div><h2 style="margin:0">จำนวนสมาชิกที่มาขายรายเดือน (คน)</h2><div class="legend" style="margin-top:4px"><span><i style="background:#2563eb"></i>จำนวนผู้มาขาย (คน/เดือน)</span></div></div>
-      <button class="btn alt xs" onclick="downloadChartPng('r-chart2','ผู้มาขาย-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
+      <div><h2 style="margin:0">${r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : 'จำนวนผู้มาแลกน้ำมันรายเดือน (คน)'}</h2><div class="legend" style="margin-top:4px"><span><i style="background:${r.kind === 'bank' ? '#2563eb' : '#d97706'}"></i>จำนวนคน/เดือน</span></div></div>
+      <button class="btn alt xs" onclick="downloadChartPng('r-chart2','${r.kind === 'bank' ? 'ผู้มาขาย' : 'ผู้มาแลกน้ำมัน'}-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
     </div>
-    <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: m.sellers })), '#2563eb', 'คน')}</div>
+    <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: r.kind === 'bank' ? m.sellers : m.people })), r.kind === 'bank' ? '#2563eb' : '#d97706', 'คน')}</div>
   </div>` : '';
 
   $('r-out').innerHTML = `
@@ -1849,7 +1855,7 @@ function renderReport(r) {
       </div>
       <div class="grid4" style="margin-top:12px">${tiles.map(t => `<div class="stat"><div class="v ${t[2]}">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
     </div>
-    <div class="${r.kind === 'bank' ? 'charts2' : ''}" style="margin-bottom:14px">
+    <div class="${(r.kind === 'bank' || r.kind === 'oil') ? 'charts2' : ''}" style="margin-bottom:14px">
       <div class="card" style="margin-bottom:0">
         <div class="chart-head">
           <div><h2 style="margin:0">${r.kind === 'bank' ? 'ยอดฝาก/ถอนรายเดือน (บาท)' : 'กราฟรายเดือน ปี ' + (+r.year + 543)}</h2><div class="legend" style="margin-top:4px">${legendHtml}</div></div>
