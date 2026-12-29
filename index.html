@@ -588,7 +588,7 @@ details.cat summary{display:flex;justify-content:space-between;gap:10px;align-it
     <h2 style="margin:0">⚙️ ตั้งค่าระบบ</h2>
     <button class="btn xs ghost" onclick="$('m-set').classList.remove('on')">✕ ปิด</button>
   </div>
-  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-28-V2 (ยอดเงินรายคน + น้ำหนักขยะแยกหมวด + ใบเสร็จน้ำมัน 2 ใบ)</div>
+  <div class="mu" style="font-size:12px">เวอร์ชัน: 2026-12-29-V2.1 (เพิ่มจำนวนผู้มาขายรายเดือน + รายงานแบบเดียวกับภาพรวม + PDF)</div>
   <label>URL ของ Apps Script (Web app)</label><input id="s-url" placeholder="https://script.google.com/macros/s/.../exec">
   <label>รหัสผ่านเจ้าหน้าที่</label><input id="s-pin" type="password">
   <label>ชื่อเจ้าหน้าที่ผู้บันทึก</label><input id="s-staff">
@@ -1570,87 +1570,146 @@ function downloadChartPng(containerId, title, subtitle) {
   });
 }
 
+function svgSingleBarChart(items, color, unit) {
+  if (!items.length) return '<div class="mu" style="padding:16px 0;text-align:center">ยังไม่มีข้อมูลรายเดือน</div>';
+  const max = Math.max(5, ...items.map(x => x.v || 0));
+  const W = Math.max(460, items.length * 64 + 60), H = 205, padL = 46, padB = 34, padT = 26, padR = 14;
+  const pW = W - padL - padR, pH = H - padT - padB, step = pW / items.length, bw = Math.min(34, step * 0.52);
+  let out = '';
+  for (let i = 0; i <= 3; i++) {
+    const y = padT + pH * i / 3, val = Math.round(max * (1 - i / 3));
+    const lbl = val >= 1000 ? (val / 1000).toFixed(val >= 10000 ? 0 : 1) + 'k' : val;
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="12" fill="#64748b" font-family="Noto Sans Thai,sans-serif">${lbl}</text>`;
+  }
+  items.forEach((d, i) => {
+    const cx = padL + step * i + step / 2, v = d.v || 0, h = (v / max) * pH, y = padT + pH - h;
+    out += `<g>
+      <rect x="${cx - bw / 2}" y="${y}" width="${bw}" height="${Math.max(v > 0 ? 2 : 0, h)}" rx="5" fill="${color}"><title>${esc(d.label)}: ${fmt(v)} ${esc(unit)}</title></rect>
+      ${v > 0 ? `<text x="${cx}" y="${Math.max(14, y - 5)}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}" font-family="Noto Sans Thai,sans-serif">${fmt(v)}</text>` : ''}
+      <text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#334155" font-family="Noto Sans Thai,sans-serif">${esc(d.label)}</text>
+    </g>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="width:100%;max-width:${W}px;height:auto;display:block">${out}</svg>`;
+}
+
 let sumBankFilter = 'all', sumWasteFilter = 'all';
 function loadSummary(force) {
   if (sumCache && !force) { renderSummary(sumCache); return; }
   run(async () => { sumCache = await api('summary'); renderSummary(sumCache); });
 }
 function mergeBankMonths(s, filter) {
+  if (filter === 'all' && s.bank_all && s.bank_all.months) {
+    const bm = s.bank_all.months;
+    return Object.keys(bm).sort().slice(-12).map(mk => ({
+      mk, label: thMonth(mk), v1: Number(bm[mk].deposit || 0), v2: Number(bm[mk].withdraw || 0), sellers: Number(bm[mk].sellers || 0), tx: Number(bm[mk].tx || 0)
+    }));
+  }
   const m = {};
   Object.keys(PJ).forEach(k => {
     if (filter !== 'all' && filter !== k) return;
     const bm = (s.bank[k] || {}).months || {};
     Object.keys(bm).forEach(mk => {
-      if (!m[mk]) m[mk] = { deposit: 0, withdraw: 0 };
+      if (!m[mk]) m[mk] = { deposit: 0, withdraw: 0, sellers: 0, tx: 0 };
       m[mk].deposit += Number(bm[mk].deposit || 0); m[mk].withdraw += Number(bm[mk].withdraw || 0);
+      m[mk].sellers += Number(bm[mk].sellers || 0); m[mk].tx += Number(bm[mk].tx || 0);
     });
   });
-  return Object.keys(m).sort().slice(-12).map(mk => ({ label: thMonth(mk), v1: Math.round(m[mk].deposit * 100) / 100, v2: Math.round(m[mk].withdraw * 100) / 100 }));
+  return Object.keys(m).sort().slice(-12).map(mk => ({
+    mk, label: thMonth(mk), v1: Math.round(m[mk].deposit * 100) / 100, v2: Math.round(m[mk].withdraw * 100) / 100, sellers: m[mk].sellers, tx: m[mk].tx
+  }));
 }
 function renderSummary(s) {
   const totMem = Object.keys(PJ).reduce((a, k) => a + (s.members[k] || 0), 0);
   const totBal = Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).balance || 0), 0);
+  const totSellers = (s.bank_all && s.bank_all.sellers_total != null) ? s.bank_all.sellers_total : Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).sellers_total || 0), 0);
   const totEv = Object.values(s.events || {}).reduce((a, v) => a + v, 0);
   const wAll = (s.waste && s.waste.all) || { total_kg: 0, categories: [] };
   const wView = (s.waste && s.waste[sumWasteFilter]) || wAll;
   const bankItems = mergeBankMonths(s, sumBankFilter);
+  const sellerItems = bankItems.map(x => ({ label: x.label, v: x.sellers }));
   const oilM = (s.oil || {}).months || {};
   const oilItems = Object.keys(oilM).sort().slice(-12).map(mk => { const v = oilM[mk]; return typeof v === 'object' ? { label: thMonth(mk), v1: v.old_kg || 0, v2: v.bags || v.new_kg || 0 } : { label: thMonth(mk), v1: v || 0, v2: 0 }; });
 
   const pjCards = Object.keys(PJ).map(k => {
-    const b = s.bank[k] || { deposit: 0, withdraw: 0, balance: 0 };
+    const b = s.bank[k] || { deposit: 0, withdraw: 0, balance: 0, sellers_total: 0 };
     const wk = (s.waste && s.waste[k] && s.waste[k].total_kg) || 0;
     return `<div class="card" style="margin-bottom:0">
-      <h2 style="font-size:15px">${esc(PJ[k].name)} <span class="pill ${k === 'kids' ? '' : 'g'}">${s.members[k] || 0} คน</span></h2>
+      <h2 style="font-size:15px">${esc(PJ[k].name)} <span class="pill ${k === 'kids' ? '' : 'g'}">สมาชิก ${s.members[k] || 0} คน</span></h2>
       <div class="grid">
         <div class="stat"><div class="v">${fmt(b.deposit)}</div><div class="l">ฝากรวม (บาท)</div></div>
-        <div class="stat"><div class="v am">${fmt(b.withdraw)}</div><div class="l">ถอนรวม (บาท)</div></div>
+        <div class="stat"><div class="v bl">${fmt(b.sellers_total || 0)}</div><div class="l">ผู้มาขายรวม (คน)</div></div>
         <div class="stat"><div class="v">${fmt(wk)}</div><div class="l">น้ำหนักขยะ (กก.)</div></div>
         <div class="stat"><div class="v">${fmt(b.balance)}</div><div class="l">คงเหลือ (บาท)</div></div>
       </div>
     </div>`;
   }).join('');
 
+  const bankMonthTable = bankItems.length ? `<div class="tw" style="margin-top:10px"><table>
+    <tr><th>เดือน</th><th class="n">ผู้มาขาย (คน)</th><th class="n">ฝาก (บาท)</th><th class="n">ถอน (บาท)</th></tr>
+    ${bankItems.map(x => `<tr><td>${esc(x.label)}</td><td class="n"><b style="color:var(--bl)">${fz(x.sellers)}</b></td><td class="n">${fz(x.v1)}</td><td class="n">${fz(x.v2)}</td></tr>`).join('')}
+  </table></div>` : '';
+
   const catDetails = (wView.categories || []).map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b> (${(c.items || []).length} รายการ)</span><b class="ok">${fmt(c.kg)} กก.</b></summary>
     <div style="margin-top:6px">${(c.items || []).map(it => `<div class="trow"><span>${esc(it.item)}</span><b>${fmt(it.kg)} กก.</b></div>`).join('')}</div></details>`).join('');
+
+  const bFilterSelect = `<select style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumBankFilter=this.value;renderSummary(sumCache)">
+    <option value="all"${sumBankFilter === 'all' ? ' selected' : ''}>ทุกโครงการ</option>
+    <option value="community"${sumBankFilter === 'community' ? ' selected' : ''}>เฉพาะชุมชน</option>
+    <option value="kids"${sumBankFilter === 'kids' ? ' selected' : ''}>เฉพาะหนูน้อย</option>
+  </select>`;
 
   $('sum').innerHTML = `
     <div class="grid4" style="margin-bottom:14px">
       <div class="stat"><div class="v">${fmt(totMem)}</div><div class="l">สมาชิกทั้งหมด (คน)</div></div>
+      <div class="stat"><div class="v bl">${fmt(totSellers)}</div><div class="l">ผู้มาขายสะสม (คน)</div></div>
       <div class="stat"><div class="v">${fmt(totBal)}</div><div class="l">ยอดสะสมคงเหลือ (฿)</div></div>
       <div class="stat"><div class="v">${fmt(wAll.total_kg)}</div><div class="l">น้ำหนักขยะรวม (กก.)</div></div>
-      <div class="stat"><div class="v bl">${fmt(totEv)}</div><div class="l">เช็คอินกิจกรรม (ครั้ง)</div></div>
     </div>
     <div class="charts2" style="margin-bottom:14px">${pjCards}</div>
 
-    <div class="card">
-      <div class="chart-head">
-        <div>
-          <h2 style="margin:0">1. กราฟธนาคารขยะรายเดือน (บาท)</h2>
-          <div class="legend" style="margin-top:4px"><span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span></div>
+    <div class="charts2" style="margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <div>
+            <h2 style="margin:0">1. ยอดฝาก/ถอนรายเดือน (บาท)</h2>
+            <div class="legend" style="margin-top:4px"><span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${bFilterSelect}
+            <button class="btn alt xs" onclick="downloadChartPng('c-bank','ยอดฝากถอนรายเดือน')">🖼️ PNG</button>
+          </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center">
-          <select style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumBankFilter=this.value;renderSummary(sumCache)">
-            <option value="all"${sumBankFilter === 'all' ? ' selected' : ''}>ทุกโครงการ</option>
-            <option value="community"${sumBankFilter === 'community' ? ' selected' : ''}>เฉพาะชุมชน</option>
-            <option value="kids"${sumBankFilter === 'kids' ? ' selected' : ''}>เฉพาะหนูน้อย</option>
-          </select>
-          <button class="btn alt xs" onclick="downloadChartPng('c-bank','ธนาคารขยะรายเดือน')">🖼️ รูป PNG</button>
-        </div>
+        <div id="c-bank" class="chart-box">${svgBarChart(bankItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')}</div>
       </div>
-      <div id="c-bank" class="chart-box">${svgBarChart(bankItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')}</div>
+
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <div>
+            <h2 style="margin:0">2. จำนวนสมาชิกที่มาขายรายเดือน (คน)</h2>
+            <div class="legend" style="margin-top:4px"><span><i style="background:#2563eb"></i>จำนวนผู้มาขาย (คน/เดือน)</span></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${bFilterSelect}
+            <button class="btn alt xs" onclick="downloadChartPng('c-sellers','จำนวนสมาชิกที่มาขายรายเดือน')">🖼️ PNG</button>
+          </div>
+        </div>
+        <div id="c-sellers" class="chart-box">${svgSingleBarChart(sellerItems, '#2563eb', 'คน')}</div>
+      </div>
     </div>
+
+    ${bankMonthTable ? `<div class="card"><h2 style="margin:0 0 6px">ตารางสรุปยอดเงินและผู้มาขายรายเดือน</h2>${bankMonthTable}</div>` : ''}
 
     <div class="card">
       <div class="chart-head">
-        <div><h2 style="margin:0">2. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2></div>
+        <div><h2 style="margin:0">3. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2></div>
         <div style="display:flex;gap:6px;align-items:center">
           <select style="width:auto;padding:6px 10px;font-size:12.5px" onchange="sumWasteFilter=this.value;renderSummary(sumCache)">
             <option value="all"${sumWasteFilter === 'all' ? ' selected' : ''}>ทุกโครงการ</option>
             <option value="community"${sumWasteFilter === 'community' ? ' selected' : ''}>เฉพาะชุมชน</option>
             <option value="kids"${sumWasteFilter === 'kids' ? ' selected' : ''}>เฉพาะหนูน้อย</option>
           </select>
-          <button class="btn alt xs" onclick="downloadChartPng('c-cat','น้ำหนักขยะแยกตามหมวดหมู่')">🖼️ รูป PNG</button>
+          <button class="btn alt xs" onclick="downloadChartPng('c-cat','น้ำหนักขยะแยกตามหมวดหมู่')">🖼️ PNG</button>
         </div>
       </div>
       <div id="c-cat">${svgWasteDonut(wView.categories)}</div>
@@ -1661,17 +1720,19 @@ function renderSummary(s) {
       <div class="card">
         <div class="chart-head">
           <div>
-            <h2 style="margin:0">3. น้ำมันเก่าแลกน้ำมันใหม่</h2>
+            <h2 style="margin:0">4. น้ำมันเก่าแลกน้ำมันใหม่</h2>
             <div class="legend" style="margin-top:4px"><span><i style="background:#d97706"></i>น้ำมันเก่า (กก.)</span><span><i style="background:#16a34a"></i>น้ำมันใหม่ (ถุง)</span></div>
           </div>
-          <button class="btn alt xs" onclick="downloadChartPng('c-oil','น้ำมันเก่าแลกน้ำมันใหม่')">🖼️ รูป PNG</button>
+          <button class="btn alt xs" onclick="downloadChartPng('c-oil','น้ำมันเก่าแลกน้ำมันใหม่')">🖼️ PNG</button>
         </div>
         <div id="c-oil" class="chart-box">${svgBarChart(oilItems, '#d97706', '#16a34a', 'น้ำมันเก่า กก.', 'น้ำมันใหม่ ถุง')}</div>
       </div>
       <div class="card">
         <div class="chart-head">
-          <h2 style="margin:0">4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>
-          <button class="btn alt xs" onclick="downloadChartPng('c-ev','ผู้เข้าร่วมกิจกรรม')">🖼️ รูป PNG</button>
+          <div>
+            <h2 style="margin:0">5. จำนวนผู้เข้าร่วมกิจกรรม (${fmt(totEv)} ครั้ง)</h2>
+          </div>
+          <button class="btn alt xs" onclick="downloadChartPng('c-ev','ผู้เข้าร่วมกิจกรรม')">🖼️ PNG</button>
         </div>
         <div id="c-ev" class="chart-box">${svgEventsChart(s.events)}</div>
       </div>
@@ -1683,7 +1744,7 @@ function printSummaryPdf() {
     if (!sumCache) await loadSummary(true);
     const s = sumCache, totMem = Object.keys(PJ).reduce((a, k) => a + (s.members[k] || 0), 0);
     const totBal = Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).balance || 0), 0);
-    const totEv = Object.values(s.events || {}).reduce((a, v) => a + v, 0);
+    const totSellers = (s.bank_all && s.bank_all.sellers_total != null) ? s.bank_all.sellers_total : Object.keys(PJ).reduce((a, k) => a + ((s.bank[k] || {}).sellers_total || 0), 0);
     const wAll = (s.waste && s.waste.all) || { total_kg: 0 };
     $('pv-grid').className = 'pdf-rep';
     $('pv-grid').innerHTML = `
@@ -1693,14 +1754,15 @@ function printSummaryPdf() {
       </div>
       <div class="pdf-grid">
         <div class="stat"><div class="v">${fmt(totMem)} คน</div><div class="l">สมาชิกทั้งหมด (ชุมชน ${s.members.community || 0} / หนูน้อย ${s.members.kids || 0})</div></div>
+        <div class="stat"><div class="v bl">${fmt(totSellers)} คน</div><div class="l">สมาชิกที่มาขายขยะสะสม</div></div>
         <div class="stat"><div class="v">${fm(totBal)} บาท</div><div class="l">ยอดสะสมคงเหลือรวม</div></div>
         <div class="stat"><div class="v">${fmt(wAll.total_kg)} กก.</div><div class="l">น้ำหนักขยะรวมทั้งหมด</div></div>
-        <div class="stat"><div class="v bl">${fmt(totEv)} ครั้ง</div><div class="l">ผู้เข้าร่วมกิจกรรมทั้งหมด</div></div>
       </div>
-      <div class="pdf-card"><h2>1. ธนาคารขยะรายเดือน</h2>${$('c-bank') ? $('c-bank').innerHTML : ''}</div>
-      <div class="pdf-card"><h2>2. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2>${$('c-cat') ? $('c-cat').innerHTML : ''}</div>
-      <div class="pdf-card"><h2>3. น้ำมันเก่าแลกน้ำมันใหม่</h2>${$('c-oil') ? $('c-oil').innerHTML : ''}</div>
-      <div class="pdf-card"><h2>4. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>${$('c-ev') ? $('c-ev').innerHTML : ''}</div>`;
+      <div class="pdf-card"><h2>1. ยอดฝาก/ถอนรายเดือน (บาท)</h2>${$('c-bank') ? $('c-bank').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>2. จำนวนสมาชิกที่มาขายรายเดือน (คน)</h2>${$('c-sellers') ? $('c-sellers').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>3. สัดส่วนน้ำหนักขยะแยกตามหมวดหมู่ (กก.)</h2>${$('c-cat') ? $('c-cat').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>4. น้ำมันเก่าแลกน้ำมันใหม่</h2>${$('c-oil') ? $('c-oil').innerHTML : ''}</div>
+      <div class="pdf-card"><h2>5. จำนวนผู้เข้าร่วมแต่ละกิจกรรม</h2>${$('c-ev') ? $('c-ev').innerHTML : ''}</div>`;
     $('pv-info').textContent = 'รายงานสรุปพร้อมกราฟ (A4) — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"';
     $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
   });
@@ -1757,48 +1819,111 @@ function renderReport(r) {
   const peopleT = r.people.length ? '<table><tr><th>#</th>' + pcols.map(c => `<th${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[1]}</th>`).join('') + '</tr>' +
     r.people.map((p, i) => `<tr><td>${i + 1}</td>` + pcols.map(c => `<td${c[0] === 'name' || c[0] === 'member_id' ? '' : ' class="n"'}>${c[0] === 'name' || c[0] === 'member_id' ? esc(p[c[0]]) : fz(p[c[0]])}</td>`).join('') + '</tr>').join('') + '</table>' : '<div class="mu">ยังไม่มีข้อมูลในปีนี้</div>';
   const tot = r.total;
-  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝากทั้งปี (฿)'], [tot.withdraw, 'ยอดถอนทั้งปี (฿)'], [tot.sellers, 'ผู้ขาย (คน)'], [tot.tx, 'จำนวนครั้ง']]
-    : r.kind === 'oil' ? [[tot.count, 'จำนวนครั้ง'], [tot.people, 'จำนวนคน'], [tot.old_kg, 'น้ำมันเก่า (กก.)'], [tot.new_kg, 'น้ำมันใหม่ (กก.)']]
-    : [[tot.checkins, 'เช็คอิน (ครั้ง)'], [tot.people, 'จำนวนคน'], [tot.days, 'จำนวนวันที่จัด']];
+  const tiles = r.kind === 'bank' ? [[tot.deposit, 'ยอดฝากทั้งปี (฿)', ''], [tot.withdraw, 'ยอดถอนทั้งปี (฿)', 'am'], [tot.sellers, 'ผู้มาขายทั้งปี (คน)', 'bl'], [tot.tx, 'จำนวนครั้งที่ขาย', '']]
+    : r.kind === 'oil' ? [[tot.count, 'จำนวนครั้ง', ''], [tot.people, 'จำนวนผู้มาแลก (คน)', 'bl'], [tot.old_kg, 'น้ำมันเก่า (กก.)', 'am'], [tot.new_kg, 'น้ำมันใหม่ (กก.)', '']]
+    : [[tot.checkins, 'เช็คอิน (ครั้ง)', ''], [tot.people, 'จำนวนคน', 'bl'], [tot.days, 'จำนวนวันที่จัด', 'am']];
   const chartItems = r.months.map(m => r.kind === 'bank' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.deposit, v2: m.withdraw }
     : r.kind === 'oil' ? { label: TH_M[+m.month.slice(5) - 1], v1: m.old_kg, v2: m.new_kg } : { label: TH_M[+m.month.slice(5) - 1], v1: m.checkins, v2: m.people });
   const chartSvg = r.kind === 'bank' ? svgBarChart(chartItems, '#16a34a', '#f43f5e', 'ฝาก', 'ถอน')
     : r.kind === 'oil' ? svgBarChart(chartItems, '#d97706', '#16a34a', 'น้ำมันเก่า', 'น้ำมันใหม่') : svgBarChart(chartItems, '#2563eb', '#16a34a', 'เช็คอิน', 'คน');
+  const legendHtml = r.kind === 'bank' ? '<span><i style="background:#16a34a"></i>ยอดฝาก</span><span><i style="background:#f43f5e"></i>ยอดถอน</span>'
+    : r.kind === 'oil' ? '<span><i style="background:#d97706"></i>น้ำมันเก่า (กก.)</span><span><i style="background:#16a34a"></i>น้ำมันใหม่ (กก.)</span>'
+    : '<span><i style="background:#2563eb"></i>เช็คอิน (ครั้ง)</span><span><i style="background:#16a34a"></i>จำนวนคน</span>';
+  const sellerChartHtml = r.kind === 'bank' ? `<div class="card" style="margin-bottom:0">
+    <div class="chart-head">
+      <div><h2 style="margin:0">จำนวนสมาชิกที่มาขายรายเดือน (คน)</h2><div class="legend" style="margin-top:4px"><span><i style="background:#2563eb"></i>จำนวนผู้มาขาย (คน/เดือน)</span></div></div>
+      <button class="btn alt xs" onclick="downloadChartPng('r-chart2','ผู้มาขาย-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
+    </div>
+    <div id="r-chart2" class="chart-box">${svgSingleBarChart(r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: m.sellers })), '#2563eb', 'คน')}</div>
+  </div>` : '';
 
   $('r-out').innerHTML = `
-    <div class="card"><h2>${esc(r.title)}</h2><div class="mu">ปี ${thYear(r.year)}</div>
-      <div class="grid4" style="margin-top:10px">${tiles.map(t => `<div class="stat"><div class="v">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
-      <div class="btns3" style="margin-top:8px">
-        <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
-        <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
-        <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ กราฟ PNG</button>
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap">
+        <div style="flex:1"><h2 style="margin:0">${esc(r.title)}</h2><div class="mu">ปี ${thYear(r.year)}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
+          <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
+          <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
+        </div>
       </div>
+      <div class="grid4" style="margin-top:12px">${tiles.map(t => `<div class="stat"><div class="v ${t[2]}">${fmt(t[0])}</div><div class="l">${t[1]}</div></div>`).join('')}</div>
     </div>
-    <div class="card"><h2>กราฟรายเดือน ปี ${+r.year + 543}</h2><div id="r-chart" class="chart-box">${chartSvg}</div></div>
+    <div class="${r.kind === 'bank' ? 'charts2' : ''}" style="margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <div><h2 style="margin:0">${r.kind === 'bank' ? 'ยอดฝาก/ถอนรายเดือน (บาท)' : 'กราฟรายเดือน ปี ' + (+r.year + 543)}</h2><div class="legend" style="margin-top:4px">${legendHtml}</div></div>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart" class="chart-box">${chartSvg}</div>
+      </div>
+      ${sellerChartHtml}
+    </div>
     <div class="card"><h2>ตารางรายเดือน ปี ${+r.year + 543}</h2><div class="tw">${monthsT}</div></div>
     <div class="card"><h2>รายปี</h2><div class="tw">${yearlyT}</div></div>
     <div class="card"><h2>สรุปรายคน ปี ${+r.year + 543}</h2><div class="tw">${peopleT}</div></div>`;
 }
 function renderWasteReport(r) {
   const scopeTxt = r.month ? thMonth(r.month) : 'ทั้งปี ' + (+r.year + 543);
-  const catRows = r.categories.map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b></span><b class="ok">${fmt(c.kg)} กก.</b></summary>
+  const catRows = r.categories.map(c => `<details class="cat"><summary><span><b>${esc(c.category)}</b> (${c.items.length} รายการ)</span><b class="ok">${fmt(c.kg)} กก.</b></summary>
     <table><tr><th>รายการ</th><th class="n">น้ำหนัก (กก.)</th><th class="n">รอบ</th></tr>${c.items.map(i => `<tr><td>${esc(i.item)}</td><td class="n"><b>${fmt(i.kg)}</b></td><td class="n">${i.count}</td></tr>`).join('')}</table></details>`).join('');
   const mRows = r.months.map(m => `<tr><td>${thMonth(m.month)}</td><td class="n">${fz(m.rounds)}</td><td class="n"><b>${fz(m.kg)}</b></td></tr>`).join('');
+  const mChartItems = r.months.map(m => ({ label: TH_M[+m.month.slice(5) - 1], v: m.kg }));
   $('r-out').innerHTML = `
-    <div class="card"><h2>${esc(r.title)}</h2><div class="mu">${esc(scopeTxt)}</div>
-      <div class="grid" style="margin-top:10px">
+    <div class="card">
+      <div class="row" style="align-items:center;flex-wrap:wrap">
+        <div style="flex:1"><h2 style="margin:0">${esc(r.title)}</h2><div class="mu">${esc(scopeTxt)}</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
+          <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
+          <button class="btn xs" onclick="printReportPdf()">📄 พิมพ์ / PDF</button>
+        </div>
+      </div>
+      <div class="grid" style="margin-top:12px">
         <div class="stat"><div class="v">${fmt(r.total.kg)}</div><div class="l">น้ำหนักขยะรวม (กก.)</div></div>
         <div class="stat"><div class="v bl">${fmt(r.total.rounds)}</div><div class="l">จำนวนรอบที่บันทึก</div></div>
       </div>
-      <div class="btns3" style="margin-top:8px">
-        <button class="btn alt xs" onclick="exportReport('xlsx')">⬇️ Excel</button>
-        <button class="btn alt xs" onclick="exportReport('csv')">⬇️ CSV</button>
-        <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','${esc(scopeTxt)}')">🖼️ กราฟ PNG</button>
+    </div>
+    <div class="charts2" style="margin-bottom:14px">
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">สัดส่วนน้ำหนักขยะตามหมวด (${esc(scopeTxt)})</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart','${esc(r.title)}','${esc(scopeTxt)}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart">${svgWasteDonut(r.categories)}</div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="chart-head">
+          <h2 style="margin:0">น้ำหนักขยะรายเดือน ปี ${+r.year + 543} (กก.)</h2>
+          <button class="btn alt xs" onclick="downloadChartPng('r-chart2','น้ำหนักขยะรายเดือน-${esc(r.title)}','ปี พ.ศ. ${+r.year + 543}')">🖼️ PNG</button>
+        </div>
+        <div id="r-chart2" class="chart-box">${svgSingleBarChart(mChartItems, '#16a34a', 'กก.')}</div>
       </div>
     </div>
-    <div class="card"><h2>กราฟสัดส่วนน้ำหนักขยะ (${esc(scopeTxt)})</h2><div id="r-chart">${svgWasteDonut(r.categories)}</div></div>
     <div class="card"><h2>รายละเอียดแต่ละหมวด</h2>${catRows || '<div class="mu">ยังไม่มีข้อมูลในช่วงนี้</div>'}</div>
-    <div class="card"><h2>น้ำหนักขยะรายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table><tr><th>เดือน</th><th class="n">รอบ</th><th class="n">น้ำหนัก (กก.)</th></tr>${mRows}</table></div></div>`;
+    <div class="card"><h2>ตารางรายเดือน ปี ${+r.year + 543}</h2><div class="tw"><table><tr><th>เดือน</th><th class="n">รอบ</th><th class="n">น้ำหนัก (กก.)</th></tr>${mRows}</table></div></div>`;
+}
+function printReportPdf() {
+  run(async () => {
+    if (!lastReport) throw new Error('ยังไม่มีรายงาน');
+    const r = lastReport;
+    const scope = r.month ? thMonth(r.month) : 'ปี ' + thYear(r.year);
+    const c1 = $('r-chart') ? $('r-chart').innerHTML : '';
+    const c2 = $('r-chart2') ? $('r-chart2').innerHTML : '';
+    const tHtml = $('r-out').querySelector('table') ? $('r-out').querySelectorAll('table')[0].outerHTML : '';
+    $('pv-grid').className = 'pdf-rep';
+    $('pv-grid').innerHTML = `
+      <div style="text-align:center;margin-bottom:14px">
+        <h2 style="justify-content:center;border:0;margin:0;font-size:20px">องค์การบริหารส่วนตำบลเปลี่ยน</h2>
+        <div style="font-weight:700;margin-top:4px">${esc(r.title)} · ${esc(scope)}</div>
+        <div class="mu">พิมพ์เมื่อวันที่ ${esc(thDate(todayStr()))}</div>
+      </div>
+      ${c1 ? `<div class="pdf-card"><h2>กราฟสรุปผลหลัก</h2>${c1}</div>` : ''}
+      ${c2 ? `<div class="pdf-card"><h2>${r.kind === 'bank' ? 'จำนวนสมาชิกที่มาขายรายเดือน (คน)' : 'น้ำหนักขยะรายเดือน (กก.)'}</h2>${c2}</div>` : ''}
+      ${tHtml ? `<div class="pdf-card"><h2>ตารางสรุปข้อมูล</h2>${tHtml}</div>` : ''}`;
+    $('pv-info').textContent = 'รายงานพร้อมกราฟ (A4) — กดพิมพ์ หรือเลือก "บันทึกเป็น PDF"';
+    $('printview').classList.add('on'); document.body.style.overflow = 'hidden';
+  });
 }
 function reportArrays(r) {
   if (r.kind === 'waste') {
